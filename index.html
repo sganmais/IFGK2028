@@ -290,6 +290,24 @@ details.acc>summary h2{margin:12px 0}
  .ops li{font-size:13.5px;overflow-wrap:anywhere}
 }
 @media(pointer:coarse),(max-width:600px){.code button{min-height:40px}}
+
+.nm .nmctl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.nm .nmctl.small{margin:10px 0 0}
+.nm .nmb{background:#2c2433;color:#fff;border:1.5px solid #4a3f55;border-radius:999px;min-height:40px;padding:6px 14px;font-weight:700;font-size:15px}
+.nm .nmctl.small .nmb{font-size:13.5px;padding:5px 11px}
+.nm .nmb:hover{background:#3a3044}
+.nm .nmb:active{transform:scale(.96)}
+.nm .nmempty{font-size:13px;opacity:.6;font-style:italic;padding:8px 4px}
+.nm .nmlog{background:#0b080e;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.35;position:relative}
+.nm .nmlog .m{font-family:"JetBrains Mono",monospace;color:var(--acc);font-weight:700;margin-bottom:6px;padding-right:110px;overflow-wrap:anywhere}
+.nm .nmlog .ln{margin:4px 0;display:flex;flex-direction:column}
+.nm .nmlog code{background:none;color:#9fd0ff;padding:0;font-size:13px}
+.nm .nmlog .ln span{opacity:.85}
+.nm .nmlog .hint{opacity:.8;padding-right:110px}
+.nm .nmreset{position:absolute;top:6px;right:6px;min-height:32px;padding:4px 10px;font-size:13px;background:transparent;color:#fff;border-color:#4a3f55}
+.pop{animation:nmpop .6s ease-out}
+@keyframes nmpop{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(255,212,59,.9)}60%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(255,212,59,0)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -1110,6 +1128,70 @@ function abiPage(){
  <div style="height:40px"></div></div>`;
 }
 
+/* ---------- Notional Machine: interaktiver Player ---------- */
+const NM0=()=>({akt:'morgenrot',q:['bahnsteig','rekorder','neonlicht'],st:['otto','relief'],pl:['neonlicht','otto','morgenrot','bahnsteig','rekorder'],cur:2,ch:{},log:null});
+let NM=NM0();
+const NT=k=>k?SONGS[k][0]:'null';
+function nmDo(op){
+ const n=NM,ch={};let m,code=[],info='';
+ if(op==='weiter'){m='player.naechsterSong()';
+  if(n.akt){n.st.push(n.akt);ch.st=1;code.push(['if (aktuell != null) {','aktuell ist '+NT(n.akt)],['    verlauf.push(aktuell);',NT(n.akt)+' kommt oben auf den Stapel'],['}',''])}
+  else code.push(['if (aktuell != null) { … }','aktuell ist null, also nichts in den Verlauf']);
+  const f=n.q.length?n.q[0]:null;
+  code.push(['aktuell = alsNaechstes.front();',f?'front() liefert '+NT(f):'front() liefert null, die Schlange ist leer']);
+  code.push(['alsNaechstes.dequeue();',f?NT(f)+' verlässt die Schlange vorne':'dequeue() auf leerer Schlange: nichts passiert']);
+  if(f)n.q.shift();n.akt=f;ch.akt=1;}
+ if(op==='zurueck'){m='player.zurueck()';
+  if(!n.st.length){code.push(['if (verlauf.isEmpty()) { return aktuell; }','Der Verlauf ist leer, es passiert nichts.'])}
+  else{code.push(['if (verlauf.isEmpty()) { … }','Der Verlauf ist nicht leer.']);
+   if(n.akt){n.q.unshift(n.akt);ch.q0=1;code.push(['Queue<Song> neu = new Queue<Song>();','Hilfsschlange'],['neu.enqueue(aktuell);',NT(n.akt)+' kommt zuerst hinein'],['while (!alsNaechstes.isEmpty()) { … }','alle anderen Songs dahinter umfüllen'],['alsNaechstes = neu;',NT(n.akt)+' steht jetzt vorne'])}
+   const t=n.st.pop();n.akt=t;ch.akt=1;
+   code.push(['aktuell = verlauf.top();','top() liefert '+NT(t)],['verlauf.pop();',NT(t)+' verlässt den Stapel oben'])}}
+ if(op==='first'){m='songs.toFirst()';n.cur=n.pl.length?0:-1;ch.l=n.cur;code.push(['songs.toFirst();',n.pl.length?'Die Markierung springt auf den ersten Song.':'Liste leer: es gibt kein aktuelles Element.'])}
+ if(op==='next'){m='songs.next()';
+  if(n.cur<0)code.push(['songs.next();','Kein aktuelles Element: nichts passiert.']);
+  else{n.cur++;if(n.cur>=n.pl.length){n.cur=-1;code.push(['songs.next();','Das war der letzte Song. Jetzt gibt es kein aktuelles Element mehr.'])}else{ch.l=n.cur;code.push(['songs.next();','Die Markierung rückt eins weiter.'])}}}
+ if(op==='vormerken'){const c=n.cur>=0?n.pl[n.cur]:null;m='player.songHinzufuegen(songs.getContent())';
+  code.push(['songs.getContent()',c?'liefert '+NT(c):'liefert null, es gibt kein aktuelles Element']);
+  code.push(['alsNaechstes.enqueue(pSong);',c?NT(c)+' stellt sich hinten an':'enqueue(null): nichts passiert']);
+  if(c){n.q.push(c);ch.qlast=1}}
+ if(op==='sofort'){const c=n.cur>=0?n.pl[n.cur]:null;m='player.abspielen(songs.getContent())';
+  code.push(['songs.getContent()',c?'liefert '+NT(c):'liefert null, es gibt kein aktuelles Element']);
+  if(n.akt){n.st.push(n.akt);ch.st=1;code.push(['verlauf.push(aktuell);',NT(n.akt)+' kommt oben auf den Stapel'])}
+  code.push(['aktuell = pSong;',c?NT(c)+' läuft jetzt':'aktuell wird null']);n.akt=c;ch.akt=1}
+ if(op==='remove'){m='songs.remove()';
+  if(n.cur<0)code.push(['songs.remove();','Kein aktuelles Element: nichts passiert.']);
+  else{const r=n.pl.splice(n.cur,1)[0];code.push(['songs.remove();',NT(r)+' wird aus der Playlist gelöscht.']);
+   if(n.cur>=n.pl.length){n.cur=-1;info='Es war der letzte Song. Jetzt gibt es kein aktuelles Element.'}else{ch.l=n.cur;info='Der Nachfolger '+NT(n.pl[n.cur])+' ist jetzt aktuell.'}}}
+ if(op==='reset'){NM=NM0();return}
+ n.ch=ch;n.log={m,code,info,g:(op==='weiter'||op==='zurueck')?'p':'l'};
+}
+function nmPhone(){
+ const n=NM,ch=n.ch;
+ const sc=(k,cls='')=>`<span class="sc ${cls}" style="--c:${SONGS[k][3]}"><b>${esc(SONGS[k][0])}</b><small>${esc(SONGS[k][1])}</small></span>`;
+ const empty=t=>`<span class="nmempty">${t}</span>`;
+ const q=n.q.length?n.q.map((k,i)=>sc(k,(ch.q0&&i===0)||(ch.qlast&&i===n.q.length-1)?'pop':'')).join(''):empty('leer');
+ const st=n.st.length?n.st.slice().reverse().map((k,i)=>sc(k,ch.st&&i===0?'pop':'')).join(''):empty('leer');
+ const pl=n.pl.length?n.pl.map((k,i)=>sc(k,(i===n.cur?'cur':'')+(ch.l===i?' pop':''))).join(''):empty('leer');
+ const B=(op,lab,t)=>`<button class="nmb" data-a="nm" data-v="${op}" title="${t}">${lab}</button>`;
+ const L=n.log;
+ const LOG=`<div class="nmlog" aria-live="polite">${L?`<div class="m">${esc(L.m)}</div>${L.code.map(([c,e])=>`<div class="ln"><code>${esc(c)}</code>${e?`<span>${esc(e)}</span>`:''}</div>`).join('')}${L.info?`<div class="ln"><span>${esc(L.info)}</span></div>`:''}`:'<div class="hint">Drück eine Taste. Hier siehst du, welche Methoden der Abiturklassen dabei laufen.</div>'}<button class="nmreset" data-a="nm" data-v="reset">↺ Neu starten</button></div>`;
+ return `<div class="phone nm" aria-label="Interaktiver Player SoundQ: Warteschlange, Verlauf und Playlist">
+  <div class="now"><div class="cover ${ch.akt?'pop':''}">♪</div><div style="flex:1"><small>läuft gerade · Attribut aktuell</small><b>${n.akt?esc(SONGS[n.akt][0]):'nichts (null)'}</b><small>${n.akt?esc(SONGS[n.akt][1]):'&nbsp;'}</small></div></div>
+  <div class="nmctl">${B('zurueck','⏮ Zurück','player.zurueck()')}${B('weiter','Weiter ⏭','player.naechsterSong()')}</div>${!L||L.g==='p'?LOG:''}
+  <div class="row"><div class="rh"><b>Als Nächstes</b><span class="ty">Warteschlange · Queue</span></div>
+   <div class="qrow"><span class="end">vorne</span>${q}<span class="end">hinten</span></div>
+   <p class="note"><span class="ar">↑</span> Vorne steht, was als Nächstes läuft. Neue Wünsche stellen sich hinten an.</p></div>
+  <div class="row"><div class="rh"><b>Zurück-Verlauf</b><span class="ty">Stapel · Stack</span></div>
+   <div class="srow"><div class="scol">${st}</div><p class="note side"><span class="ar">←</span> Oben liegt der Song, der zuletzt lief. „Zurück“ holt ihn wieder.</p></div></div>
+  <div class="row"><div class="rh"><b>Playlist „Lernen“</b><span class="ty">Liste · List</span></div>
+   <div class="qrow">${pl}</div>
+   <p class="note"><span class="ar">↑</span> ${n.cur>=0?'Gelb umrandet ist das aktuelle Element.':'Gerade gibt es kein aktuelles Element.'}</p>
+   <div class="nmctl small">${B('first','⇤ Anfang','songs.toFirst()')}${B('next','Weiter →','songs.next()')}${B('vormerken','+ Als Nächstes','alsNaechstes.enqueue(songs.getContent())')}${B('sofort','▶ Sofort','player.abspielen(songs.getContent())')}${B('remove','✕ Löschen','songs.remove()')}</div>${L&&L.g==='l'?LOG:''}</div>
+
+ </div>`;
+}
+
 function home(){
  const total=S.reduce((a,s)=>a+prog(s)[1],0),got=S.reduce((a,s)=>a+prog(s)[0],0);
  const sc=(k,cls='')=>`<span class="sc ${cls}" style="--c:${SONGS[k][3]}"><b>${esc(SONGS[k][0])}</b><small>${esc(SONGS[k][1])}</small></span>`;
@@ -1117,21 +1199,11 @@ function home(){
  return `<section class="hero"><div class="wrap"><div>
  <h1>Wir bauen unsere eigene Musik-App</h1>
  <p><b>Das Ziel:</b> Am Ende der Reihe läuft eure App SoundQ in BlueJ. Sie verwaltet Songs und Podcasts, spielt Wünsche der Reihe nach ab, springt mit „Zurück“ zum letzten Song und bearbeitet Playlists.</p>
- <p class="lead2">Hinter jedem Teil der App steckt eine andere Art, Daten zu speichern. Rechts siehst du, welche. Hier übst du das, in BlueJ programmierst du es.</p>
+ <p class="lead2">Hinter jedem Teil der App steckt eine andere Art, Daten zu speichern. Der Player zeigt dir, welche. Drück seine Tasten und schau zu, was im Speicher passiert. Hier übst du das, in BlueJ programmierst du es.</p>
  <p class="lead2">Dein Stand: <b>${got} von ${total}</b> Übungen geschafft.</p>
  <div class="btns"><a href="#${S.find(s=>prog(s)[0]<prog(s)[1])?.id||'training'}"><button class="pri" style="background:var(--acc);color:#2b1a00;border-color:var(--acc)">${got?'Weiter üben':'Los geht’s'}</button></a></div>
  </div>
- <div class="phone" aria-label="Die Musik-App SoundQ mit Erklärungen: Warteschlange, Verlauf und Playlist">
-  <div class="now"><div class="cover">♪</div><div><small>läuft gerade</small><b>Morgenrot</b><small>Lina Vogt</small></div></div>
-  <div class="row"><div class="rh"><b>Als Nächstes</b><span class="ty">Warteschlange · Queue</span></div>
-   <div class="qrow"><span class="end">vorne</span>${['bahnsteig','rekorder','neonlicht'].map(k=>sc(k)).join('')}<span class="end">hinten</span></div>
-   <p class="note"><span class="ar">↑</span> Der vordere Song läuft als Nächstes. Wer sich etwas wünscht, stellt sich hinten an.</p></div>
-  <div class="row"><div class="rh"><b>Zurück-Verlauf</b><span class="ty">Stapel · Stack</span></div>
-   <div class="srow"><div class="scol">${['relief','otto'].map(k=>sc(k)).join('')}</div><p class="note side"><span class="ar">←</span> Oben liegt der Song, der gerade vorher lief. „Zurück“ holt ihn wieder.</p></div></div>
-  <div class="row"><div class="rh"><b>Playlist „Lernen“</b><span class="ty">Liste · List</span></div>
-   <div class="qrow">${['neonlicht','otto','morgenrot','bahnsteig','rekorder'].map(k=>sc(k,k==='morgenrot'?'cur':'')).join('')}</div>
-   <p class="note"><span class="ar">↑</span> Der gelb umrandete Song ist markiert. Dort fügt die Playlist ein, liest oder löscht.</p></div>
- </div></div></section>
+ ${nmPhone()}</div></section>
  <section class="road"><div class="wrap"><h2>Euer Fahrplan</h2>
  <ol class="steps5">${ROAD.map(([id,std,t,d],i)=>`<li><a href="#${id}"><span class="n">${i+1}</span><span class="std">${std}</span><b>${t}</b><span>${d}</span></a></li>`).join('')}</ol>
  <p class="small">Jeder Schritt ist eine Ausbaustufe eures BlueJ-Projekts. Was ihr hier übt, programmiert ihr dort.</p>
@@ -1211,6 +1283,7 @@ function check(e){
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('[data-a]');if(!t) return;
  const a=t.dataset.a,id=t.dataset.id,v=t.dataset.v,e=ALL[id];
+ if(a==='nm'){nmDo(v);rerender();return}
  if(a==='abiview'){ABIVIEW=v;rerender();return}
  if(a==='reset'){done={};save();X={};rerender();return}
  if(a==='tkind'){TR.kind=v;ALL.train=randTask(v);delete X.train;rerender();return}
