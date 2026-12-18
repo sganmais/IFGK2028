@@ -1264,7 +1264,7 @@ function render(keepScroll){
  app.innerHTML=sec?secPage(sec):h==='training'?trainPage():h==='spick'?spickPage():h==='soundq'?home():abiPage();
  nav.innerHTML=(!sec&&!['training','spick','soundq'].includes(h)?[]:pages).map(p=>`<a href="#${p.id}" class="${p.id===(sec?sec.id:(['training','spick','soundq'].includes(h)?h:'start'))?'on':''}">${navShort[p.id]}</a>`).join('');
  if(keepScroll) scrollTo(0,y); else scrollTo(0,0);
- nav.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ const on=nav.querySelector('.on');if(on&&!keepScroll){const l=on.offsetLeft-nav.offsetLeft,r=l+on.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=Math.max(0,l-12)}
 }
 function rerender(){render(true)}
 
@@ -1283,7 +1283,7 @@ function check(e){
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('[data-a]');if(!t) return;
  const a=t.dataset.a,id=t.dataset.id,v=t.dataset.v,e=ALL[id];
- if(a==='nm'){nmDo(v);rerender();return}
+ if(a==='nm'){nmDo(v);const ph=document.querySelector('.phone.nm');if(ph){const y=scrollY;ph.outerHTML=nmPhone();scrollTo(0,y)}else rerender();return}
  if(a==='abiview'){ABIVIEW=v;rerender();return}
  if(a==='reset'){done={};save();X={};rerender();return}
  if(a==='tkind'){TR.kind=v;ALL.train=randTask(v);delete X.train;rerender();return}
