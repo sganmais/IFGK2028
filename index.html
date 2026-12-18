@@ -272,6 +272,13 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .sp.abisp{border:3px solid var(--q);border-left:5px solid var(--if)}
 .abicol{outline:3px solid var(--q);outline-offset:5px;border-radius:12px}
 .star.big{display:block;text-align:center;margin-bottom:8px}
+details.acc{border-top:2px solid var(--line);padding:4px 0 10px}
+details.acc:last-of-type{border-bottom:2px solid var(--line)}
+details.acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:56px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::before{content:"▸";font-size:22px;color:var(--hi);transition:transform .15s;width:20px}
+details.acc[open]>summary::before{transform:rotate(90deg)}
+details.acc>summary h2{margin:12px 0}
 </style>
 </head>
 <body>
@@ -1054,7 +1061,8 @@ const ABI=[
    {t:'Grundprinzipien des Datenschutzes',uv:['E-VII','Q1-II']}]},
   {t:'Grenzen der Automatisierung',uv:['Q1-IV'],fk:[]}]},
 ];
-let ABIVIEW='themen';
+let ABIVIEW='themen',ABIOPEN='four';
+document.addEventListener('toggle',ev=>{const d=ev.target;if(!d.classList||!d.classList.contains('acc')) return;if(d.open){ABIOPEN=d.dataset.k;document.querySelectorAll('details.acc[open]').forEach(o=>{if(o!==d)o.open=false})}else if(ABIOPEN===d.dataset.k&&!document.querySelector('details.acc[open]'))ABIOPEN='';},true);
 const qchips=(ids,tr)=>{const g={};ids.forEach(id=>{const u=UV[id],l=u.k==='ef'?'EF':u.p;(g[l]=g[l]||{k:u.k,t:[]}).t.push(id+': '+u.t)});return `<div class="qc">${Object.entries(g).map(([l,x])=>`<span class="qchip ${x.k}" title="${esc(x.t.join(' / '))}">${l}</span>`).join('')}${tr?`<a class="qchip tr" href="${tr}">Training ▸</a>`:''}</div>`};
 function abiPage(){
  const total=S.reduce((a,s)=>a+prog(s)[1],0),got=S.reduce((a,s)=>a+prog(s)[0],0);
@@ -1065,19 +1073,20 @@ function abiPage(){
  return `<div class="wrap"><h1 style="margin-top:28px;font-size:clamp(26px,3.6vw,36px)">Informatik-Abitur 2028 im Überblick <span style="color:var(--mut);font-weight:600">(Grundkurs)</span></h1>
  <p class="lead">Alle Themen, die im Abitur drankommen können, und in welcher Reihe der Q1 und Q2 wir sie behandeln.</p>
  
- <h2>Die vier Abitur-Schwerpunkte</h2>
+ <details class="acc" data-k="four" ${ABIOPEN==='four'?'open':''}><summary><h2>Die vier Abitur-Schwerpunkte</h2></summary>
  <p>Fürs schriftliche Abitur gibt es genau vier Schwerpunkte. Die anderen Themen brauchst du dabei als Werkzeug, zum Beispiel Java, Implementationsdiagramme oder Struktogramme.</p>
  <ol class="four">
  <li><span class="n">1</span><b>Lineare Datenstrukturen</b><span>Array, Stapel, Schlange, Liste</span><span class="w">Q1-II</span></li>
  <li><span class="n">2</span><b>Nicht-lineare Datenstrukturen</b><span>Binärbaum</span><span class="w">Q2-I</span></li>
  <li><span class="n">3</span><b>Formale Sprachen und Automaten</b><span>Endliche Automaten, Grammatiken</span><span class="w">Q1-IV</span></li>
  <li><span class="n">4</span><b>Datenbanken</b><span>ER-Modell, SQL, DatabaseConnector</span><span class="w">Q2-III</span></li>
- </ol>
- <h2>Alle Themen</h2>
+ </ol></details>
+ <details class="acc" data-k="themen" ${ABIOPEN==='themen'?'open':''}><summary><h2>Alle Themen</h2></summary>
  <div class="vtabs" role="tablist"><button data-a="abiview" data-v="themen" class="${ABIVIEW==='themen'?'on':''}">Nach Themen</button><button data-a="abiview" data-v="zeit" class="${ABIVIEW==='zeit'?'on':''}">Nach Quartalen</button></div>
  ${ABIVIEW==='themen'?`<div class="legend"><span><span class="star">★ Abi-Schwerpunkt</span> blau umrandet</span></div>${themen}<p class="small" style="margin-top:10px">Quelle: Vorgaben Zentralabitur 2028 Informatik, Grundkurs (abitur.nrw), und schulinterner Lehrplan Informatik, Stand April 2024.</p>`:zeit}
- <h2>Trainings</h2>
- <div class="units"><a class="unit" href="#soundq"><span class="std">Q1-II</span><span><b>Lineare Datenstrukturen: Musik-App SoundQ</b><span class="d">Schlange, Stapel und Liste üben, passend zum BlueJ-Projekt</span></span><span></span></a></div>
+ </details>
+ <details class="acc" data-k="train" ${ABIOPEN==='train'?'open':''}><summary><h2>Trainings</h2></summary>
+ <div class="units"><a class="unit" href="#soundq"><span class="std">Q1-II</span><span><b>Lineare Datenstrukturen: Musik-App SoundQ</b><span class="d">Schlange, Stapel und Liste üben, passend zum BlueJ-Projekt</span></span><span></span></a></div></details>
  <details class="teach"><summary>Hinweise für die Lehrkraft: Abgleich Vorgaben 2028 und Schulplan</summary>
  <ul>
  <li>Grundlage: Vorgaben Zentralabitur 2028 Informatik (Grundkurs, Abschnitt III) und schulinterner Lehrplan, Stand April 2024, Übersichtsraster Qualifikationsphase Grundkurs.</li>
