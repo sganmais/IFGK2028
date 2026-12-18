@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informatik-Training GK Abitur 2028</title>
+<meta name="claude:search" content="Übersicht über die Abiturvorgaben Informatik 2028 (Grundkurs NRW) mit Quartalen aus dem schulinternen Lehrplan und interaktive Trainings-App für den Informatikunterricht der Oberstufe zu generischen linearen Datenstrukturen in Java: Queue, Stack und List im Szenario einer Musik-App. Lernende sagen Zustände nach Operationsfolgen vorher, bauen Methodenaufrufe aus Bausteinen, finden Fehler in Algorithmen und lesen Implementationsdiagramme. Mit Merksätzen, Spickzettel, freiem Training und Bezügen zu einem BlueJ-Projekt. Gestaltet wie eine Musik-App mit himbeerroten Flächen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#17131d,#f2eff7);--mut:light-dark(#5f5968,#b7b0c2);--line:light-dark(#e5e0ec,#2f2a38);--panel:light-dark(#f6f3f9,#1c1922);--brand:#a8124b;--brand-ink:#fff;--hi:light-dark(#a8124b,#ff6b9d);--acc:#ffd43b;--q:light-dark(#1f5ae0,#6d9bff);--s:light-dark(#d2550a,#ff9a4d);--l:light-dark(#08806f,#3fd1bb);--ok:light-dark(#1b7f3a,#63d48e);--bad:light-dark(#c92a2a,#ff8a8a);--okbg:light-dark(#e8f6ed,#16301f);--badbg:light-dark(#fdecec,#3a1a1c);--code:light-dark(#f4f1f8,#19161f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:clamp(22px,3vw,28px);margin-top:1.6em}
+h3{font-size:19px}
+p{margin:0 0 .8em}
+a{color:var(--hi)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+code{background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--code);padding:12px 14px;border-radius:10px;margin:0 0 1em;line-height:1.5}
+pre code{background:none;padding:0}
+.kw{color:var(--hi);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;padding:8px 14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+button.ghost{background:transparent}
+button:disabled{opacity:.45;cursor:default}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:12em}
+
+/* top bar */
+header.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:58px}
+.logo{font-family:Sora,sans-serif;font-weight:800;font-size:22px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--acc);position:relative}
+.logo i::after{content:"";position:absolute;left:10px;top:7px;border-left:9px solid var(--brand);border-top:6px solid transparent;border-bottom:6px solid transparent}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.scroll a{flex:none;color:#fff;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;white-space:nowrap;opacity:.85}
+nav.scroll a.on{background:rgba(255,255,255,.18);opacity:1;font-weight:700}
+@media(max-width:900px){header.top{position:static}}
+
+/* hero */
+.hero{background:var(--brand);color:#fff;padding:28px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{font-size:19px;max-width:34em}
+.hero .lead2{opacity:.9}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#140f19;border-radius:28px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#fff;max-width:440px;justify-self:center;width:100%}
+.phone .now{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.phone .cover{width:56px;height:56px;border-radius:10px;background:#d6336c;display:grid;place-items:center;font-family:Sora;font-weight:800}
+.phone small{display:block;opacity:.7;font-size:13px}
+.phone .row{border-top:1px solid #2c2433;padding:10px 0}
+.phone .row b{font-size:14px}
+.phone .row .ty{float:right;font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.75}
+.phone .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.phone .stackmini{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-width:150px}
+.phone .stackmini .chip{width:100%}
+
+/* chips & structures */
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--c);color:#fff;font-weight:700;font-size:15px;min-height:34px;white-space:nowrap;border:0}
+button.chip{min-height:40px;padding:6px 14px}
+.chip.cur{outline:3px solid var(--acc);outline-offset:2px}
+.struct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--panel);min-height:58px}
+.struct .end{font-size:13px;color:var(--mut)}
+.struct.stack{flex-direction:column-reverse;align-items:stretch;width:180px;padding:10px}
+.struct.stack .chip{width:100%}
+.struct .empty{color:var(--mut);font-style:italic;font-size:15px}
+.lcell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lcell .mk{font-size:12px;color:var(--mut);height:16px}
+.lcell.is .mk{color:var(--ink);font-weight:700}
+.nocur{font-size:13px;color:var(--mut);margin-top:6px}
+
+/* section */
+.sechead{background:var(--brand);color:#fff;padding:30px 0 34px}
+.sechead .tag{font-size:15px;opacity:.85;margin:0 0 6px}
+.sechead p.lead{font-size:19px;max-width:44em;margin:0}
+.body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;margin-top:28px}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}}
+.body.wide{grid-template-columns:minmax(0,1fr)}.body.wide>div:first-child{max-width:940px}
+.body.wide .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:800px){.body.wide .side{grid-template-columns:minmax(0,1fr)}}
+.merk{border-left:6px solid var(--acc);background:var(--panel);padding:14px 16px;border-radius:0 12px 12px 0;margin:0 0 14px}
+.merk h3{font-size:16px;margin:0 0 4px}
+.merk p:last-child,.merk pre:last-child{margin-bottom:0}
+.bluej{border:2px solid var(--brand);border-radius:14px;padding:16px;margin-bottom:16px}
+.bluej h3{color:var(--hi);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.bluej .ann{font-family:"Atkinson Hyperlegible",sans-serif;font-size:13px;font-weight:700;background:var(--acc);color:#3b2a00;padding:2px 8px;border-radius:6px}
+.bluej ol{padding-left:1.2em;margin:0 0 .8em}
+.bluej li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 1em}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Sora,sans-serif;font-size:14px}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 1em}
+@media(max-width:700px){.compare{grid-template-columns:minmax(0,1fr)}}
+.compare div{background:var(--panel);border-radius:12px;padding:12px}
+.compare div.best{outline:2px solid var(--ok)}
+.compare b{display:block;margin-bottom:4px}
+
+/* exercises */
+.ex{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:0 0 18px}
+.ex .exh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ex .exh h3{margin:0}
+.ex .ty{font-size:13px;color:var(--mut)}
+.ex .done{color:var(--ok);font-weight:700;font-size:14px}
+.ex .prompt{margin:10px 0 12px}
+.ops{list-style:none;padding:0;margin:0 0 12px;counter-reset:o}
+.ops li{font-family:"JetBrains Mono",monospace;font-size:15px;padding:3px 0;counter-increment:o}
+.ops li::before{content:counter(o) ". ";color:var(--mut)}
+.lbl{font-size:14px;color:var(--mut);margin:10px 0 6px}
+.pal{display:flex;gap:6px;flex-wrap:wrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb.ok,.fb.bad{font-weight:700}
+.fb .ex2{display:block;font-weight:400;color:var(--ink);margin-top:4px}
+.steps{margin-top:12px;display:grid;gap:8px}
+.steps .st{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center}
+@media(max-width:600px){.steps .st{grid-template-columns:minmax(0,1fr)}}
+.steps .st code{font-size:14px}
+.tok{font-family:"JetBrains Mono",monospace;font-size:15px;min-height:42px;padding:6px 12px;background:var(--panel)}
+.line{min-height:54px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.line .ph{color:var(--mut);font-size:15px;padding:0 6px}
+.code{font-family:"JetBrains Mono",monospace;font-size:14.5px;background:var(--code);border-radius:12px;padding:8px 0;overflow-x:auto}
+.code button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:transparent;min-height:30px;padding:3px 12px;white-space:pre;font:inherit}
+.code button:hover{background:light-dark(#ebe5f2,#262130)}
+.code .n{display:inline-block;width:2.2em;color:var(--mut);user-select:none}
+.code button.wrong{background:var(--badbg)}
+.code button.right{background:var(--okbg);font-weight:600}
+.olist{display:grid;gap:6px}
+.olist button{text-align:left;font-family:"JetBrains Mono",monospace;font-size:14.5px;white-space:pre;overflow-x:auto;min-height:40px;padding:6px 12px;background:var(--panel)}
+.oans{min-height:60px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:grid;gap:4px}
+.oans button{background:var(--code);border-color:transparent}
+.mc{display:grid;gap:8px}
+.mc button{text-align:left;background:var(--panel)}
+.mc button.right{background:var(--okbg);border-color:var(--ok)}
+.mc button.wrong{background:var(--badbg);border-color:var(--bad)}
+.match{display:grid;gap:10px}
+.match .mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel)}
+@media(max-width:700px){.match .mi{grid-template-columns:minmax(0,1fr)}}
+.match .opts{display:flex;gap:4px;flex-wrap:wrap}
+.match .opts button{min-height:40px;padding:4px 10px;font-size:15px}
+.match .opts button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.match .mi.r{outline:2px solid var(--ok)}
+.match .mi.w{outline:2px solid var(--bad)}
+.fig{background:var(--panel);border-radius:12px;padding:10px;margin:0 0 12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:560px;color:var(--ink)}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:30px 0 50px;flex-wrap:wrap}
+.pager a{display:inline-block;padding:12px 16px;border-radius:10px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink)}
+
+.bars{margin:0 0 16px}.brow{display:grid;grid-template-columns:6.5em minmax(0,1fr) minmax(0,13em);gap:10px;align-items:center;margin:6px 0}
+@media(max-width:600px){.brow{grid-template-columns:6em minmax(0,1fr)}.brow .small{grid-column:1/-1}}
+.when{display:grid;grid-template-columns:6.5em repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px;font-size:15px;min-width:520px}
+.scroll{overflow-x:auto}
+.when div,.castflow div{padding:8px 10px;border-radius:10px;background:var(--panel)}
+.when div:nth-child(-n+4),.when div:nth-child(4n+1){background:transparent}
+.okc{background:var(--okbg)!important;color:var(--ok)}.badc{background:var(--badbg)!important;color:var(--bad)}
+.castflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 1em;text-align:center;font-family:"JetBrains Mono",monospace;font-size:14px}
+@media(max-width:600px){.castflow{grid-template-columns:repeat(2,minmax(0,1fr))}.when{font-size:13px;grid-template-columns:5em repeat(3,minmax(0,1fr))}}
+
+.phone .rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.phone .rh .ty{float:none;font-family:"Atkinson Hyperlegible",sans-serif;font-size:13px}
+.phone .now small{display:block}
+.phone .cover{font-size:26px}
+.sc{display:inline-flex;flex-direction:column;justify-content:center;padding:5px 12px;border-radius:12px;background:var(--c);color:#fff;line-height:1.15;min-height:40px}
+.sc b{font-size:14px}.sc small{font-size:11px;opacity:.85}
+.sc.cur{outline:3px solid var(--acc);outline-offset:2px}
+.qrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.qrow .end,.phone .end{font-size:12px;color:#fff;opacity:.7}
+.srow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;align-items:start;margin-top:8px}
+.scol{display:flex;flex-direction:column;gap:4px}.scol .sc{width:100%}
+.note{color:var(--acc);font-size:14px;margin:8px 0 0;line-height:1.35}
+.note.side{margin:4px 0 0}
+.note .ar{font-weight:700;font-size:16px;margin-right:2px}
+.road{background:var(--panel);padding:8px 0 18px}
+.road h2{margin-top:1em}
+.steps5{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.steps5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps5{grid-template-columns:minmax(0,1fr)}}
+.steps5 a{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;border-top:5px solid var(--hi)}
+.steps5 a:hover{outline:2px solid var(--hi)}
+.steps5 .n{font-family:Sora,sans-serif;font-weight:800;font-size:22px;color:var(--hi)}
+.steps5 .std{font-size:13px;color:var(--mut)}
+.steps5 b{font-family:Sora,sans-serif;font-size:17px}
+.steps5 span:last-child{font-size:15px;color:var(--mut)}
+/* home list */
+.units{display:grid;gap:8px;margin:20px 0 30px}
+.unit{display:grid;grid-template-columns:5.5em minmax(0,1fr) 9em;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.unit:hover{outline:2px solid var(--hi)}
+.unit .std{font-size:14px;color:var(--mut)}
+.unit b{font-family:Sora,sans-serif;font-size:17px;display:block}
+.unit span.d{font-size:15px;color:var(--mut)}
+.bar{display:block;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hi)}
+.unit .pc{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+@media(max-width:640px){.unit{grid-template-columns:minmax(0,1fr)}}
+.legend3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 0}
+@media(max-width:700px){.legend3{grid-template-columns:minmax(0,1fr)}}
+.legend3 div{border-top:5px solid var(--k);padding:10px 12px;background:var(--panel);border-radius:0 0 12px 12px}
+.legend3 b{font-family:Sora,sans-serif}
+.teach{border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px;margin:0 0 40px}
+.small{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.fb{animation:pop .2s ease-out}@keyframes pop{from{transform:translateY(-4px);opacity:0}}}
+@media(max-width:600px){table{font-size:13px}}
+
+/* Abitur-Übersicht */
+.abihero{background:var(--brand);color:#fff;padding:30px 0 36px}
+.abihero p{font-size:19px;max-width:44em}
+.abihero .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:820px){.abihero .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.abihero .facts div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}
+.abihero .facts b{display:block;font-family:Sora,sans-serif;font-size:20px}
+.feature{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--panel);border:2px solid var(--hi);border-radius:16px;padding:16px 18px;margin:26px 0 6px;text-decoration:none;color:var(--ink)}
+.feature:hover{background:var(--code)}
+.feature .ic{width:54px;height:54px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:26px}
+.feature b{font-family:Sora,sans-serif;font-size:20px;display:block}
+.feature .go{font-weight:700;color:var(--hi);white-space:nowrap}
+@media(max-width:600px){.feature{grid-template-columns:auto minmax(0,1fr)}.feature .go{grid-column:1/-1}}
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.vtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:0 0 14px}
+.ifgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.ifstack{display:flex;flex-direction:column;gap:14px}
+@media(max-width:1000px){.ifgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ifgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ifgrid{grid-template-columns:minmax(0,1fr)}}
+.ifcol>h3{font-size:16px;background:var(--if);color:#fff;padding:10px 12px;border-radius:12px;margin:0 0 8px;min-height:5.2em;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.ifcol>h3 small{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;font-size:13.5px;line-height:1.3;opacity:.95}
+.sp{background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:8px;border-left:5px solid var(--if)}
+.sp>b{display:block;font-size:15.5px;line-height:1.3;margin-bottom:4px}
+.sp ul{margin:4px 0 6px;padding-left:1.1em;font-size:14.5px;line-height:1.4}
+.sp li{margin:2px 0}
+.sp .fk{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.qc{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.qchip{font-size:12.5px;line-height:1.2;padding:3px 7px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);white-space:nowrap;color:var(--ink);text-decoration:none}
+.qchip.q1{border-color:var(--q)}.qchip.q2{border-color:var(--l)}.qchip.ef{border-style:dashed}
+.qchip.tr{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.gap{display:inline-block;font-size:12.5px;line-height:1.3;padding:3px 7px;border-radius:8px;background:light-dark(#fff3bf,#3a3110);color:light-dark(#6b4e00,#ffe08a);margin-top:4px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tl .qh{font-family:Sora,sans-serif;font-weight:700;font-size:15px;margin:0 0 6px;color:var(--mut)}
+.uv{background:var(--panel);border-radius:12px;padding:12px;border-top:5px solid var(--uvc);height:calc(100% - 26px);display:flex;flex-direction:column;gap:4px}
+.uv .id{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mut)}
+.uv b{font-family:Sora,sans-serif;font-size:16px;line-height:1.25}
+.uv ul{margin:2px 0;padding-left:1.1em;font-size:14px;line-height:1.4}
+.uv .h{font-size:13px;color:var(--mut);margin-top:auto}
+.uv a.trn{display:inline-block;margin-top:6px;background:var(--brand);color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:700;font-size:15px}
+.uv .soon{font-size:13px;color:var(--mut);font-style:italic}
+.uv.now{outline:3px solid var(--acc)}
+.star{display:inline-block;font-size:12px;font-weight:700;background:var(--q);color:#fff;border-radius:6px;padding:2px 7px;margin-bottom:5px}
+.sp.also{border:2px dashed var(--acc);border-left:5px solid var(--if)}
+.alsonote{display:block;font-size:13px;color:var(--mut);margin-top:5px;font-style:italic}
+.sp li.cur{background:light-dark(#ffe8cc,#3a2410);border:2px solid var(--s);border-radius:8px;padding:5px 7px;margin:5px 0 5px -1.1em;list-style:none}
+.curlab{display:block;font-size:12px;font-weight:700;color:var(--s)}
+.legend .star,.legend .curlab{display:inline;margin:0}
+.four{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
+.four li{border:3px solid var(--q);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;background:var(--panel)}
+.four li.now{border-color:var(--s);background:light-dark(#ffe8cc,#3a2410)}
+.four .n{font-family:Sora,sans-serif;font-weight:800;font-size:28px;color:var(--q);line-height:1}
+.four li.now .n{color:var(--s)}
+.four b{font-family:Sora,sans-serif;font-size:18px;line-height:1.2}
+.four .w{font-weight:700;font-size:14px;color:var(--mut);margin-top:auto}
+.four a{font-weight:700;color:var(--hi)}
+.sp.abisp{border:3px solid var(--q);border-left:5px solid var(--if)}
+.abicol{outline:3px solid var(--q);outline-offset:5px;border-radius:12px}
+.star.big{display:block;text-align:center;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="#start"><i></i>Informatik-Training</a><nav class="scroll" id="nav"></nav></div></header>
+<main id="app"><div class="wrap"><p>SoundQ Training wird geladen …</p></div></main>
+
+<script>
+{
+/* ---------- Daten: Songs (ausgedacht) ---------- */
+const SONGS={
+ neonlicht:['Neonlicht','Die Kassetten',215,'#2f5fe0'],
+ otto:['Otto','Rentner Rockband',182,'#0b8fae'],
+ morgenrot:['Morgenrot','Lina Vogt',247,'#c2255c'],
+ bahnsteig:['Bahnsteig 7','Die Kassetten',198,'#6741d9'],
+ rekorder:['Kassettenrekorder','Die Kassetten',231,'#d9480f'],
+ relief:['Reliefpfeiler','Lina Vogt',204,'#5c7c0a']
+};
+const VAR={queue:'alsNaechstes',stack:'verlauf',list:'songs'};
+const KIND={queue:'Queue<Song>',stack:'Stack<Song>',list:'List<Song>'};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KW=/\b(public|private|class|void|int|boolean|new|while|if|else|return|null|true|false|String)\b/g;
+const hl=s=>esc(s).replace(KW,'<span class="kw">$1</span>');
+const chip=(k,cls='')=>`<span class="chip ${cls}" style="--c:${SONGS[k][3]}">${esc(SONGS[k][0])}</span>`;
+
+/* ---------- Simulation der Abiturklassen ---------- */
+function step(kind,st,op){
+ const s={items:st.items.slice(),cur:st.cur};
+ if(typeof op==='object'){op.fn(s);return s}
+ const [m,a]=op.split(' '),n=()=>s.items.length;
+ switch(m){
+  case 'enqueue':case 'push':case 'append': if(a) s.items.push(a); break;
+  case 'dequeue': s.items.shift(); break;
+  case 'pop': s.items.pop(); break;
+  case 'toFirst': if(n()) s.cur=0; break;
+  case 'toLast': if(n()) s.cur=n()-1; break;
+  case 'next': if(s.cur>=0) s.cur=s.cur+1<n()?s.cur+1:-1; break;
+  case 'setContent': if(s.cur>=0&&a) s.items[s.cur]=a; break;
+  case 'insert': if(!a) break; if(s.cur>=0){s.items.splice(s.cur,0,a);s.cur++} else if(!n()) s.items.push(a); break;
+  case 'remove': if(s.cur>=0){s.items.splice(s.cur,1); if(s.cur>=n()) s.cur=-1} break;
+ }
+ return s;
+}
+const opLabel=(kind,op)=>{ if(typeof op==='object') return op.label; const [m,a]=op.split(' '); return `${VAR[kind]}.${m}(${a||''});`};
+const run=(kind,init,ops)=>{let s={items:init.items.slice(),cur:init.cur},out=[];for(const o of ops){s=step(kind,s,o);out.push(s)}return out};
+
+function drawState(kind,s,opt={}){
+ const click=opt.click, items=s.items;
+ if(kind==='stack'){
+  return `<div class="struct stack">${items.length?items.map((k,i)=>click?`<button class="chip" style="--c:${SONGS[k][3]}" data-a="rm" data-id="${opt.id}" data-v="${i}" aria-label="${esc(SONGS[k][0])} entfernen">${esc(SONGS[k][0])}</button>`:chip(k)).join(''):'<span class="empty">(leer)</span>'}<span class="end">${items.length?'▲ oben':''}</span></div>`;
+ }
+ const cells=items.map((k,i)=>{
+  const isCur=kind==='list'&&s.cur===i;
+  const c=click?`<button class="chip ${isCur?'cur':''}" style="--c:${SONGS[k][3]}" data-a="${kind==='list'&&opt.mark?'mark':'rm'}" data-id="${opt.id}" data-v="${i}">${esc(SONGS[k][0])}</button>`:chip(k,isCur?'cur':'');
+  return kind==='list'?`<span class="lcell ${isCur?'is':''}">${c}<span class="mk">${isCur?'▲ aktuell':''}</span></span>`:c;
+ }).join(kind==='queue'?'':'<span class="end">→</span>');
+ const pre=kind==='queue'&&items.length?'<span class="end">vorne</span>':'';
+ const post=kind==='queue'&&items.length?'<span class="end">hinten</span>':'';
+ const nc=kind==='list'&&items.length&&s.cur<0?'<div class="nocur">kein aktuelles Element</div>':'';
+ return `<div><div class="struct ${kind}">${pre}${items.length?cells:'<span class="empty">(leer)</span>'}${post}</div>${nc}</div>`;
+}
+
+/* ---------- Implementationsdiagramme ---------- */
+function box(x,y,w,name,attrs,meths,o={}){
+ const lh=17;let s='';
+ s+=`<text x="${x+w/2}" y="${y+19}" text-anchor="middle" font-weight="700" font-family="Sora,sans-serif" font-size="14">${esc(name)}</text>`;
+ let yy=y+28;
+ const hr=v=>`<line x1="${x}" y1="${v}" x2="${x+w}" y2="${v}" stroke="currentColor"/>`;
+ if(!o.compact||attrs.length||meths.length){
+  s+=hr(yy);
+  if(attrs.length){attrs.forEach((a,i)=>s+=`<text x="${x+8}" y="${yy+16+i*lh}">${esc(a)}</text>`);yy+=attrs.length*lh+8}else yy+=12;
+  s+=hr(yy);
+  if(meths.length){meths.forEach((a,i)=>s+=`<text x="${x+8}" y="${yy+16+i*lh}">${esc(a)}</text>`);yy+=meths.length*lh+8}else yy+=12;
+ }
+ let t='';
+ if(o.tmpl){const tw=o.tmpl.length*7.3+16,tx=x+w-22,ty=y-12;
+  t=`<rect x="${tx}" y="${ty}" width="${tw}" height="24" fill="var(--bg)" stroke="currentColor" stroke-dasharray="5 3"/><text x="${tx+8}" y="${ty+16}">${esc(o.tmpl)}</text>`}
+ return `<rect x="${x}" y="${y}" width="${w}" height="${yy-y}" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" rx="2"/>`+s+t;
+}
+const arrow=(pts,labels)=>`<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>`+labels.map(([t,x,y])=>`<text x="${x}" y="${y}" font-weight="700">${esc(t)}</text>`).join('');
+const svgWrap=(vb,inner,title)=>`<svg viewBox="${vb}" role="img" aria-label="${esc(title)}" font-family="JetBrains Mono,monospace" font-size="12" fill="currentColor"><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker><marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/></marker></defs>${inner}</svg>`;
+
+const DIA1=svgWrap('0 0 860 420',
+ box(10,10,345,'Player',[],['+ Player()','+ abspielen(pSong : Song) : void','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibAktuellenSong() : Song','+ warteschlangeAusgeben() : void','+ gibAnzahlInWarteschlange() : int','+ gesamtspielzeit() : int'])+
+ box(510,40,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
+ box(300,310,450,'Song',['- interpret : String'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getInterpret() : String'])+
+ box(640,120,200,'Medium {abstract}',['- titel : String','- dauer : int'],['+ getTitel() : String','+ getDauer() : int'])+
+ `<polyline points="700,310 700,236" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/>`+
+ arrow('355,60 510,60',[['- alsNaechstes',362,52],['1',496,78]])+
+ arrow('175,192 175,360 300,360',[['- aktuell',182,280],['0..1',262,352]]),
+ 'Implementationsdiagramm: Player kennt über alsNaechstes genau eine Queue mit ContentType Song und über aktuell höchstens einen Song. Song erbt von der abstrakten Klasse Medium.');
+
+const DIA2=svgWrap('0 0 980 600',
+ box(10,10,445,'Player',[],['+ abspielen(pSong : Song) : void','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ zurueck() : Song','+ warteschlangeUmdrehen() : void','+ playlistHinzufuegen(pPlaylist : Playlist) : void','+ playlistUmgedrehtEinreihen(pPlaylist : Playlist) : void'])+
+ box(520,10,450,'Playlist',['- name : String'],['+ Playlist(pName : String)','+ getSongs() : List<Song>','+ songHinzufuegen(pSong : Song) : void','+ gesamtdauer() : int','+ songsVonAusgeben(pInterpret : String) : void','+ einfuegenAn(pSong : Song, pPosition : int) : void','+ alleLoeschenVon(pInterpret : String) : void','+ umdrehen() : void'])+
+ box(90,310,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
+ box(370,310,110,'Stack',[],[],{tmpl:'ContentType : Song'})+
+ box(700,310,110,'List',[],[],{tmpl:'ContentType : Song'})+
+ box(10,460,450,'Song',['- interpret : String'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getInterpret() : String'])+
+ `<text x="235" y="585" text-anchor="middle" font-size="11" font-style="italic">Song erbt titel, dauer, getTitel() und getDauer() von Medium</text>`+
+ arrow('145,175 145,310',[['- alsNaechstes',153,250],['1',153,302]])+
+ arrow('420,175 420,310',[['- verlauf',428,250],['1',428,302]])+
+ arrow('40,175 40,460',[['- aktuell',48,400],['0..1',48,452]])+
+ arrow('755,226 755,310',[['- songs',763,270],['1',763,302]]),
+ 'Implementationsdiagramm der ganzen App: Player kennt eine Queue und einen Stack mit ContentType Song und höchstens einen aktuellen Song. Playlist kennt eine List mit ContentType Song.');
+
+const dbox=(x,y,w,h,t,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x+w/2}" y="${y+19}" text-anchor="middle" font-weight="700" font-family="Sora,sans-serif" font-size="14">${esc(t)}</text>${sub?`<text x="${x+w/2}" y="${y+35}" text-anchor="middle" font-style="italic" font-size="11">${esc(sub)}</text>`:''}`;
+const obj=(x,y,w,t1,t2)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" text-decoration="underline" font-weight="700">${esc(t1)}</text><text x="${x+w/2}" y="${y+37}" text-anchor="middle" font-size="11">${esc(t2)}</text>`;
+const song=(x,y,w,k)=>`<rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="${SONGS[k]?SONGS[k][3]:'#868e96'}"/><text x="${x+w/2}" y="${y+21}" text-anchor="middle" fill="#fff" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif" font-size="14">${esc(SONGS[k]?SONGS[k][0]:k)}</text>`;
+const line=(pts,dash)=>`<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5" ${dash?'stroke-dasharray="6 4"':''} marker-end="url(#ah)"/>`;
+const T=(t,x,y,extra='')=>`<text x="${x}" y="${y}" ${extra}>${esc(t)}</text>`;
+
+const F_EIGEN=svgWrap('0 0 960 300',
+ box(10,20,255,'SongListe',['- anzahl : int'],['+ SongListe()','+ istLeer() : boolean','+ gibAnzahl() : int','+ anhaengen(pSong : Song) : void','+ gib(pIndex : int) : Song','+ ausgeben() : void'])+
+ box(340,20,355,'SongKnoten',[],['+ SongKnoten(pInhalt : Song)','+ getInhalt() : Song','+ getNachfolger() : SongKnoten','+ setNachfolger(pNachfolger : SongKnoten) : void'])+
+ box(760,20,195,'Song',['- interpret : String'],['+ getInterpret() : String'])+
+ box(760,175,195,'Medium {abstract}',['- titel : String','- dauer : int'],[])+
+ `<polyline points="857,175 857,98" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/>`+
+ arrow('265,50 340,50',[['- erster',272,40],['0..1',302,68]])+
+ arrow('265,95 340,95',[['- letzter',272,87],['0..1',302,113]])+
+ arrow('695,50 760,50',[['- inhalt',698,40],['1',746,68]])+
+ arrow('560,138 560,190 440,190 440,138',[['- nachfolger',568,186],['0..1',446,158]]),
+ 'Implementationsdiagramm der eigenen Liste: SongListe kennt den ersten und den letzten SongKnoten, jeder SongKnoten kennt einen Song und seinen Nachfolger. Song erbt von Medium.');
+
+const F_KETTE=svgWrap('0 0 820 170',
+ obj(10,20,130,'songs','SongListe')+
+ obj(220,20,120,'k1','SongKnoten')+obj(420,20,120,'k2','SongKnoten')+obj(620,20,120,'k3','SongKnoten')+
+ line('140,43 220,43')+T('erster',150,34,'font-size="11"')+
+ line('340,43 420,43')+T('nachfolger',348,34,'font-size="11"')+
+ line('540,43 620,43')+T('nachfolger',548,34,'font-size="11"')+
+ line('740,43 772,43')+T('null',776,47,'font-weight="700"')+
+ line('280,66 280,110')+line('480,66 480,110')+line('680,66 680,110')+
+ T('inhalt',286,92,'font-size="11"')+
+ song(225,110,110,'neonlicht')+song(425,110,110,'otto')+song(625,110,110,'morgenrot'),
+ 'Objektdiagramm: Die SongListe songs zeigt auf drei verkettete Knoten mit den Songs Neonlicht, Otto und Morgenrot. Der letzte Knoten zeigt auf null.');
+
+const col=(x,a,b,c,op)=>`<g opacity="${op}">`+box(x,20,210,a,[],[],{compact:1})+box(x,110,210,b,[],[],{compact:1})+box(x,200,210,c,[],[],{compact:1})+arrow(`${x+105},48 ${x+105},110`,[['- erster',x+112,84]])+arrow(`${x+105},138 ${x+105},200`,[['- inhalt',x+112,174]])+`</g>`;
+const F_COPY=svgWrap('0 0 760 260',
+ col(10,'SongListe','SongKnoten','Song',1)+col(275,'PodcastListe','PodcastKnoten','Podcastfolge',1)+col(540,'HoerbuchListe','HoerbuchKnoten','Hoerbuch',.35)+
+ `<text x="252" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="var(--hi)">=</text><text x="517" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="var(--hi)">=</text>`+
+ T('gleicher Code, nur andere Typnamen',382,252,'text-anchor="middle" fill="var(--hi)" font-weight="700"'),
+ 'Drei kopierte Listen nebeneinander: SongListe, PodcastListe und HoerbuchListe mit je eigener Knotenklasse. Der Aufbau ist jedes Mal gleich.');
+
+const F_OBJECT=svgWrap('0 0 840 320',
+ box(10,20,280,'ObjektListe',[],['+ anhaengen(pObjekt : Object) : void','+ gib(pIndex : int) : Object'])+
+ box(360,20,170,'ObjektKnoten',[],[])+
+ box(610,20,140,'Object',[],[])+
+ arrow('290,45 360,45',[['- erster',296,37]])+
+ arrow('530,45 610,45',[['- inhalt',536,37],['1',596,63]])+
+ box(580,130,200,'Medium {abstract}',[],[])+
+ `<polyline points="680,130 680,72" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/>`+
+ box(520,250,130,'Song',[],[])+box(690,250,140,'Podcastfolge',[],[])+
+ `<polyline points="585,250 585,215 680,215 680,182" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/><polyline points="760,250 760,215 680,215" fill="none" stroke="currentColor" stroke-width="1.5"/>`+
+ T('erbt von',688,105,'font-size="11"')+T('erbt von',768,205,'font-size="11"')+
+ T('In die ObjektListe passt alles,',10,220,'font-weight="700"')+T('denn jede Klasse erbt von Object.',10,238,'font-weight="700"'),
+ 'Klassendiagramm der Object-Variante: ObjektListe und ObjektKnoten speichern Object. Song und Podcastfolge erben von Medium, Medium erbt von Object.');
+
+const F_GEN=svgWrap('0 0 960 240',
+ box(10,30,310,'MeineListe',['- anzahl : int'],['+ istLeer() : boolean','+ gibAnzahl() : int','+ anhaengen(pInhalt : ContentType) : void','+ gib(pIndex : int) : ContentType','+ getErstes() : ContentType','+ ausgeben() : void'],{tmpl:'ContentType'})+
+ box(440,30,420,'Knoten',['- inhalt : ContentType'],['+ Knoten(pInhalt : ContentType)','+ getInhalt() : ContentType','+ getNachfolger() : Knoten<ContentType>','+ setNachfolger(pNachfolger : Knoten<ContentType>) : void'],{tmpl:'ContentType'})+
+ arrow('320,70 440,70',[['- erster',328,62],['0..1',402,88]])+
+ arrow('320,115 440,115',[['- letzter',328,107],['0..1',402,133]])+
+ arrow('720,170 720,215 560,215 560,170',[['- nachfolger',728,211],['0..1',566,190]]),
+ 'Implementationsdiagramm der generischen Liste: MeineListe und Knoten mit dem Typparameter ContentType, gezeichnet als gestrichelter Kasten an der Klasse.');
+
+const F_BIND=svgWrap('0 0 960 250',
+ box(380,24,140,'MeineListe',[],[],{tmpl:'ContentType'})+T('einmal geschrieben',450,96,'text-anchor="middle" font-style="italic" font-size="11"')+
+ line('420,102 100,160',true)+line('450,102 380,160',true)+line('480,102 690,160',true)+
+ box(30,170,140,'MeineListe',[],[],{tmpl:'ContentType : Song'})+box(310,170,140,'MeineListe',[],[],{tmpl:'ContentType : Medium'})+box(620,170,140,'MeineListe',[],[],{tmpl:'ContentType : Podcastfolge'})+
+ T('songs',100,242,'text-anchor="middle" font-size="12"')+T('alles (Songs und Podcasts)',380,242,'text-anchor="middle" font-size="12"')+T('podcasts',690,242,'text-anchor="middle" font-size="12"'),
+ 'Aus der einen generischen Klasse MeineListe mit Typparameter ContentType entstehen in der Mediathek drei Listen: ContentType Song, Medium und Podcastfolge.');
+
+const BARS=`<div class="bars"><div class="small" style="margin-bottom:6px">Klassen, die ihr für Songs, Podcastfolgen und Hörbücher schreiben müsst:</div>
+${[['Kopieren',6,'6 Klassen'],['Object',2,'2 Klassen, aber Casts überall'],['Generisch',2,'2 Klassen, keine Casts']].map(([n,v,t])=>`<div class="brow"><span>${n}</span><span class="bar"><i style="width:${v/6*100}%"></i></span><span class="small">${t}</span></div>`).join('')}</div>`;
+const WHEN=`<div class="scroll"><div class="when"><div></div><div><b>Schreiben</b></div><div><b>Übersetzen</b><br><span class="small">Compiler</span></div><div><b>Ausführen</b><br><span class="small">Programm läuft</span></div>
+<div><b>Object</b></div><div></div><div class="okc">✓ kein Fehler gemeldet</div><div class="badc">✗ ClassCastException, App stürzt ab</div>
+<div><b>Generisch</b></div><div></div><div class="badc">✗ Fehlermeldung beim Übersetzen</div><div class="okc">✓ falscher Typ kann gar nicht vorkommen</div></div></div>
+<p class="small">Wann fällt auf, dass eine Podcastfolge in einer Song-Liste gelandet ist? Je früher, desto besser.</p>`;
+const FIGS={};
+
+/* ---------- Inhalte ---------- */
+const S=[];
+
+S.push({id:'eigene',wide:true,std:'Std. 1',phase:'Phase A',title:'Songs und Podcasts in die Mediathek',
+ short:'Warum unsere eigene SongListe dafür nicht reicht',
+ lead:'SoundQ startet ohne neue Technik: mit eurer eigenen verketteten Liste für Songs. Das klappt gut, bis neue Anforderungen kommen.',
+ html:`<p>Eure <code>SongListe</code> besteht aus Knoten. Jeder <code>SongKnoten</code> speichert einen Song und kennt seinen Nachfolger. Die Liste merkt sich den ersten und den letzten Knoten und die Anzahl. So sieht das als Implementationsdiagramm aus:</p>
+ <div class="fig">${F_EIGEN}</div>
+ <p>Die Klasse <code>Mediathek</code> von SoundQ legt damit ihre Songs an:</p>
+ <pre><code>${hl('SongListe songs = new SongListe();\nsongs.anhaengen(new Song("Neonlicht", "Die Kassetten", 215));\nsongs.anhaengen(new Song("Otto", "Rentner Rockband", 182));\nsongs.anhaengen(new Song("Morgenrot", "Lina Vogt", 247));\nSong s = songs.gib(0);   // liefert Neonlicht')}</code></pre>
+ <p>Im Speicher entsteht eine Kette von Objekten:</p>
+ <div class="fig">${F_KETTE}</div>
+ <h3>Neue Anforderung: Podcastfolgen</h3>
+ <p>SoundQ soll jetzt auch Podcastfolgen verwalten, später Hörbücher. Song und Podcastfolge erben beide von der abstrakten Klasse <code>Medium</code> (Titel und Dauer). Eine Podcastfolge hat aber keinen Interpreten. In die SongListe passen nur Songs.</p>
+ <h3>Versuch 1: Kopieren</h3>
+ <p>Ihr kopiert SongListe und SongKnoten zu PodcastListe und PodcastKnoten und ersetzt überall Song durch Podcastfolge. Für Hörbücher kommt die dritte Kopie:</p>
+ <div class="fig">${F_COPY}</div>
+ <h3>Versuch 2: Object</h3>
+ <p>Ihr baut eine ObjektListe, die <code>Object</code> speichert. Weil jede Klasse von Object erbt, passt alles hinein:</p>
+ <div class="fig">${F_OBJECT}</div>
+ <p>Beim Herausholen liefert <code>gib(i)</code> aber nur ein Object. Ihr müsst es mit einem Cast umwandeln, zum Beispiel in <code>alleInterpretenAusgeben()</code> der Mediathek:</p>
+ <div class="castflow"><div>alles.gib(i)<br><span class="small">liefert Object</span></div><div>(Song)<br><span class="small">Cast</span></div><div class="okc">Song drin?<br>✓ klappt</div><div class="badc">Podcastfolge drin?<br>✗ ClassCastException</div></div>
+ <p>Beide Versuche funktionieren irgendwie. In den Übungen findet ihr heraus, was daran stört.</p>`,
+ merk:[
+  ['Nachteile ohne Generizität','<b>Kopieren:</b> Der Code ist nicht wiederverwendbar. Jede Kopie muss einzeln gepflegt werden, ein Fehler steckt in allen Kopien. <b>Object:</b> Beim Herausholen braucht man Casts. Ein falscher Typ fällt erst beim Ausführen auf (<code>ClassCastException</code>), nicht schon beim Übersetzen.']
+ ],
+ bluej:{proj:'Stufe 1 „Mediathek“',steps:[
+  'Im Projekt sind <code>Medium</code>, <code>Song</code>, <code>Podcastfolge</code>, <code>SongKnoten</code>, <code>SongListe</code>, <code>ObjektKnoten</code>, <code>ObjektListe</code> und <code>Mediathek</code> mit Beispieldaten.',
+  'Aufgabe 1: <code>PodcastKnoten</code> und <code>PodcastListe</code> durch Kopieren anlegen, in der Mediathek das Attribut <code>podcasts</code> ergänzen. Notiert, wie viele Stellen ihr ändern musstet.',
+  'Aufgabe 2 und 3: <code>gesamtdauerPodcasts()</code> und <code>gesamtdauerAlles()</code> implementieren, Letzteres mit der ObjektListe und einem Cast zu Medium.',
+  'Aufgabe 4: <code>alleInterpretenAusgeben()</code> ausführen und die ClassCastException lesen.'],
+  code:'public class Mediathek {\n    private SongListe songs;\n    private PodcastListe podcasts;   // Aufgabe 1\n    private ObjektListe alles;\n    // ...\n}'},
+ ex:[
+  {id:'k0',type:'mc',fig:'eigen',title:'Diagramm lesen',prompt:'Was bedeutet der Pfeil <code>- nachfolger</code> von SongKnoten zu SongKnoten mit <code>0..1</code>?',
+   options:[['Jeder Knoten kennt höchstens einen Nachfolger. Der letzte kennt keinen.',true,'Richtig. Beim letzten Knoten ist nachfolger null.'],['Jeder Knoten kennt alle anderen Knoten.',false,'Dann stünde dort 0..*.'],['Die Liste kennt den letzten Knoten.',false,'Das stimmt zwar (Pfeil letzter), aber dieser Pfeil geht von SongKnoten aus.']]},
+  {id:'k1',type:'mc',title:'Aufwärmen: Knoten zählen',prompt:'In der SongListe stehen Neonlicht, Otto und Morgenrot. Wie viele SongKnoten-Objekte gibt es?',
+   options:[['1',false,'Die Liste selbst kennt nur den ersten Knoten, aber jeder Song hat seinen eigenen Knoten.'],['3',true,'Richtig, ein Knoten pro Song.'],['4',false,'Das SongListe-Objekt ist kein Knoten.']]},
+  {id:'k2',type:'match',title:'Kopieren: Was muss sich ändern?',prompt:'Ihr kopiert die Methode <code>anhaengen</code> aus SongListe in PodcastListe. Welche Zeilen müsst ihr ändern?',
+   choices:['ändern','bleibt gleich'],
+   items:[
+    ['<code>public void anhaengen(Song pSong) {</code>',0,'Der Parametertyp wird zu Podcastfolge.'],
+    ['<code>SongKnoten neu = new SongKnoten(pSong);</code>',0,'Der Knotentyp wird zu PodcastKnoten.'],
+    ['<code>if (istLeer()) { erster = neu; }</code>',1,'Die Logik ist genau gleich.'],
+    ['<code>else { letzter.setNachfolger(neu); }</code>',1,'Die Logik ist genau gleich.'],
+    ['<code>letzter = neu;</code>',1,'Die Logik ist genau gleich.'],
+    ['<code>anzahl++;</code>',1,'Die Logik ist genau gleich. Nur zwei von sechs Zeilen ändern sich, und auch dort nur der Typname.']
+   ]},
+  {id:'k3',type:'mc',title:'Ein Fehler, zwei Kopien',prompt:'Ihr findet einen Fehler in <code>SongListe.anhaengen</code> und korrigiert ihn. Was ist mit PodcastListe?',
+   options:[['Die Korrektur gilt automatisch auch dort.',false,'Nein, PodcastListe ist eine eigene Klasse mit eigenem Code.'],['Der Fehler steckt dort weiter, bis ihn jemand auch dort korrigiert.',true,'Genau. Kopierter Code ist nicht wiederverwendbar und schwer zu pflegen.'],['BlueJ meldet, dass die Kopie veraltet ist.',false,'Das kann BlueJ nicht wissen.']]},
+  {id:'k5',type:'mc',fig:'copy',title:'Klassen zählen',prompt:'SoundQ verwaltet Songs, Podcastfolgen und Hörbücher mit kopierten Listen. Wie viele Listen- und Knotenklassen gibt es dann insgesamt?',
+   options:[['2',false,'Das wäre nur eine Liste mit Knoten.'],['3',false,'Jede Liste braucht auch ihre eigene Knotenklasse.'],['6',true,'Richtig: drei Listen und drei Knotenklassen mit fast gleichem Code. Mit Videos wären es schon 8.']]},
+  {id:'k4',type:'match',title:'ObjektListe: Wann fällt der Fehler auf?',prompt:'<code>ObjektListe</code> speichert <code>Object</code>. Wann fällt der Fehler auf?',
+   choices:['Compiler meldet Fehler','Fehler beim Ausführen','Kein Fehler'],
+   items:[
+    ['<code>ObjektListe l = new ObjektListe();<br>l.anhaengen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = (Song) l.gib(0);</code>',2,'Der Cast passt, weil wirklich ein Song drin ist.'],
+    ['<code>ObjektListe l = new ObjektListe();<br>l.anhaengen(new Podcastfolge("Datenschutz im Alltag", "Bits und Baeume", 13, 2140));<br>Song s = (Song) l.gib(0);</code>',1,'Der Compiler lässt den Cast zu. Erst beim Ausführen merkt Java, dass eine Podcastfolge kein Song ist: ClassCastException.'],
+    ['<code>ObjektListe l = new ObjektListe();<br>l.anhaengen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = l.gib(0);</code>',0,'gib(0) liefert Object. Ohne Cast darf man das nicht in einer Song-Variablen speichern.']
+   ]},
+  {id:'k6',type:'mc',title:'Die Mediathek testen',prompt:'In der <code>ObjektListe alles</code> stehen Songs und Podcastfolgen gemischt. <code>gesamtdauerAlles()</code> castet jedes Element zu <code>(Medium)</code> und funktioniert. <code>alleInterpretenAusgeben()</code> castet zu <code>(Song)</code> und stürzt ab. Warum?',
+   options:[['Jede Podcastfolge ist ein Medium, aber kein Song.',true,'Genau. Der Cast zu Medium passt immer, der Cast zu Song nur bei Songs. Der Compiler kann das nicht prüfen.'],['Der Cast zu Song ist verboten, der zu Medium erlaubt.',false,'Beide Casts lassen sich übersetzen. Erst beim Ausführen merkt Java, dass er nicht passt.'],['Die ObjektListe ist leer.',false,'Dann würde die Schleife gar nicht laufen und nichts abstürzen.']]}
+ ]});
+
+S.push({id:'generik',wide:true,std:'Std. 2',phase:'Phase A',title:'Eine Liste für alles, was SoundQ abspielt',
+ short:'Fachbegriff: generische Klasse',
+ lead:'Gesucht ist eine Liste, die man nur einmal schreibt und in die trotzdem nur passende Objekte hineinkommen. Genau das leisten generische Klassen.',
+ html:`<p>Die Idee: Die Liste wird nur einmal geschrieben. Statt eines festen Typs wie Song steht dort ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse:</p>
+ <div class="fig">${F_GEN}</div>
+ <p>Erst beim Erzeugen legt ihr fest, wofür der Platzhalter steht. Im Diagramm schreibt man dann zum Beispiel <code>ContentType : Song</code> in den gestrichelten Kasten. Aus der einen Klasse werden so beliebig viele passende Listen:</p>
+ <div class="fig">${F_BIND}</div>
+ <pre><code>${hl('MeineListe<Song> songs = new MeineListe<Song>();\nMeineListe<Podcastfolge> podcasts = new MeineListe<Podcastfolge>();\nMeineListe<Medium> alles = new MeineListe<Medium>();   // Songs und Podcasts\n\nSong s = songs.gib(0);          // kein Cast nötig\nint d = alles.gib(1).getDauer(); // jedes Medium hat eine Dauer')}</code></pre>
+ <h3>Was hat sich gelohnt?</h3>
+ ${BARS}
+ ${WHEN}
+ <p>Die Abiturklassen <code>Queue</code>, <code>Stack</code> und <code>List</code>, mit denen ihr ab der nächsten Stunde arbeitet, sind genau solche generischen Klassen.</p>`,
+ merk:[
+  ['Generische Klasse','Eine generische Klasse hat einen <b>Typparameter</b>, z. B. <code>&lt;ContentType&gt;</code>. Er ist ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird: <code>new MeineListe&lt;Song&gt;()</code>. Vorteile: <b>wiederverwendbar</b> (nur einmal geschrieben), <b>typsicher</b> (nur der festgelegte Typ passt hinein), <b>vom Compiler geprüft</b> (Fehler schon beim Übersetzen).'],
+  ['Nur Klassen als Typ','Als Inhaltstyp gehen nur Klassen. Statt <code>int</code> nimmst du <code>Integer</code>, statt <code>char</code> nimmst du <code>Character</code>.']
+ ],
+ bluej:{proj:'Stufe 2 „Generisch“',steps:[
+  'Neu sind <code>Knoten&lt;ContentType&gt;</code> (fertig) und <code>MeineListe&lt;ContentType&gt;</code>. SongListe bleibt zum Vergleich im Projekt.',
+  'Aufgabe 1: SongListe und MeineListe Zeile für Zeile vergleichen und in MeineListe <code>anhaengen</code> und <code>gib</code> ergänzen.',
+  'Aufgabe 2: In der Mediathek <code>gesamtdauerAlles()</code> und <code>alleInterpretenAusgeben()</code> ohne einen einzigen Cast schreiben.',
+  'Aufgabe 3: In <code>typpruefungTesten()</code> die // vor <code>songs.anhaengen(p);</code> entfernen und übersetzen. Was meldet der Compiler?'],
+  code:'public class MeineListe<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n    private int anzahl;\n\n    public void anhaengen(ContentType pInhalt) { /* Aufgabe 1 */ }\n    public ContentType gib(int pIndex) { /* Aufgabe 1 */ }\n}'},
+ ex:[
+  {id:'g1',type:'match',title:'Was meldet der Compiler?',prompt:'Jetzt mit der generischen <code>MeineListe</code>. Wann fällt der Fehler auf?',
+   choices:['Compiler meldet Fehler','Fehler beim Ausführen','Kein Fehler'],
+   items:[
+    ['<code>MeineListe&lt;Song&gt; l = new MeineListe&lt;Song&gt;();<br>l.anhaengen(new Podcastfolge("Datenschutz im Alltag", "Bits und Baeume", 13, 2140));</code>',0,'In eine Liste für Songs passt keine Podcastfolge. Das merkt schon der Compiler, das Programm startet gar nicht erst mit dem Fehler.'],
+    ['<code>MeineListe&lt;Song&gt; l = new MeineListe&lt;Song&gt;();<br>l.anhaengen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = l.getErstes();</code>',2,'Alles passt, und ein Cast ist nicht nötig.'],
+    ['<code>MeineListe&lt;Song&gt; l = new MeineListe&lt;Song&gt;();<br>Podcastfolge p = l.getErstes();</code>',0,'getErstes() liefert hier einen Song, keine Podcastfolge.'],
+    ['<code>MeineListe&lt;int&gt; zahlen = new MeineListe&lt;int&gt;();</code>',0,'int ist ein einfacher Datentyp. Richtig wäre MeineListe&lt;Integer&gt;.']
+   ]},
+  {id:'g2',type:'mc',title:'Was ist besser geworden?',prompt:'Welches Problem der ObjektListe löst <code>MeineListe&lt;ContentType&gt;</code>?',
+   options:[['Die Liste kann jetzt mehr Elemente speichern.',false,'Die Anzahl war nie das Problem.'],['Falsche Typen meldet schon der Compiler, und Casts sind nicht mehr nötig.',true,'Richtig. Dazu kommt: Die Klasse wird trotzdem nur einmal geschrieben.'],['Die Liste ist jetzt schneller.',false,'Die Geschwindigkeit ändert sich nicht.']]},
+  {id:'g6',type:'mc',fig:'bind',title:'Platzhalter einsetzen',prompt:'Welchen Rückgabetyp hat <code>getErstes()</code> bei einer <code>MeineListe&lt;Podcastfolge&gt;</code>?',
+   options:[['ContentType',false,'ContentType ist nur der Platzhalter in der Klasse. Beim Erzeugen wird er ersetzt.'],['Podcastfolge',true,'Richtig. Überall, wo ContentType steht, gilt jetzt Podcastfolge.'],['Object',false,'Das war bei der ObjektListe so. Hier ist kein Cast nötig.']]},
+  {id:'g7',type:'mc',fig:'bind',title:'Eine Liste für alles',prompt:'In der Mediathek gibt es <code>MeineListe&lt;Medium&gt; alles</code>. Was geht damit?',
+   options:[['<code>alles.gib(0).getDauer()</code> ohne Cast, weil jedes Medium eine Dauer hat.',true,'Richtig. Songs und Podcastfolgen passen beide hinein, weil sie von Medium erben.'],['<code>alles.gib(0).getInterpret()</code> ohne Cast.',false,'Nicht jedes Medium hat einen Interpreten. Der Compiler meldet einen Fehler.'],['In alles passen nur Objekte, die genau den Typ Medium haben.',false,'Auch Objekte von Unterklassen passen hinein, also Songs und Podcastfolgen.']]},
+  {id:'g3',type:'build',title:'Liste für Podcastfolgen erzeugen',prompt:'Baue die Anweisung, die eine generische Liste <code>folgen</code> für Podcastfolgen erzeugt.',
+   tokens:['MeineListe','<Podcastfolge>','folgen','=','new','MeineListe','<Podcastfolge>','();','<ContentType>','Object'],
+   answers:[['MeineListe','<Podcastfolge>','folgen','=','new','MeineListe','<Podcastfolge>','();']],
+   explain:'Der Typ in spitzen Klammern steht zweimal: bei der Variablen und beim Erzeugen. <code>ContentType</code> steht nur in der Klasse selbst.'},
+  {id:'g4',type:'bug',title:'Fehler im Umbau finden',prompt:'Beim Umbau zu <code>MeineListe&lt;ContentType&gt;</code> ist eine Zeile vergessen worden. Klicke sie an.',
+   code:['public class MeineListe<ContentType> {','    private Knoten<ContentType> erster;','    private Knoten<ContentType> letzter;','','    public void anhaengen(Song pInhalt) {','        Knoten<ContentType> neu = new Knoten<ContentType>(pInhalt);','        if (istLeer()) {','            erster = neu;','        } else {','            letzter.setNachfolger(neu);','        }','        letzter = neu;','        anzahl++;','    }','}'],
+   bug:4,explain:'Der Parameter hat noch den Typ <code>Song</code>. Dann könnte man in eine <code>MeineListe&lt;Podcastfolge&gt;</code> nichts einfügen. Richtig: <code>anhaengen(ContentType pInhalt)</code>.'},
+  {id:'g5',type:'mc',title:'Was ist ContentType?',prompt:'In <code>public class MeineListe&lt;ContentType&gt;</code>: Was ist <code>ContentType</code>?',
+   options:[
+    ['Eine fertige Klasse aus der Java-Bibliothek.',false,'Nein, es gibt keine Klasse mit diesem Namen. Der Name ist frei gewählt.'],
+    ['Ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird.',true,'Richtig. Bei <code>new MeineListe&lt;Song&gt;()</code> steht ContentType für Song.'],
+    ['Ein anderes Wort für Object.',false,'Nein. Bei Object geht alles hinein, bei ContentType nur der festgelegte Typ.']
+   ]}
+ ]});
+
+S.push({id:'queue',std:'Std. 3',phase:'Phase B',title:'Welcher Song läuft als Nächstes?',k:'queue',
+ short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
+ lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
+ html:`<p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
+ <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
+ <tr><td><code>Queue()</code></td><td>erzeugt eine leere Schlange</td></tr>
+ <tr><td><code>isEmpty(): boolean</code></td><td>liefert true, wenn die Schlange leer ist</td></tr>
+ <tr><td><code>enqueue(pContent)</code></td><td>stellt pContent hinten an (bei null passiert nichts)</td></tr>
+ <tr><td><code>dequeue()</code></td><td>entfernt das vordere Objekt, <b>liefert aber nichts zurück</b> (bei leerer Schlange passiert nichts)</td></tr>
+ <tr><td><code>front(): ContentType</code></td><td>liefert das vordere Objekt, ohne es zu entfernen (bei leerer Schlange: null)</td></tr>
+ </tbody></table>
+ <h3>Die Abiturklassen in BlueJ einbinden</h3>
+ <ol>
+ <li>Öffne das Projekt <b>SoundQ_Stufe3_Warteschlange</b>. Es lässt sich noch nicht übersetzen, weil die Klasse Queue fehlt. Das ist Absicht.</li>
+ <li>Wähle im Menü <b>Bearbeiten → Klasse aus Datei hinzufügen …</b>, geh in den Ordner <b>Abiturklassen</b> (er liegt neben den SoundQ-Projekten) und wähle <code>Queue.java</code>. BlueJ kopiert die Datei in deinen Projektordner, und Queue erscheint als neues Kästchen im Klassendiagramm.</li>
+ <li>Klicke auf <b>Übersetzen</b>. Die Klasse ist dann nicht mehr schraffiert.</li>
+ <li>Rechtsklick auf Queue → Öffnen (oder Doppelklick) öffnet den Editor. Stell oben rechts von „Quelltext“ auf „Dokumentation“ um (in älteren BlueJ-Versionen „Implementation“ und „Interface“). Dann siehst du die Schnittstellendokumentation. Den Quelltext musst du nicht verstehen.</li>
+ </ol>
+ <p>Stack (Stufe 4, Std. 6) und List (Stufe 5, Std. 9) fügst du später genauso hinzu.</p>
+ <p><b>So nutzt du Queue in deinem Code:</b> Ein <code>import</code> brauchst du nicht, weil Queue jetzt im selben Projekt liegt. Du schreibst einfach:</p>
+ <pre><code>${hl('private Queue<Song> alsNaechstes;          // Attribut\nalsNaechstes = new Queue<Song>();          // im Konstruktor')}</code></pre>
+ <p><b>Achtung:</b> Java hat eigene Klassen namens <code>List</code> und <code>Stack</code>. Steht oben in deiner Klasse <code>import java.util.List;</code> oder <code>import java.util.Stack;</code>, nimmt Java diese statt der Abiturklasse, und es gibt seltsame Fehler. Lösch solche Zeilen.</p>`,
+ merk:[
+  ['FIFO','Bei einer Schlange (Queue) wird hinten angestellt und vorne entfernt. Was zuerst hineinkommt, kommt zuerst wieder heraus. Du kommst immer nur an das vordere Objekt heran.'],
+  ['front und dequeue','<code>front()</code> liest nur, <code>dequeue()</code> entfernt nur. Willst du den vorderen Song haben <i>und</i> entfernen, brauchst du beide: erst <code>front()</code>, dann <code>dequeue()</code>.']
+ ],
+ bluej:{proj:'Stufe 3 „Warteschlange“',steps:[
+  'Schritt 0: <code>Queue.java</code> aus dem Ordner Abiturklassen einbinden (Anleitung links) und übersetzen.',
+  'Die Dokumentation von Queue lesen und Queue im Direkteingabe-Fenster (Codepad) ausprobieren. Ab Std. 4 programmiert ihr im <code>Player</code>.'],
+  code:'Queue<Song> q = new Queue<Song>();\nq.enqueue(new Song("Neonlicht", "Die Kassetten", 215));\nq.enqueue(new Song("Otto", "Rentner Rockband", 182));\nq.front().getTitel()   // liefert "Neonlicht"'},
+ ex:[
+  {id:'q1',type:'predict',kind:'queue',title:'Zustand vorhersagen 1',prompt:'Die Schlange <code>alsNaechstes</code> ist am Anfang leer. Wie sieht sie nach diesen Aufrufen aus?',init:{items:[],cur:-1},ops:['enqueue neonlicht','enqueue otto','enqueue morgenrot','dequeue','enqueue bahnsteig']},
+  {id:'q2',type:'predict',kind:'queue',title:'Zustand vorhersagen 2',prompt:'Achtung, hier wird auch eine leere Schlange bearbeitet.',init:{items:[],cur:-1},ops:['enqueue neonlicht','dequeue','dequeue','enqueue otto','enqueue rekorder','dequeue','enqueue relief','enqueue neonlicht']},
+  {id:'q3',type:'mc',title:'Was liefert front()?',prompt:'<code>alsNaechstes</code> ist leer. Dann: <code>enqueue(neonlicht); enqueue(otto); dequeue();</code><br>Was liefert jetzt <code>alsNaechstes.front()</code>?',
+   options:[['neonlicht',false,'neonlicht wurde mit dequeue() entfernt.'],['otto',true,'Richtig, otto steht jetzt vorne.'],['null',false,'Die Schlange ist nicht leer, otto ist noch drin.']]},
+  {id:'q4',type:'mc',title:'Leere Schlange',prompt:'Was liefert <code>front()</code>, wenn die Schlange leer ist?',
+   options:[['Das Programm stürzt mit einem Fehler ab.',false,'Nein, laut Dokumentation gibt es keinen Fehler.'],['null',true,'Richtig. Darum vorher mit isEmpty() prüfen, sonst gibt es später beim Zugriff auf null eine NullPointerException.'],['Das zuletzt entfernte Objekt.',false,'Nein, entfernte Objekte sind weg.']]},
+  {id:'q6',type:'mc',title:'Queue einbinden',prompt:'Du hast <code>Queue.java</code> über „Klasse aus Datei hinzufügen“ ins Projekt geholt und übersetzt. Was musst du oben in der Klasse Player ergänzen, damit du Queue nutzen kannst?',
+   options:[['<code>import java.util.Queue;</code>',false,'Das wäre die Queue von Java, nicht die Abiturklasse. Die hat andere Methoden.'],['Nichts. Queue liegt im selben Projekt und kann direkt benutzt werden.',true,'Richtig. Du schreibst einfach <code>private Queue&lt;Song&gt; alsNaechstes;</code>'],['<code>import Queue;</code>',false,'So etwas gibt es in Java nicht. Ein import ist hier gar nicht nötig.']]},
+  {id:'q5',type:'mc',title:'Passt das?',prompt:'Ein Schüler schreibt: <code>Song s = alsNaechstes.dequeue();</code> Was passiert?',
+   options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = alsNaechstes.front();</code>, dann <code>alsNaechstes.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]}
+ ]});
+
+S.push({id:'queue-app',std:'Std. 4–5',phase:'Phase B',title:'„Als Nächstes“ in den Player einbauen',k:'queue',
+ short:'Player programmieren, Spielzeit der Warteschlange berechnen',
+ lead:'Jetzt bekommt SoundQ eine Klasse Player. Sie speichert die Songs für „Als Nächstes“ in einer Queue<Song>.',
+ html:`<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA1}</div>
+ <p>Der Pfeil von Player zu Queue bedeutet: Player hat ein Attribut <code>alsNaechstes</code>, das auf <b>eine</b> Schlange zeigt. Der gestrichelte Kasten <code>ContentType : Song</code> an der Queue sagt, welcher Inhaltstyp eingesetzt ist: In dieser Schlange stehen Songs. Zum Inhaltstyp selbst wird kein Pfeil gezeichnet. Über <code>aktuell</code> kennt Player höchstens einen Song, der gerade läuft (<code>0..1</code>). Das Minus vor dem Namen heißt private, das Plus public. Song erbt Titel und Dauer von der abstrakten Klasse Medium.</p>
+ <p>So sieht das Hilfsschlangen-Muster in <code>warteschlangeAusgeben()</code> aus. Am Ende wird einfach die Hilfsschlange zur neuen Warteschlange:</p>
+ <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!alsNaechstes.isEmpty()) {\n    Song s = alsNaechstes.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    alsNaechstes.dequeue();\n}\nalsNaechstes = hilfsschlange;')}</code></pre>`,
+ merk:[
+  ['Hilfsschlange','Um alle Songs anzusehen, ohne sie zu verlieren: vorne lesen, in eine Hilfsschlange stellen, vorne entfernen. Am Ende wird die Hilfsschlange zur neuen Warteschlange.']
+ ],
+ bluej:{proj:'Stufe 3 „Warteschlange“',steps:[
+  'Std. 4, Aufgabe 1 und 2: <code>songHinzufuegen(Song pSong)</code> und <code>naechsterSong(): Song</code> im <code>Player</code>. Auch mit leerer Warteschlange testen.',
+  'Std. 5, Aufgabe 3: <code>warteschlangeAusgeben()</code> lesen und nach demselben Muster <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code> schreiben.',
+  'Hausaufgabe (Aufgabe 4): Party-Modus mit <code>anzahlWuenscheVon(String)</code> und <code>wunschAnnehmen(String, Song)</code>. Jeder Gast darf höchstens zwei Wünsche in der Schlange haben.',
+  'Aufgabe 5: Implementationsdiagramm von Player, Queue&lt;Song&gt; und Song zeichnen (Vorlage links).'],
+  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> alsNaechstes;\n\n    public void songHinzufuegen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 2 */ }\n    public int gibAnzahlInWarteschlange() { /* Aufgabe 3 */ }\n    public int gesamtspielzeit() { /* Aufgabe 3 */ }\n}'},
+ ex:[
+  {id:'qa1',type:'mc',fig:'dia1',title:'Diagramm lesen: Attribut',prompt:'Wie heißt das Attribut von Player, in dem die Warteschlange gespeichert ist?',
+   options:[['Queue',false,'Queue ist die Klasse, nicht der Attributname.'],['alsNaechstes',true,'Richtig. Der Name steht am Pfeil.'],['naechsterSong',false,'Das ist eine Methode.']]},
+  {id:'qa2',type:'mc',fig:'dia1',title:'Diagramm lesen: gestrichelter Kasten',prompt:'Was bedeutet der gestrichelte Kasten <code>ContentType : Song</code> an der Queue?',
+   options:[['Die Queue hat ein Attribut ContentType.',false,'ContentType ist kein Attribut, sondern der Typparameter der generischen Klasse.'],['In dieser Queue ist für ContentType der Typ Song eingesetzt. Sie speichert also Songs.',true,'Richtig. Im Code steht dafür <code>Queue&lt;Song&gt;</code>.'],['Song erbt von Queue.',false,'Vererbung wird mit einem Pfeil mit leerem Dreieck gezeichnet.']]},
+  {id:'qa3',type:'build',title:'songHinzufuegen bauen',prompt:'Baue den Rumpf von <code>songHinzufuegen(Song pSong)</code>.',
+   tokens:['alsNaechstes','.enqueue(','.push(','.add(','pSong','Song',');'],
+   answers:[['alsNaechstes','.enqueue(','pSong',');']],
+   explain:'Bei der Queue heißt Hinzufügen <code>enqueue</code>. In die Klammer kommt der Parameter <code>pSong</code>, nicht der Typ.'},
+  {id:'qa4',type:'build',title:'naechsterSong bauen',prompt:'<code>naechsterSong()</code> soll den vorderen Song zum aktuellen Song machen. Baue die erste Anweisung (danach folgen <code>alsNaechstes.dequeue();</code> und <code>return aktuell;</code>).',
+   tokens:['aktuell','=','alsNaechstes','.front()','.dequeue()','.top()',';','Song'],
+   answers:[['aktuell','=','alsNaechstes','.front()',';']],
+   explain:'<code>front()</code> liefert den vorderen Song. <code>dequeue()</code> entfernt ihn, liefert aber nichts.'},
+  {id:'qa8',type:'mc',title:'Leere Warteschlange',prompt:'<code>naechsterSong()</code> besteht aus <code>aktuell = alsNaechstes.front(); alsNaechstes.dequeue(); return aktuell;</code>. Was passiert, wenn die Warteschlange leer ist?',
+   options:[['Es gibt eine Fehlermeldung, weil dequeue() auf einer leeren Schlange verboten ist.',false,'Laut Dokumentation passiert bei dequeue() auf einer leeren Schlange einfach nichts.'],['aktuell wird null, und die Methode liefert null.',true,'Richtig. front() liefert bei leerer Schlange null, dequeue() tut nichts.'],['aktuell bleibt der alte Song.',false,'aktuell wird mit dem Ergebnis von front() überschrieben, also mit null.']]},
+  {id:'qa9',type:'order',title:'gibAnzahlInWarteschlange',prompt:'Bringe die Zeilen in die richtige Reihenfolge. Benutze das Hilfsschlangen-Muster.',
+   head:'public int gibAnzahlInWarteschlange() {',tail:'}',
+   lines:[['int anzahl = 0;',1],['Queue<Song> hilfsschlange = new Queue<Song>();',1],['while (!alsNaechstes.isEmpty()) {',1],['anzahl++;',2],['hilfsschlange.enqueue(alsNaechstes.front());',2],['alsNaechstes.dequeue();',2],['}',1],['alsNaechstes = hilfsschlange;',1],['return anzahl;',1]],
+   explain:'Erst die Hilfsschlange anlegen, dann jeden Song zählen, umstellen und entfernen. Zum Schluss wird die Hilfsschlange zur neuen Warteschlange.'},
+  {id:'qa5',type:'bug',title:'Fehler finden: gesamtspielzeit',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
+   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!alsNaechstes.isEmpty()) {','        Song s = alsNaechstes.front();','        summe = summe + s.getDauer();','        hilfsschlange.enqueue(s);','        hilfsschlange.dequeue();','    }','    alsNaechstes = hilfsschlange;','    return summe;','}'],
+   bug:7,explain:'Hier muss <code>alsNaechstes.dequeue()</code> stehen. So wird alsNaechstes nie leer, und die Schleife läuft endlos.'},
+  {id:'qa6',type:'bug',title:'Fehler finden: Summe',prompt:'Diese Methode liefert immer nur die Dauer des letzten Songs. Klicke die fehlerhafte Zeile an.',
+   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!alsNaechstes.isEmpty()) {','        Song s = alsNaechstes.front();','        summe = s.getDauer();','        hilfsschlange.enqueue(s);','        alsNaechstes.dequeue();','    }','    alsNaechstes = hilfsschlange;','    return summe;','}'],
+   bug:5,explain:'Hier wird die Summe jedes Mal überschrieben. Richtig: <code>summe = summe + s.getDauer();</code>'},
+  {id:'qa10',type:'bug',title:'Fehler finden: Songs weg',prompt:'Nach dieser Methode ist die Warteschlange leer. Klicke die Zeile an, die fehlt bzw. falsch ist.',
+   code:['public int gibAnzahlInWarteschlange() {','    int anzahl = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!alsNaechstes.isEmpty()) {','        anzahl++;','        hilfsschlange.enqueue(alsNaechstes.front());','        alsNaechstes.dequeue();','    }','    hilfsschlange = alsNaechstes;','    return anzahl;','}'],
+   bug:8,explain:'Die Zuweisung ist verkehrt herum. Richtig: <code>alsNaechstes = hilfsschlange;</code> So wird die volle Hilfsschlange wieder zur Warteschlange.'},
+  {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>alsNaechstes</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'}
+ ]});
+
+S.push({id:'stack',std:'Std. 6',phase:'Phase C',title:'Mit „Zurück“ den letzten Song zurückholen',k:'stack',
+ short:'Fachbegriff: Stapel (Stack). Der zuletzt gehörte Song liegt oben',
+ lead:'Mit „Zurück“ springt SoundQ zum Song, den du gerade vorher gehört hast. Der zuletzt gehörte Song liegt ganz oben.',
+ html:`<p>Was zuletzt hineinkommt, kommt zuerst wieder heraus. Das heißt <b>LIFO</b>: Last In, First Out. Die Abiturklasse dafür ist <code>Stack&lt;ContentType&gt;</code>.</p>
+ <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
+ <tr><td><code>Stack()</code></td><td>erzeugt einen leeren Stapel</td></tr>
+ <tr><td><code>isEmpty(): boolean</code></td><td>liefert true, wenn der Stapel leer ist</td></tr>
+ <tr><td><code>push(pContent)</code></td><td>legt pContent oben auf (bei null passiert nichts)</td></tr>
+ <tr><td><code>pop()</code></td><td>entfernt das oberste Objekt, <b>liefert aber nichts zurück</b> (bei leerem Stapel passiert nichts)</td></tr>
+ <tr><td><code>top(): ContentType</code></td><td>liefert das oberste Objekt, ohne es zu entfernen (bei leerem Stapel: null)</td></tr>
+ </tbody></table>
+ <h3>Queue und Stack im Vergleich</h3>
+ <table><thead><tr><th></th><th>Queue (FIFO)</th><th>Stack (LIFO)</th></tr></thead><tbody>
+ <tr><td>hinzufügen</td><td><code>enqueue</code> (hinten)</td><td><code>push</code> (oben)</td></tr>
+ <tr><td>entfernen</td><td><code>dequeue</code> (vorne)</td><td><code>pop</code> (oben)</td></tr>
+ <tr><td>ansehen</td><td><code>front</code></td><td><code>top</code></td></tr>
+ </tbody></table>`,
+ merk:[
+  ['LIFO','Bei einem Stapel (Stack) wird oben aufgelegt und oben entfernt. Was zuletzt hineinkommt, kommt zuerst wieder heraus.']
+ ],
+ bluej:{proj:'Stufe 4 „Verlauf“',steps:[
+  'Schritt 0: <code>Stack.java</code> aus dem Ordner Abiturklassen einbinden, genau wie Queue (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen).',
+  'Die Dokumentation von Stack lesen und Stack im Codepad ausprobieren. Ab Std. 7 bekommt der <code>Player</code> einen Verlauf.'],
+  code:'Stack<Song> st = new Stack<Song>();\nst.push(new Song("Neonlicht", "Die Kassetten", 215));\nst.push(new Song("Otto", "Rentner Rockband", 182));\nst.top().getTitel()   // liefert "Otto"'},
+ ex:[
+  {id:'s1',type:'predict',kind:'stack',title:'Zustand vorhersagen 1',prompt:'Der Stapel <code>verlauf</code> ist am Anfang leer. Wie sieht er danach aus? Baue ihn von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','push otto','push morgenrot','pop','push bahnsteig']},
+  {id:'s2',type:'predict',kind:'stack',title:'Zustand vorhersagen 2',prompt:'Baue den Stapel von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','pop','pop','push otto','push rekorder','push relief','pop','push neonlicht']},
+  {id:'s3',type:'mc',title:'FIFO oder LIFO?',prompt:'neonlicht, otto und morgenrot werden in dieser Reihenfolge eingefügt. Danach wird einmal entfernt. Welcher Song ist dann weg?',
+   options:[['Bei der Queue neonlicht, beim Stack morgenrot.',true,'Richtig. Die Queue entfernt vorne (zuerst gekommen), der Stack oben (zuletzt gekommen).'],['Bei beiden neonlicht.',false,'Beim Stack wird oben entfernt, also der zuletzt eingefügte.'],['Bei der Queue morgenrot, beim Stack neonlicht.',false,'Genau umgekehrt.']]},
+  {id:'s4',type:'mc',title:'Leerer Stapel',prompt:'Was passiert bei <code>verlauf.pop()</code>, wenn der Stapel leer ist?',
+   options:[['Es passiert nichts.',true,'Richtig, laut Dokumentation bleibt der Stapel einfach leer.'],['Es gibt eine Fehlermeldung.',false,'Nein, es passiert einfach nichts.'],['pop() liefert null.',false,'pop() liefert nie etwas zurück, es ist void.']]}
+ ]});
+
+S.push({id:'verlauf',std:'Std. 7–8',phase:'Phase C',title:'Den Hörverlauf merken und die Reihenfolge umdrehen',k:'stack',
+ short:'Player mit Warteschlange und Stapel',
+ lead:'Der Player bekommt einen Verlauf. Beim Abspielen wandert der alte Song in den Verlauf, mit „Zurück“ kommt er wieder heraus.',
+ html:`<p>Der Player kennt jetzt drei Dinge: die Schlange <code>alsNaechstes</code>, den Stapel <code>verlauf</code> und den Song <code>aktuell</code>, der gerade läuft.</p>
+ <ul><li><b>naechsterSong()</b> und <b>abspielen(Song pSong):</b> Der bisherige aktuelle Song wird auf den Verlauf gelegt. Dann läuft der neue Song.</li>
+ <li><b>zurueck():</b> Der oberste Song aus dem Verlauf wird wieder der aktuelle Song. Der Song, der gerade lief, kommt vorne in die Warteschlange, damit er danach wieder dran ist.</li>
+ <li><b>warteschlangeUmdrehen():</b> Alle Songs aus der Schlange kommen auf einen Stapel und dann zurück. Danach steht die Reihenfolge auf dem Kopf.</li>
+ <li><b>Werkzeuge.istPalindrom(String pText):</b> Jedes Zeichen kommt in eine Queue und auf einen Stack. Die Queue liefert die Zeichen vorwärts, der Stack rückwärts. Stimmen alle Paare überein, ist der Text ein Palindrom, zum Beispiel „Otto“ oder „Reliefpfeiler“.</li></ul>`,
+ merk:[
+  ['Umdrehen-Muster','Schlange → Stapel → Schlange. Was zuerst auf den Stapel kommt, kommt zuletzt wieder herunter. So wird die Reihenfolge umgedreht.']
+ ],
+ bluej:{proj:'Stufe 4 „Verlauf“',steps:[
+  'Std. 7, Aufgabe 1: <code>abspielen(Song)</code> und <code>naechsterSong()</code> so ändern, dass der bisherige Song auf den Verlauf kommt.',
+  'Std. 7, Aufgabe 2: <code>zurueck()</code>. Zusatz: Der bisherige Song steht danach vorne in der Warteschlange.',
+  'Std. 8, Aufgabe 3 und 4: <code>warteschlangeUmdrehen()</code> mit einem Stapel und <code>Werkzeuge.istPalindrom(String)</code>. Testet mit „Otto“, „Reliefpfeiler“ und „Neonlicht“.',
+  'Aufgabe 5: Das Implementationsdiagramm um <code>Stack&lt;Song&gt;</code> erweitern.'],
+  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> alsNaechstes;\n    private Stack<Song> verlauf;\n\n    public void abspielen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 1 */ }\n    public Song zurueck() { /* Aufgabe 2 */ }\n    public void warteschlangeUmdrehen() { /* Aufgabe 3 */ }\n}'},
+ ex:[
+  {id:'v1',type:'order',title:'naechsterSong mit Verlauf',prompt:'Bringe die Zeilen der neuen Fassung von <code>naechsterSong()</code> in die richtige Reihenfolge.',
+   head:'public Song naechsterSong() {',tail:'}',
+   lines:[['if (aktuell != null) {',1],['verlauf.push(aktuell);',2],['}',1],['aktuell = alsNaechstes.front();',1],['alsNaechstes.dequeue();',1],['return aktuell;',1]],
+   explain:'Zuerst kommt der alte Song in den Verlauf, sonst wäre er überschrieben. Dann wird der vordere Song gelesen und aus der Schlange entfernt.'},
+  {id:'v2',type:'build',title:'zurueck bauen',prompt:'In <code>zurueck()</code> soll der oberste Song des Verlaufs der aktuelle Song werden. Baue die erste Anweisung (danach folgt <code>verlauf.pop();</code>).',
+   tokens:['aktuell','=','verlauf','.top()','.pop()','.front()',';','alsNaechstes'],
+   answers:[['aktuell','=','verlauf','.top()',';']],
+   explain:'<code>top()</code> liefert den obersten Song. <code>pop()</code> liefert nichts zurück und kommt erst danach.'},
+  {id:'v3',type:'mc',title:'Was läuft nach zurueck()?',prompt:'Der Verlauf ist (von oben nach unten): Morgenrot, Otto, Neonlicht. Gerade läuft Bahnsteig 7. Was läuft nach <code>zurueck()</code>?',
+   options:[['Neonlicht',false,'Neonlicht liegt ganz unten, also kommt es zuletzt.'],['Morgenrot',true,'Richtig, Morgenrot liegt oben.'],['Bahnsteig 7',false,'Bahnsteig 7 lief gerade. Er kommt vorne in die Warteschlange.']]},
+  {id:'v7',type:'predict',kind:'queue',title:'zurueck() und die Warteschlange',prompt:'Gerade läuft bahnsteig. In <code>alsNaechstes</code> stehen rekorder und relief. Der Verlauf ist nicht leer. Wie sieht die Warteschlange nach <code>zurueck()</code> aus?',
+   init:{items:['rekorder','relief'],cur:-1},ops:[{label:'zurueck();   // aktuell war bahnsteig',fn:s=>s.items.unshift('bahnsteig')}]},
+  {id:'v4',type:'predict',kind:'queue',title:'Umdrehen vorhersagen',prompt:'In der Schlange stehen neonlicht, otto, morgenrot, bahnsteig (neonlicht vorne). Dann wird <code>warteschlangeUmdrehen()</code> aufgerufen und danach noch ein Song angestellt.',
+   init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},
+   ops:[{label:'warteschlangeUmdrehen();',fn:s=>s.items.reverse()},'enqueue rekorder']},
+  {id:'v5',type:'bug',title:'Fehler finden: Umdrehen',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
+   code:['public void warteschlangeUmdrehen() {','    Stack<Song> stapel = new Stack<Song>();','    while (!alsNaechstes.isEmpty()) {','        stapel.push(alsNaechstes.front());','        alsNaechstes.dequeue();','    }','    while (!stapel.isEmpty()) {','        alsNaechstes.enqueue(stapel.top());','        alsNaechstes.dequeue();','    }','}'],
+   bug:8,explain:'Kopierfehler: In der zweiten Schleife muss <code>stapel.pop()</code> stehen. So wird stapel nie leer, und die Schleife läuft endlos.'},
+  {id:'v6',type:'mc',title:'Palindrom',prompt:'<code>Werkzeuge.istPalindrom("Otto")</code> legt jedes Zeichen (klein geschrieben) in eine <code>Queue&lt;Character&gt;</code> und auf einen <code>Stack&lt;Character&gt;</code>. Dann vergleicht es immer <code>front()</code> mit <code>top()</code>. Warum funktioniert das?',
+   options:[['Die Queue liefert die Zeichen vorwärts, der Stack rückwärts.',true,'Richtig. Bei o-t-t-o kommen aus beiden dieselben Zeichen in derselben Reihenfolge, also ist es ein Palindrom.'],['Queue und Stack liefern beide die Zeichen rückwärts.',false,'Die Queue behält die Reihenfolge bei (FIFO).'],['Man könnte genauso gut Queue&lt;char&gt; nehmen.',false,'char ist ein einfacher Datentyp. Als Typparameter muss es die Hüllklasse Character sein.']]}
+ ]});
+
+S.push({id:'liste',std:'Std. 9–10',phase:'Phase D',title:'Die Playlist Song für Song durchgehen',k:'list',
+ short:'Fachbegriff: Liste (List) mit markiertem, aktuellem Song',
+ lead:'In einer Playlist willst du Songs mitten drin einfügen, löschen oder ändern. Mit Queue und Stack kommst du aber nur an ein Ende heran.',
+ html:`<p>Die Abiturklasse <code>List&lt;ContentType&gt;</code> hat ein <b>aktuelles Element</b>. Stell es dir wie eine Markierung vor, die du durch die Playlist schiebst. Fast alle Methoden arbeiten mit diesem aktuellen Element.</p>
+ <table><thead><tr><th>Wozu</th><th>Methoden</th></tr></thead><tbody>
+ <tr><td>Markierung bewegen</td><td><code>toFirst()</code> zum ersten, <code>toLast()</code> zum letzten, <code>next()</code> eins weiter</td></tr>
+ <tr><td>prüfen</td><td><code>isEmpty()</code> Liste leer? <code>hasAccess()</code> gibt es ein aktuelles Element?</td></tr>
+ <tr><td>lesen und ändern</td><td><code>getContent()</code> liefert das aktuelle Element (sonst null), <code>setContent(p)</code> ersetzt es</td></tr>
+ <tr><td>einfügen</td><td><code>append(p)</code> hinten anhängen, <code>insert(p)</code> vor dem aktuellen einfügen, <code>concat(pList)</code> ganze Liste anhängen</td></tr>
+ <tr><td>löschen</td><td><code>remove()</code> löscht das aktuelle Element</td></tr>
+ </tbody></table>
+ <p>Nach dem Erzeugen gibt es kein aktuelles Element. Erst <code>toFirst()</code> oder <code>toLast()</code> setzt die Markierung. Ruft man <code>next()</code> auf dem letzten Element auf, gibt es danach kein aktuelles Element mehr, und <code>hasAccess()</code> liefert false. Das ist kein Fehler, sondern das Ende eines Durchlaufs.</p>`,
+ merk:[
+  ['Durchlauf-Muster','<pre><code>'+hl('songs.toFirst();\nwhile (songs.hasAccess()) {\n    Song s = songs.getContent();\n    // etwas mit s machen\n    songs.next();\n}')+'</code></pre>']
+ ],
+ bluej:{proj:'Stufe 5 „Playlist“',steps:[
+  'Std. 9, Schritt 0: <code>List.java</code> aus dem Ordner Abiturklassen einbinden (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen). List im Codepad ausprobieren.',
+  'Std. 10, Aufgabe 1: <code>ausgeben()</code> lesen (Durchlauf-Muster), dann <code>gesamtdauer(): int</code> und <code>songsVonAusgeben(String pInterpret)</code> schreiben.'],
+  code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public void songHinzufuegen(Song pSong) {\n        songs.append(pSong);\n    }\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n}'},
+ ex:[
+  {id:'l1',type:'predict',kind:'list',title:'Zustand vorhersagen 1',prompt:'Die Liste <code>songs</code> ist am Anfang leer. Baue die Liste von links nach rechts. Klicke dann auf „Aktuelles markieren“ und auf den aktuellen Song (oder lass es, wenn es keins gibt).',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toFirst','next']},
+  {id:'l2',type:'predict',kind:'list',title:'Zustand vorhersagen 2',prompt:'Achte auf das Ende der Liste.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toLast','next','setContent bahnsteig']},
+  {id:'l3',type:'predict',kind:'list',title:'Zustand vorhersagen 3',prompt:'Hier wird auch etwas ersetzt.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','toFirst','setContent rekorder','next','next']},
+  {id:'l4',type:'order',title:'gesamtdauer in die richtige Reihenfolge',prompt:'Bringe die Zeilen von <code>gesamtdauer()</code> in die richtige Reihenfolge.',
+   head:'public int gesamtdauer() {',tail:'}',
+   lines:[['int summe = 0;',1],['songs.toFirst();',1],['while (songs.hasAccess()) {',1],['summe = summe + songs.getContent().getDauer();',2],['songs.next();',2],['}',1],['return summe;',1]],
+   explain:'Das ist das Durchlauf-Muster: toFirst, while hasAccess, getContent, next.'},
+  {id:'l5',type:'bug',title:'Fehler finden: Interpret suchen',prompt:'Diese Methode hängt sich auf, sobald ein Song von jemand anderem in der Playlist steht. Klicke die fehlerhafte Zeile an.',
+   code:['public void songsVonAusgeben(String pInterpret) {','    songs.toFirst();','    while (songs.hasAccess()) {','        Song s = songs.getContent();','        if (s.getInterpret().equals(pInterpret)) {','            System.out.println(s);','            songs.next();','        }','    }','}'],
+   bug:6,explain:'<code>songs.next()</code> steht im if. Passt der Interpret nicht, bleibt die Markierung stehen und die Schleife läuft endlos. next() gehört hinter das if.'},
+  {id:'l6',type:'bug',title:'Fehler finden: Vergleich',prompt:'Zusatzmethode, nicht im Projekt: Diese Methode findet manchmal keinen Song, obwohl einer passt. Klicke die fehlerhafte Zeile an.',
+   code:['public int anzahlVon(String pInterpret) {','    int anzahl = 0;','    songs.toFirst();','    while (songs.hasAccess()) {','        if (songs.getContent().getInterpret() == pInterpret) {','            anzahl = anzahl + 1;','        }','        songs.next();','    }','    return anzahl;','}'],
+   bug:4,explain:'Strings vergleicht man mit <code>equals</code>, nicht mit <code>==</code>. == prüft, ob es dasselbe Objekt ist, nicht, ob der Text gleich ist.'},
+  {id:'l8',type:'mc',title:'Seltsame Fehlermeldung',prompt:'In Playlist steht ganz oben <code>import java.util.List;</code>. Beim Übersetzen meldet BlueJ bei <code>songs = new List&lt;Song&gt;();</code> einen Fehler. Warum?',
+   options:[['Die Abiturklasse List wurde nicht übersetzt.',false,'Dann käme eine andere Meldung. Das Problem ist der import.'],['Durch den import meint Java seine eigene List und nicht die Abiturklasse. Die Java-List kann man so nicht erzeugen.',true,'Richtig. Lösch die import-Zeile, dann wird die Abiturklasse aus dem Projekt genommen.'],['List darf man nur mit Song benutzen.',false,'Nein, List ist generisch und geht mit jedem Inhaltstyp.']]},
+  {id:'l7',type:'mc',title:'hasAccess()',prompt:'<code>songs.hasAccess()</code> liefert false. Was weißt du sicher?',
+   options:[['Die Liste ist leer.',false,'Nicht unbedingt. Nach einem Durchlauf gibt es kein aktuelles Element, die Songs sind aber noch da.'],['Es gibt kein aktuelles Element. Die Liste kann trotzdem Songs enthalten.',true,'Richtig.'],['getContent() erzeugt einen Fehler.',false,'Nein, getContent() liefert dann null.']]}
+ ]});
+
+S.push({id:'einfuegen',std:'Std. 11–12',phase:'Phase D',title:'Songs in die Playlist einfügen und löschen',k:'list',
+ short:'append, insert und remove sicher benutzen',
+ lead:'Jetzt wird die Playlist bearbeitet: Songs an eine bestimmte Stelle einfügen und alle Songs eines Interpreten löschen.',
+ html:`<table><thead><tr><th>Aufruf</th><th>Was passiert</th><th>Sonderfall</th></tr></thead><tbody>
+ <tr><td><code>append(p)</code></td><td>p kommt ans Ende. Das aktuelle Element bleibt gleich.</td><td>Leere Liste: p ist danach das einzige Element, es gibt aber kein aktuelles.</td></tr>
+ <tr><td><code>insert(p)</code></td><td>p kommt <b>vor</b> das aktuelle Element. Das aktuelle Element bleibt gleich.</td><td>Kein aktuelles Element: Es passiert nichts. Ausnahme: Die Liste ist leer, dann wird p eingefügt (ohne aktuelles Element).</td></tr>
+ <tr><td><code>remove()</code></td><td>Das aktuelle Element wird gelöscht. Sein Nachfolger wird das neue aktuelle Element.</td><td>Wird das letzte Element gelöscht, gibt es danach kein aktuelles Element.</td></tr>
+ </tbody></table>`,
+ merk:[
+  ['Löschen-Muster: nach remove kein next','<pre><code>'+hl('songs.toFirst();\nwhile (songs.hasAccess()) {\n    if (/* soll weg */) {\n        songs.remove();\n    } else {\n        songs.next();\n    }\n}')+'</code></pre>Nach <code>remove()</code> steht die Markierung schon auf dem Nachfolger. Ein zusätzliches <code>next()</code> würde ihn überspringen.']
+ ],
+ bluej:{proj:'Stufe 5 „Playlist“',steps:[
+  'Std. 11, Aufgabe 2: <code>einfuegenAn(Song pSong, int pPosition)</code>. Position 1 ist der erste Song. Ist die Position größer als die Anzahl der Songs, wird hinten angehängt.',
+  'Std. 12, Aufgabe 3: <code>alleLoeschenVon(String pInterpret)</code>. Testet mit „Die Kassetten“: Dort stehen Songs direkt hintereinander.'],
+  code:'public void einfuegenAn(Song pSong, int pPosition) {\n    // 1. mit toFirst() und next() bis zur Position laufen\n    // 2. gibt es ein aktuelles Element? insert, sonst append\n}'},
+ ex:[
+  {id:'e1',type:'predict',kind:'list',title:'Einfügen vorhersagen',prompt:'Die Liste ist am Anfang leer.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toFirst','next','insert bahnsteig']},
+  {id:'e2',type:'predict',kind:'list',title:'Sonderfälle',prompt:'Die Liste ist am Anfang leer. Achte genau auf die Sonderfälle von insert.',init:{items:[],cur:-1},ops:['insert neonlicht','insert otto','append morgenrot','toFirst','remove']},
+  {id:'e3',type:'predict',kind:'list',title:'Am Ende löschen',prompt:'In der Liste stehen neonlicht, otto, morgenrot, bahnsteig. Es gibt kein aktuelles Element.',init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},ops:['toLast','remove','insert rekorder']},
+  {id:'e4',type:'mc',title:'An Position 3 einfügen',prompt:'Das aktuelle Element ist der 3. Song der Playlist. pSong soll der neue 3. Song werden. Welcher Aufruf passt?',
+   options:[['songs.insert(pSong);',true,'Richtig. insert fügt vor dem aktuellen Element ein, pSong wird also der 3. Song.'],['songs.append(pSong);',false,'append hängt hinten an.'],['songs.setContent(pSong);',false,'setContent ersetzt den 3. Song. Er wäre dann weg.']]},
+  {id:'e5',type:'bug',title:'Fehler finden: Löschen',prompt:'Diese Methode lässt manchmal Songs von pInterpret stehen, wenn zwei direkt hintereinander kommen. Klicke die fehlerhafte Zeile an.',
+   code:['public void alleLoeschenVon(String pInterpret) {','    songs.toFirst();','    while (songs.hasAccess()) {','        if (songs.getContent().getInterpret().equals(pInterpret)) {','            songs.remove();','        }','        songs.next();','    }','}'],
+   bug:6,explain:'Nach <code>remove()</code> ist der Nachfolger schon das aktuelle Element. Das <code>next()</code> danach überspringt ihn. next() gehört in einen else-Zweig.'},
+  {id:'e6',type:'order',title:'alleLoeschenVon richtig',prompt:'Bringe die Zeilen der korrigierten Methode in die richtige Reihenfolge.',
+   head:'public void alleLoeschenVon(String pInterpret) {',tail:'}',
+   lines:[['songs.toFirst();',1],['while (songs.hasAccess()) {',1],['if (songs.getContent().getInterpret().equals(pInterpret)) {',2],['songs.remove();',3],['} else {',2],['songs.next();',3],['}',2],['}',1]],
+   explain:'Entweder löschen (dann rückt der Nachfolger nach) oder weitergehen, nie beides.'},
+  {id:'e7',type:'order',title:'einfuegenAn',prompt:'Bringe die Zeilen von <code>einfuegenAn(Song pSong, int pPosition)</code> in die richtige Reihenfolge.',
+   head:'public void einfuegenAn(Song pSong, int pPosition) {',tail:'}',
+   lines:[['songs.toFirst();',1],['int platz = 1;',1],['while (songs.hasAccess() && platz < pPosition) {',1],['songs.next();',2],['platz++;',2],['}',1],['if (songs.hasAccess()) {',1],['songs.insert(pSong);',2],['} else {',1],['songs.append(pSong);',2],['}',1]],
+   explain:'Erst bis zur Position laufen. Steht die Markierung dann auf einem Song, fügt insert davor ein. Ist man hinter dem Ende angekommen, gibt es kein aktuelles Element, und append hängt hinten an.'},
+  {id:'e8',type:'input',title:'Alle von Die Kassetten löschen',prompt:'Nach <code>beispielLaden()</code> enthält die Playlist Neonlicht, Otto, Morgenrot, Bahnsteig 7, Kassettenrekorder und Reliefpfeiler. Drei davon sind von „Die Kassetten“. Wie viele Songs bleiben nach <code>alleLoeschenVon("Die Kassetten")</code> übrig?',answers:['3'],explain:'Neonlicht, Bahnsteig 7 und Kassettenrekorder werden gelöscht. Otto, Morgenrot und Reliefpfeiler bleiben.'}
+ ]});
+
+S.push({id:'gesamt',std:'Std. 13',phase:'Phase D',title:'Die fertige App im Überblick',k:'list',
+ short:'Implementationsdiagramm von SoundQ lesen',
+ lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App.',
+ html:`<div class="fig">${DIA2}</div>
+ <p>Neu in Std. 13 sind zwei Methoden:</p>
+ <ul><li><code>Playlist.umdrehen()</code> baut eine neue Liste. Jeder Song wird dort mit <code>toFirst()</code> und <code>insert()</code> ganz vorne eingefügt. So steht am Ende der letzte Song vorne.</li>
+ <li><code>Player.playlistHinzufuegen(Playlist pPlaylist)</code> holt sich mit <code>getSongs()</code> die Liste der Playlist, durchläuft sie und stellt jeden Song hinten an „Als Nächstes“ an.</li></ul>
+ <p>Zusatz: <code>playlistUmgedrehtEinreihen(Playlist pPlaylist)</code> stellt die Songs rückwärts an, ohne die Playlist zu verändern. Dafür nimmt man einen Stapel als Hilfe. Player kennt die Playlist in beiden Methoden nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>`,
+ merk:[],
+ bluej:{proj:'Stufe 5 „Playlist“',steps:[
+  'Std. 13, Aufgabe 4: <code>Playlist.umdrehen()</code>.',
+  'Std. 13, Aufgabe 5: <code>Player.playlistHinzufuegen(Playlist)</code> und das Implementationsdiagramm der ganzen App zeichnen (Vorlage links).',
+  'Zusatz, Aufgabe 6: <code>Player.playlistUmgedrehtEinreihen(Playlist)</code> mit einem Stapel. Die Playlist bleibt dabei unverändert.'],
+  code:'public void umdrehen() {\n    List<Song> neu = new List<Song>();\n    // songs durchlaufen und jeden Song\n    // mit neu.toFirst() und neu.insert(...) vorne einfügen\n    songs = neu;\n}'},
+ ex:[
+  {id:'d1',type:'mc',fig:'dia2',title:'Multiplizität von aktuell',prompt:'Am Pfeil <code>aktuell</code> steht <code>0..1</code>. Was bedeutet das?',
+   options:[['Es läuft immer genau ein Song.',false,'Das wäre die Multiplizität 1.'],['Es läuft höchstens ein Song, manchmal auch keiner.',true,'Richtig. Am Anfang ist aktuell null.'],['Es können beliebig viele Songs gleichzeitig laufen.',false,'Das wäre 0..*.']]},
+  {id:'d2',type:'mc',fig:'dia2',title:'Sichtbarkeit',prompt:'Was bedeutet das Minus vor <code>- name: String</code>?',
+   options:[['Das Attribut ist private, nur Playlist selbst kann darauf zugreifen.',true,'Richtig.'],['Das Attribut wird gelöscht.',false,'Nein, das Minus steht für die Sichtbarkeit.'],['Das Attribut ist public.',false,'public wird mit + markiert.']]},
+  {id:'d3',type:'mc',fig:'dia2',title:'Rückgabetyp',prompt:'Welchen Typ liefert <code>getSongs()</code>?',
+   options:[['Song',false,'Schau nach dem Doppelpunkt hinter der Methode.'],['List&lt;Song&gt;',true,'Richtig, die ganze Liste der Songs.'],['Playlist',false,'Playlist ist die Klasse, zu der die Methode gehört.']]},
+  {id:'d4',type:'mc',fig:'dia2',title:'Wer kennt wen?',prompt:'Welche Aussage passt zum Diagramm?',
+   options:[['Ein Song kennt seine Playlist.',false,'Die Pfeile zeigen zu Song hin, nicht von Song weg.'],['Player hat ein Attribut vom Typ Playlist.',false,'Es gibt keinen Pfeil von Player zu Playlist. Playlist kommt nur als Parameter vor.'],['Player und Playlist nutzen beide Song, aber in verschiedenen Datenstrukturen.',true,'Richtig: Queue und Stack im Player, List in der Playlist.']]},
+  {id:'d5',type:'predict',kind:'queue',title:'Playlist einreihen',prompt:'In <code>alsNaechstes</code> steht schon bahnsteig. Die Playlist p enthält neonlicht, otto, morgenrot (in dieser Reihenfolge). Wie sieht die Schlange nach <code>playlistHinzufuegen(p)</code> aus?',
+   init:{items:['bahnsteig'],cur:-1},ops:[{label:'playlistHinzufuegen(p);',fn:s=>s.items.push('neonlicht','otto','morgenrot')}]},
+  {id:'d7',type:'order',title:'Playlist.umdrehen',prompt:'Bringe die Zeilen von <code>umdrehen()</code> in die richtige Reihenfolge.',
+   head:'public void umdrehen() {',tail:'}',
+   lines:[['List<Song> neu = new List<Song>();',1],['songs.toFirst();',1],['while (songs.hasAccess()) {',1],['neu.toFirst();',2],['neu.insert(songs.getContent());',2],['songs.next();',2],['}',1],['songs = neu;',1]],
+   explain:'Jeder Song wird in der neuen Liste ganz vorne eingefügt. Am Ende ersetzt die neue Liste die alte.'},
+  {id:'d8',type:'mc',title:'Warum toFirst()?',prompt:'Warum steht in <code>umdrehen()</code> vor jedem <code>neu.insert(...)</code> ein <code>neu.toFirst()</code>?',
+   options:[['insert fügt vor dem aktuellen Element ein. Mit toFirst() landet jeder Song ganz vorne.',true,'Richtig. Beim ersten Song ist neu noch leer: Dann fügt insert auch ohne aktuelles Element ein.'],['Sonst wird die Liste songs gelöscht.',false,'toFirst() verändert keine Inhalte, nur die Markierung.'],['insert funktioniert nur am Anfang der Liste.',false,'insert fügt vor dem aktuellen Element ein, egal wo es steht.']]},
+  {id:'d6',type:'order',title:'Zusatz: playlistUmgedrehtEinreihen',prompt:'Bringe die Zeilen nach den beiden ersten Zeilen in die richtige Reihenfolge.',
+   head:'Stack<Song> stapel = new Stack<Song>();\nList<Song> liste = pPlaylist.getSongs();',tail:'',
+   lines:[['liste.toFirst();',0],['while (liste.hasAccess()) {',0],['stapel.push(liste.getContent());',1],['liste.next();',1],['}',0],['while (!stapel.isEmpty()) {',0],['alsNaechstes.enqueue(stapel.top());',1],['stapel.pop();',1],['}',0]],
+   explain:'Erst die Liste durchlaufen und alles auf den Stapel legen, dann den Stapel abbauen. So kommt der letzte Song der Playlist zuerst in die Schlange.'}
+ ]});
+
+S.push({id:'auswahl',std:'Std. 14',phase:'Phase E',title:'Welcher Speicher passt zu welchem Knopf?',
+ short:'Fachbegriff: passende Datenstruktur wählen',
+ lead:'Jede Datenstruktur kann etwas besonders gut. Wer die passende wählt, schreibt kürzeren und sichereren Code.',
+ html:`<p>Frag dich: Wie greife ich auf die Daten zu?</p>
+ <table><thead><tr><th>Wenn …</th><th>dann</th></tr></thead><tbody>
+ <tr><td>die Anzahl fest ist und du über eine Nummer (Index) zugreifst</td><td><b>Array</b></td></tr>
+ <tr><td>du nur vorne entnimmst, was zuerst kam (Reihenfolge des Eintreffens)</td><td><b>Queue</b></td></tr>
+ <tr><td>du nur das zuletzt Hinzugefügte brauchst</td><td><b>Stack</b></td></tr>
+ <tr><td>die Anzahl sich ändert und du überall einfügen, löschen oder alles durchlaufen musst</td><td><b>List</b></td></tr>
+ </tbody></table>`,
+ merk:[
+  ['So wenig wie möglich','Nimm die Datenstruktur, die gerade genug kann, und begründe mit der Zugriffsart (vorne, oben, überall, Index). Eine List könnte auch „Als Nächstes“ verwalten. Aber mit einer Queue kann niemand aus Versehen in der Mitte etwas ändern.']
+ ],
+ bluej:{proj:'Kein neuer Code',steps:['Std. 14: Die Fallkarten beziehen sich auf eure fertige SoundQ aus Stufe 5 und auf Beispiele aus dem Alltag.'],code:''},
+ ex:[
+  {id:'a1',type:'match',title:'Fallkarten',prompt:'Welche Datenstruktur passt am besten?',
+   choices:['Array','Queue','Stack','List'],
+   items:[
+    ['Druckaufträge, die nacheinander an einen Drucker gehen',1,'Wer zuerst kommt, wird zuerst gedruckt: FIFO.'],
+    ['„Rückgängig“ im Playlist-Editor',2,'Die letzte Änderung wird zuerst rückgängig gemacht: LIFO.'],
+    ['Für jeden der 7 Wochentage genau ein „Mix des Tages“',0,'Feste Anzahl, Zugriff über den Index 0 bis 6.'],
+    ['Playlist, in der Songs an beliebiger Stelle eingefügt werden',3,'Einfügen in der Mitte geht nur mit der List gut.'],
+    ['Zurück-Taste im Browser',2,'Die zuletzt besuchte Seite kommt zuerst: LIFO.'],
+    ['Die Top 100 der Woche mit Platz 1 bis 100',0,'Genau 100 Plätze, direkter Zugriff über die Platznummer.'],
+    ['Gästeliste einer Party, Gäste kommen und gehen zu beliebigen Zeiten',3,'Die Anzahl ändert sich, und gelöscht wird mittendrin.'],
+    ['Wartende Anrufe in einer Hotline',1,'Wer zuerst angerufen hat, ist zuerst dran.']
+   ]},
+  {id:'a2',type:'mc',title:'Warum nicht immer List?',prompt:'Die List kann alles, was die Queue kann. Warum ist für „Als Nächstes“ trotzdem die Queue besser?',
+   options:[['Die Queue ist immer schneller.',false,'Darum geht es hier nicht.'],['Die Queue erlaubt nur die passenden Operationen. Man kann nicht aus Versehen in der Mitte ändern, und der Code ist kürzer.',true,'Richtig.'],['Die List kann keine Songs speichern.',false,'Doch, List&lt;Song&gt; geht.']]},
+  {id:'a3',type:'reflect',title:'Denkfrage: Datenschutz',prompt:'SoundQ speichert den Verlauf jedes Nutzers dauerhaft, mit Uhrzeit. Was könnte ein Unternehmen aus deinem Hörverlauf über dich herausfinden? Notiere zwei Beispiele und eine Regel, die du dir als Nutzer wünschen würdest.',
+   hints:['Wann du schläfst und wann du wach bist','Stimmungen (z. B. viele traurige Songs in einer Woche)','Sprache, Herkunft, religiöse oder politische Inhalte in Podcasts','Was Werbung oder Empfehlungen daraus machen']}
+ ]});
+
+/* Spickzettel und Training */
+const CHEAT=`<div class="legend3">
+<div style="--k:var(--q)"><b>Queue&lt;ContentType&gt;</b><p class="small">FIFO, „Als Nächstes“</p><p><code>isEmpty()</code><br><code>enqueue(pContent)</code><br><code>dequeue()</code> <span class="small">void</span><br><code>front()</code> <span class="small">leer: null</span></p></div>
+<div style="--k:var(--s)"><b>Stack&lt;ContentType&gt;</b><p class="small">LIFO, „Zurück“</p><p><code>isEmpty()</code><br><code>push(pContent)</code><br><code>pop()</code> <span class="small">void</span><br><code>top()</code> <span class="small">leer: null</span></p></div>
+<div style="--k:var(--l)"><b>List&lt;ContentType&gt;</b><p class="small">Playlist, aktuelles Element</p><p><code>isEmpty()</code>, <code>hasAccess()</code><br><code>toFirst()</code>, <code>toLast()</code>, <code>next()</code><br><code>getContent()</code>, <code>setContent(p)</code><br><code>append(p)</code>, <code>insert(p)</code>, <code>concat(pList)</code><br><code>remove()</code></p></div>
+</div>`;
+
+/* ---------- Fortschritt ---------- */
+const KEY='soundq-progress-v1';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const counted=s=>s.ex.filter(e=>e.type!=='reflect');
+const ALL={};S.forEach(s=>s.ex.forEach(e=>ALL[e.id]=e));
+
+/* ---------- Übungszustand ---------- */
+const hot=window.claude?.hot;
+let X=(hot?.data&&hot.data.X)||{};
+hot?.snapshot?.(()=>({X}));
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const shuffle=(a,id)=>{seed=[...id].reduce((h,c)=>h*31+c.charCodeAt(0),17)%2147483647||7;const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function st(e){
+ if(X[e.id]) return X[e.id];
+ let s={};
+ if(e.type==='predict') s={items:[],cur:-1,mark:false,res:null,show:false};
+ if(e.type==='build') s={order:shuffle(e.tokens.map((_,i)=>i),e.id),placed:[],res:null};
+ if(e.type==='order') s={order:shuffle(e.lines.map((_,i)=>i),e.id+'o'),placed:[],res:null};
+ if(e.type==='bug') s={wrong:[],found:false};
+ if(e.type==='mc') s={pick:null};
+ if(e.type==='match') s={sel:{},res:null};
+ if(e.type==='input') s={val:'',res:null};
+ if(e.type==='reflect') s={};
+ return X[e.id]=s;
+}
+
+/* ---------- Rendering der Übungen ---------- */
+const TYPN={predict:'Zustand vorhersagen',build:'Aufruf bauen',order:'Reihenfolge',bug:'Fehler finden',mc:'Auswahl',match:'Zuordnen',input:'Rechnen',reflect:'Nachdenken'};
+const fb=(ok,msg,ex2='')=>`<div class="fb ${ok?'ok':'bad'}" role="status">${msg}${ex2?`<span class="ex2">${ex2}</span>`:''}</div>`;
+
+function exHTML(e){
+ const s=st(e),id=e.id;let b='';
+ if(e.fig) b+=`<div class="fig">${({dia1:DIA1,dia2:DIA2,copy:F_COPY,bind:F_BIND,eigen:F_EIGEN})[e.fig]}</div>`;
+ if(e.type==='predict'){
+  const sol=run(e.kind,e.init,e.ops),fin=sol[sol.length-1];
+  const used=new Set([...e.init.items]);e.ops.forEach(o=>{if(typeof o==='string'){const a=o.split(' ')[1];if(a)used.add(a)}else if(o.fn){const t={items:[],cur:-1};o.fn(t);t.items.forEach(x=>used.add(x))}});
+  ['neonlicht','otto','morgenrot','bahnsteig','rekorder','relief'].forEach(k=>{if(used.size<5)used.add(k)});
+  if(e.init.items.length){b+=`<div class="lbl">Am Anfang:</div>${drawState(e.kind,e.init)}`}
+  b+=`<div class="lbl">Aufrufe:</div><ol class="ops">${e.ops.map(o=>`<li>${esc(opLabel(e.kind,o))}</li>`).join('')}</ol>`;
+  b+=`<div class="lbl">Songs anklicken, um deine Vorhersage zu bauen${e.kind==='stack'?' (von unten nach oben)':e.kind==='queue'?' (von vorne nach hinten)':' (von links nach rechts)'}:</div><div class="pal">${[...used].map(k=>`<button class="chip" style="--c:${SONGS[k][3]}" data-a="add" data-id="${id}" data-v="${k}">+ ${esc(SONGS[k][0])}</button>`).join('')}</div>`;
+  b+=`<div class="lbl">Deine Vorhersage${s.mark?' – klicke jetzt auf das aktuelle Element':' – Klick auf einen Song entfernt ihn'}:</div>${drawState(e.kind,{items:s.items,cur:s.cur},{click:true,id,mark:s.mark})}`;
+  b+=`<div class="btns"><button class="pri" data-a="check" data-id="${id}">Prüfen</button>${e.kind==='list'?`<button data-a="markmode" data-id="${id}">${s.mark?'Fertig markiert':'Aktuelles markieren'}</button>`:''}<button data-a="clear" data-id="${id}">Leeren</button>${s.res!==null?`<button class="ghost" data-a="show" data-id="${id}">${s.show?'Lösung ausblenden':'Lösung Schritt für Schritt'}</button>`:''}</div>`;
+  if(s.res!==null) b+=s.res?fb(true,'Richtig!'):fb(false,'Noch nicht ganz.',e.kind==='list'?'Prüfe die Reihenfolge und das aktuelle Element. Geh die Aufrufe Schritt für Schritt durch.':'Geh die Aufrufe Schritt für Schritt durch und zeichne nach jedem Aufruf den Zustand.');
+  if(s.show) b+=`<div class="steps">${e.ops.map((o,i)=>`<div class="st"><code>${esc(opLabel(e.kind,o))}</code>${drawState(e.kind,sol[i])}</div>`).join('')}</div>`;
+ }
+ if(e.type==='build'){
+  b+=`<div class="line">${s.placed.length?s.placed.map((t,i)=>`<button class="tok" data-a="unplace" data-id="${id}" data-v="${i}">${esc(e.tokens[t])}</button>`).join(''):'<span class="ph">Klicke unten auf die Bausteine</span>'}</div>`;
+  b+=`<div class="lbl">Bausteine:</div><div class="pal">${s.order.filter(t=>!s.placed.includes(t)).map(t=>`<button class="tok" data-a="place" data-id="${id}" data-v="${t}">${esc(e.tokens[t])}</button>`).join('')}</div>`;
+  b+=`<div class="btns"><button class="pri" data-a="check" data-id="${id}">Prüfen</button><button data-a="clear" data-id="${id}">Zurücksetzen</button></div>`;
+  if(s.res!==null) b+=s.res?fb(true,'Richtig!',e.explain):fb(false,'Noch nicht ganz.','Prüfe die Methode und den Parameter.');
+ }
+ if(e.type==='order'){
+  const ind=n=>'    '.repeat(n);
+  const head=e.head?`<pre><code>${hl(e.head)}</code></pre>`:'';
+  b+=head+`<div class="oans">${s.placed.length?s.placed.map((t,i)=>`<button data-a="unplace" data-id="${id}" data-v="${i}">${hl(ind(e.lines[t][1])+e.lines[t][0])}</button>`).join(''):'<span class="small" style="padding:8px">Klicke die Zeilen der Reihe nach an</span>'}</div>${e.tail?`<pre><code>${hl(e.tail)}</code></pre>`:''}`;
+  const rest=s.order.filter(t=>!s.placed.includes(t));
+  if(rest.length) b+=`<div class="lbl">Zeilen:</div><div class="olist">${rest.map(t=>`<button data-a="place" data-id="${id}" data-v="${t}">${hl(e.lines[t][0])}</button>`).join('')}</div>`;
+  b+=`<div class="btns"><button class="pri" data-a="check" data-id="${id}" ${rest.length?'disabled':''}>Prüfen</button><button data-a="clear" data-id="${id}">Zurücksetzen</button></div>`;
+  if(s.res!==null) b+=s.res?fb(true,'Richtig!',e.explain):fb(false,'Noch nicht ganz.','Die grün umrandeten Zeilen hast du schon richtig. Klicke Zeilen an, um sie zurückzulegen.');
+ }
+ if(e.type==='bug'){
+  b+=`<div class="code">${e.code.map((l,i)=>`<button data-a="line" data-id="${id}" data-v="${i}" class="${s.found&&i===e.bug?'right':s.wrong.includes(i)?'wrong':''}"><span class="n">${i+1}</span>${hl(l)||' '}</button>`).join('')}</div>`;
+  if(s.found) b+=fb(true,`Gefunden: Zeile ${e.bug+1}.`,e.explain);
+  else if(s.wrong.length) b+=fb(false,`Zeile ${s.wrong[s.wrong.length-1]+1} ist in Ordnung.`,s.wrong.length>=3?'Tipp: '+e.prompt.replace(/Klicke.*$/,'')+' Welche Zeile sorgt genau dafür?':'Spiel die Methode mit einem kleinen Beispiel durch.');
+ }
+ if(e.type==='mc'){
+  b+=`<div class="mc">${e.options.map((o,i)=>`<button data-a="pick" data-id="${id}" data-v="${i}" class="${s.pick===i?(o[1]?'right':'wrong'):''}">${o[0]}</button>`).join('')}</div>`;
+  if(s.pick!==null){const o=e.options[s.pick];b+=fb(o[1],o[1]?'Richtig!':'Leider nicht.',o[2])}
+ }
+ if(e.type==='match'){
+  b+=`<div class="match">${e.items.map((it,i)=>`<div class="mi ${s.res?(s.sel[i]===it[1]?'r':'w'):''}"><div>${it[0]}${s.res&&s.sel[i]!==undefined?`<div class="small" style="margin-top:4px">${s.sel[i]===it[1]?'✓ ':'✗ '}${it[2]}</div>`:''}</div><div class="opts">${e.choices.map((c,j)=>`<button data-a="sel" data-id="${id}" data-v="${i}:${j}" class="${s.sel[i]===j?'sel':''}" aria-pressed="${s.sel[i]===j}">${c}</button>`).join('')}</div></div>`).join('')}</div>`;
+  b+=`<div class="btns"><button class="pri" data-a="check" data-id="${id}">Prüfen</button></div>`;
+  if(s.res){const r=e.items.filter((it,i)=>s.sel[i]===it[1]).length;b+=r===e.items.length?fb(true,'Alles richtig!'):fb(false,`${r} von ${e.items.length} richtig.`,'Ändere die rot markierten und prüfe noch einmal.')}
+ }
+ if(e.type==='input'){
+  b+=`<form data-f="${id}" class="btns" style="align-items:center"><input type="text" inputmode="numeric" id="in-${id}" aria-label="Antwort" value="${esc(s.val)}"><button class="pri" type="submit">Prüfen</button></form>`;
+  if(s.res!==null) b+=s.res?fb(true,'Richtig!',e.explain):fb(false,'Noch nicht.','Rechne noch einmal nach.');
+ }
+ if(e.type==='reflect'){
+  b+=`<details><summary>Denkanstöße zeigen</summary><ul>${e.hints.map(h=>`<li>${h}</li>`).join('')}</ul></details>`;
+ }
+ const ok=done[id];
+ return `<div class="ex" id="ex-${id}"><div class="exh"><h3>${e.title}</h3><span class="${ok?'done':'ty'}">${ok?'✓ geschafft':TYPN[e.type]}</span></div><div class="prompt">${e.prompt}</div>${b}</div>`;
+}
+
+/* ---------- Training ---------- */
+let TR={kind:'queue',n:0};
+function randTask(kind){
+ const keys=Object.keys(SONGS);let s={items:[],cur:-1},ops=[];
+ const N=5+Math.floor(Math.random()*3);
+ const fresh=()=>{const f=keys.filter(k=>!s.items.includes(k));return f[Math.floor(Math.random()*f.length)]};
+ for(let i=0;i<N;i++){
+  let op;const r=Math.random(),n=s.items.length;
+  if(kind==='queue'||kind==='stack'){
+   const add=kind==='queue'?'enqueue':'push',rm=kind==='queue'?'dequeue':'pop';
+   op=(n<2||r<0.55)&&n<6?add+' '+fresh():rm;
+  }else{
+   if(i<2||n===0) op='append '+fresh();
+   else if(r<.2&&n<6) op='append '+fresh();
+   else if(r<.35&&n<6) op='insert '+fresh();
+   else if(r<.5) op='toFirst';
+   else if(r<.58) op='toLast';
+   else if(r<.75) op='next';
+   else if(r<.88) op='remove';
+   else if(n<6) op='setContent '+fresh(); else op='toFirst';
+  }
+  ops.push(op);s=step(kind,s,op);
+ }
+ return {id:'train',type:'predict',kind,title:'Zufallsaufgabe '+(++TR.n),prompt:`<code>${VAR[kind]}</code> (${esc(KIND[kind])}) ist am Anfang leer. Wie sieht es nach diesen Aufrufen aus?`,init:{items:[],cur:-1},ops};
+}
+
+/* ---------- Seiten ---------- */
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const pages=[{id:'start',t:'Abi 2028'},{id:'soundq',t:'SoundQ'},...S.map(s=>({id:s.id,t:s.title.replace('Die Schlange: ','').replace('Der Stapel: ','').replace('Die Liste: ','')})),{id:'training',t:'Training'},{id:'spick',t:'Spickzettel'}];
+const navShort={start:'Abi 2028',soundq:'SoundQ-Start',eigene:'Mediathek',generik:'Eine Liste für alles',queue:'Als Nächstes','queue-app':'Player',stack:'Zurück',verlauf:'Verlauf',liste:'Playlist',einfuegen:'Einfügen & Löschen',gesamt:'Ganze App',auswahl:'Welcher Speicher?',training:'Training',spick:'Spickzettel'};
+const prog=s=>{const c=counted(s);return [c.filter(e=>done[e.id]).length,c.length]};
+
+
+/* ---------- Abitur-Übersicht 2028 GK ---------- */
+const UV={
+ 'E-II':{p:'EF',t:'Einstieg in die objektorientierte Programmierung',k:'ef'},
+ 'E-III':{p:'EF',t:'Algorithmische Grundstrukturen in Java',k:'ef'},
+ 'E-IV':{p:'EF',t:'Binäre Codierung, Von-Neumann-Rechner',k:'ef'},
+ 'E-V':{p:'EF',t:'Klassen- und Objektbeziehungen',k:'ef'},
+ 'E-VI':{p:'EF',t:'Suchen und Sortieren auf Feldern',k:'ef'},
+ 'E-VII':{p:'EF',t:'Leben in der digitalen Welt',k:'ef'},
+ 'Q1-I':{p:'Q1 · 1. Quartal',t:'Objektorientierte Modellierung wiederholen',h:14,k:'q1',q:0,it:['Klassen, Objekte, Beziehungen','Entwurfs- und Implementationsdiagramme']},
+ 'Q1-II':{p:'Q1 · 2. Quartal',t:'Lineare Datenstrukturen: Musik-App SoundQ',h:20,k:'q1',q:1,it:['Array und seine Grenzen','Schlange, Stapel, Liste (Queue, Stack, List)','Datenschutz'],train:'#soundq'},
+ 'Q1-III':{p:'Q1 · 3. Quartal',t:'Suchen und Sortieren auf linearen Datenstrukturen',h:16,k:'q1',q:2,it:['Such- und Sortierverfahren entwickeln','Laufzeit vergleichen','Struktogramme']},
+ 'Q1-IV':{p:'Q1 · 4. Quartal',t:'Automaten und formale Sprachen',h:24,k:'q1',q:3,it:['Endliche Automaten','Grammatiken regulärer Sprachen','Von-Neumann-Rechner, Grenzen der Berechenbarkeit']},
+ 'Q2-I':{p:'Q2 · 1. Quartal',t:'Bäume: nicht-lineare Datenstrukturen',h:20,k:'q2',q:0,it:['Binärbaum (Klasse BinaryTree)','Traversierungen']},
+ 'Q2-II':{p:'Q2 · 2. Quartal',t:'Netzwerke und sichere Kommunikation',h:16,k:'q2',q:1,it:['TCP/IP-Schichten, Client-Server','Symmetrische und asymmetrische Verschlüsselung']},
+ 'Q2-III':{p:'Q2 · 3. Quartal',t:'Relationale Datenbanken',h:20,k:'q2',q:2,it:['ER-Modell, Relationenschema, Normalformen','SQL-Abfragen']},
+};
+/* Abiturvorgaben 2028 Grundkurs: Inhaltsfeld -> inhaltlicher Schwerpunkt -> Fokussierungen */
+const ABI=[
+ {f:'Daten und ihre Strukturierung',q:'Q1-II Listen · Q2-I Bäume · Q2-III Datenbanken',c:'#a8124b',sp:[
+  {t:'Objekte und Klassen',uv:['E-II','E-V','Q1-I','Q1-II','Q2-I'],fk:[
+   {t:'Implementationsdiagramme',uv:['E-V','Q1-I','Q1-II']}]},
+  {t:'Lineare Datenstrukturen',abi:1,q:'Q1-II',uv:['Q1-II'],fk:[
+   {t:'Array bis zweidimensional',uv:['E-VI','Q1-II'],gap:'Zweidimensionale Arrays stehen im Schulplan nur beim LK.'},
+   {t:'Stapel (Klasse Stack)',uv:['Q1-II'],train:'#stack'},
+   {t:'Schlange (Klasse Queue)',uv:['Q1-II'],train:'#queue'},
+   {t:'Lineare Liste (Klasse List)',uv:['Q1-II'],train:'#liste'},
+  ]},
+  {t:'Nicht-lineare Datenstrukturen',abi:2,q:'Q2-I',uv:['Q2-I'],fk:[
+   {t:'Binärbaum (Klasse BinaryTree)',uv:['Q2-I']}]},
+  {t:'Datenbanken',abi:4,q:'Q2-III',uv:['Q2-III'],fk:[
+   {t:'Klassen DatabaseConnector, QueryResult',uv:['Q2-III'],gap:'Im Schulplan nur beim LK genannt.'}]}]},
+ {f:'Algorithmen',q:'Q1-II und Q1-III, danach in allen Reihen',c:'#1f5ae0',sp:[
+  {t:'Analyse, Entwurf und Implementierung von Algorithmen',uv:['E-III','Q1-II','Q1-III','Q2-I'],fk:[
+   {t:'Struktogramme',uv:['Q1-III']}]},
+  {t:'Algorithmen in ausgewählten informatischen Kontexten',uv:['E-VI','Q1-II','Q1-III','Q2-I','Q2-III'],fk:[]}]},
+ {f:'Formale Sprachen und Automaten',abi:3,q:'Q1-IV (Java durchgehend, SQL in Q2-III)',c:'#08806f',sp:[
+  {t:'Syntax und Semantik einer Programmiersprache',uv:['E-II','E-III','Q1-II','Q1-III','Q2-III'],fk:[
+   {t:'Java',uv:['E-II','Q1-II']},
+   {t:'SQL',uv:['Q2-III']}]},
+  {t:'Endliche Automaten',uv:['Q1-IV'],fk:[
+   {t:'Deterministische endliche Automaten',uv:['Q1-IV']},
+   {t:'Nichtdeterministische endliche Automaten',uv:['Q1-IV'],gap:'Im Schulplan steht bisher nur der deterministische Automat (DEA).'}]},
+  {t:'Grammatiken regulärer Sprachen',uv:['Q1-IV'],fk:[
+   {t:'Produktionen mit ε (leeres Wort)',uv:['Q1-IV'],gap:'Im Schulplan nicht ausdrücklich genannt.'}]},
+  {t:'Möglichkeiten und Grenzen von Automaten und formalen Sprachen',uv:['Q1-IV'],fk:[]}]},
+ {f:'Informatiksysteme',q:'Q1-IV Rechner · Q2-II Netzwerke',c:'#d2550a',sp:[
+  {t:'Einzelrechner und Rechnernetzwerke',uv:['E-IV','Q1-IV','Q2-II'],fk:[]},
+  {t:'Nutzung von Informatiksystemen',uv:['Q1-I','Q2-II'],fk:[]},
+  {t:'Sicherheit',uv:['E-VII','Q2-II','Q2-III'],fk:[]}]},
+ {f:'Informatik, Mensch und Gesellschaft',q:'Q1-I bis Q1-IV, nebenbei in den Reihen',c:'#6b3fa0',sp:[
+  {t:'Wirkungen der Automatisierung',uv:['Q1-I','Q1-II','Q1-III'],fk:[
+   {t:'Grundprinzipien des Datenschutzes',uv:['E-VII','Q1-II']}]},
+  {t:'Grenzen der Automatisierung',uv:['Q1-IV'],fk:[]}]},
+];
+let ABIVIEW='themen';
+const qchips=(ids,tr)=>{const g={};ids.forEach(id=>{const u=UV[id],l=u.k==='ef'?'EF':u.p;(g[l]=g[l]||{k:u.k,t:[]}).t.push(id+': '+u.t)});return `<div class="qc">${Object.entries(g).map(([l,x])=>`<span class="qchip ${x.k}" title="${esc(x.t.join(' / '))}">${l}</span>`).join('')}${tr?`<a class="qchip tr" href="${tr}">Training ▸</a>`:''}</div>`};
+function abiPage(){
+ const total=S.reduce((a,s)=>a+prog(s)[1],0),got=S.reduce((a,s)=>a+prog(s)[0],0);
+ const themen=`<div class="ifgrid">${[[0],[1],[2],[3,4]].map(g=>`<div class="ifstack">${g.map(k=>ABI[k]).map(F=>`<div class="ifcol ${F.abi?'abicol':''}" style="--if:${F.c}">${F.abi?`<span class="star big">★ Abi-Schwerpunkt ${F.abi}: ganzes Inhaltsfeld</span>`:''}<h3>${F.f}<small>${F.q}</small></h3>${F.sp.map(sp=>`<div class="sp ${sp.also?'also':''} ${sp.abi?'abisp':''}">${sp.abi?`<span class="star">★ Abi-Schwerpunkt ${sp.abi} · ${sp.q}</span>`:''}<b>${sp.t}</b>${sp.also?`<span class="alsonote">auch in unserer Reihe: ${sp.also}</span>`:''}${sp.fk.length?`<div class="fk">Laut Vorgaben 2028</div><ul>${sp.fk.map(k=>`<li class="${k.cur?'cur':''}">${k.cur?'<span class="curlab">♪ Unser aktuelles Thema</span>':''}${k.t}${k.train?`<div class="qc"><a class="qchip tr" href="${k.train}">Training ▸</a></div>`:''}${k.gap?`<span class="gap">⚑ ${k.gap}</span>`:''}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`).join('')}</div>`).join('')}</div>`;
+ const uvbox=id=>{const u=UV[id];return `<div class="uv" style="--uvc:${u.k==='q1'?'var(--q)':'var(--l)'}"><span class="id">${id}</span><b>${u.t}</b><ul>${u.it.map(x=>`<li>${x}</li>`).join('')}</ul><span class="h">${u.h} Stunden laut Schulplan</span>${u.train?`<a class="trn" href="${u.train}">Zum Training ▸</a>`:u.soon?`<span class="soon">${u.soon}</span>`:''}</div>`};
+ const qlab=['1. Quartal','2. Quartal','3. Quartal','4. Quartal'];
+ const zeit=['q1','q2'].map(k=>`<h3>${k.toUpperCase()}</h3><div class="tl">${qlab.map((l,i)=>{const id=Object.keys(UV).find(x=>UV[x].k===k&&UV[x].q===i);return `<div><p class="qh">${l}</p>${id?uvbox(id):`<div class="uv" style="--uvc:var(--line)"><b>Abitur</b><ul><li>Wiederholung und Prüfungsvorbereitung</li><li>Schriftliche Prüfung: 225 Minuten</li></ul></div>`}</div>`}).join('')}</div>`).join('');
+ return `<div class="wrap"><h1 style="margin-top:28px;font-size:clamp(26px,3.6vw,36px)">Informatik-Abitur 2028 im Überblick <span style="color:var(--mut);font-weight:600">(Grundkurs)</span></h1>
+ <p class="lead">Alle Themen, die im Abitur drankommen können, und in welcher Reihe der Q1 und Q2 wir sie behandeln.</p>
+ 
+ <h2>Die vier Abitur-Schwerpunkte</h2>
+ <p>Fürs schriftliche Abitur gibt es genau vier Schwerpunkte. Die anderen Themen brauchst du dabei als Werkzeug, zum Beispiel Java, Implementationsdiagramme oder Struktogramme.</p>
+ <ol class="four">
+ <li><span class="n">1</span><b>Lineare Datenstrukturen</b><span>Array, Stapel, Schlange, Liste</span><span class="w">Q1-II</span><a href="#soundq">Training: Musik-App SoundQ ▸</a></li>
+ <li><span class="n">2</span><b>Nicht-lineare Datenstrukturen</b><span>Binärbaum</span><span class="w">Q2-I</span></li>
+ <li><span class="n">3</span><b>Formale Sprachen und Automaten</b><span>Endliche Automaten, Grammatiken</span><span class="w">Q1-IV</span></li>
+ <li><span class="n">4</span><b>Datenbanken</b><span>ER-Modell, SQL, DatabaseConnector</span><span class="w">Q2-III</span></li>
+ </ol>
+ <h2>Alle Themen</h2>
+ <div class="vtabs" role="tablist"><button data-a="abiview" data-v="themen" class="${ABIVIEW==='themen'?'on':''}">Nach Themen</button><button data-a="abiview" data-v="zeit" class="${ABIVIEW==='zeit'?'on':''}">Nach Quartalen</button></div>
+ ${ABIVIEW==='themen'?`<div class="legend"><span><span class="qchip tr">Training ▸</span> hier üben</span><span><span class="star">★ Abi-Schwerpunkt</span> blau umrandet</span></div>${themen}<p class="small" style="margin-top:10px">Quelle: Vorgaben Zentralabitur 2028 Informatik, Grundkurs (abitur.nrw), und schulinterner Lehrplan Informatik, Stand April 2024.</p>`:zeit}
+ <details class="teach"><summary>Hinweise für die Lehrkraft: Abgleich Vorgaben 2028 und Schulplan</summary>
+ <ul>
+ <li>Grundlage: Vorgaben Zentralabitur 2028 Informatik (Grundkurs, Abschnitt III) und schulinterner Lehrplan, Stand April 2024, Übersichtsraster Qualifikationsphase Grundkurs.</li>
+ <li><b>Quartale:</b> Der Schulplan nennt nur die Reihenfolge Q1-I bis Q2-III. Die Quartale sind daraus abgeleitet und grob bestätigt.</li>
+ <li><b>Im Schulplan GK nicht oder nur beim LK abgedeckt:</b> zweidimensionale Arrays, nichtdeterministische endliche Automaten, Produktionen mit ε, Klassen DatabaseConnector und QueryResult. In der Übersicht mit ⚑ markiert.</li>
+ <li>Struktogramme sind im Schulplan nur bei Q1-III ausdrücklich genannt.</li>
+ <li>Q2-II hat im Raster 16, in der Konkretisierung 12 Stunden.</li>
+ <li>Materialien des Landes zu den Fokussierungen: <a href="https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/informatik/hinweise-und-beispiele/" target="_blank" rel="noopener">Lehrplannavigator Informatik, Hinweise und Beispiele</a>.</li>
+ </ul></details>
+ <div style="height:40px"></div></div>`;
+}
+
+function home(){
+ const total=S.reduce((a,s)=>a+prog(s)[1],0),got=S.reduce((a,s)=>a+prog(s)[0],0);
+ const sc=(k,cls='')=>`<span class="sc ${cls}" style="--c:${SONGS[k][3]}"><b>${esc(SONGS[k][0])}</b><small>${esc(SONGS[k][1])}</small></span>`;
+ const ROAD=[['eigene','Std. 1–2','Mediathek','Songs und Podcasts in einer Liste speichern'],['queue','Std. 3–5','Als Nächstes','Wünsche der Reihe nach abspielen'],['stack','Std. 6–8','Zurück','Den letzten Song zurückholen'],['liste','Std. 9–13','Playlist','Songs einfügen, löschen, umdrehen'],['auswahl','Std. 14–15','Klausur-fit','Für jeden Knopf den passenden Speicher wählen']];
+ return `<section class="hero"><div class="wrap"><div>
+ <h1>Wir bauen unsere eigene Musik-App</h1>
+ <p><b>Das Ziel:</b> Am Ende der Reihe läuft eure App SoundQ in BlueJ. Sie verwaltet Songs und Podcasts, spielt Wünsche der Reihe nach ab, springt mit „Zurück“ zum letzten Song und bearbeitet Playlists.</p>
+ <p class="lead2">Hinter jedem Teil der App steckt eine andere Art, Daten zu speichern. Rechts siehst du, welche. Hier übst du das, in BlueJ programmierst du es.</p>
+ <p class="lead2">Dein Stand: <b>${got} von ${total}</b> Übungen geschafft.</p>
+ <div class="btns"><a href="#${S.find(s=>prog(s)[0]<prog(s)[1])?.id||'training'}"><button class="pri" style="background:var(--acc);color:#2b1a00;border-color:var(--acc)">${got?'Weiter üben':'Los geht’s'}</button></a></div>
+ </div>
+ <div class="phone" aria-label="Die Musik-App SoundQ mit Erklärungen: Warteschlange, Verlauf und Playlist">
+  <div class="now"><div class="cover">♪</div><div><small>läuft gerade</small><b>Morgenrot</b><small>Lina Vogt</small></div></div>
+  <div class="row"><div class="rh"><b>Als Nächstes</b><span class="ty">Warteschlange · Queue</span></div>
+   <div class="qrow"><span class="end">vorne</span>${['bahnsteig','rekorder','neonlicht'].map(k=>sc(k)).join('')}<span class="end">hinten</span></div>
+   <p class="note"><span class="ar">↑</span> Der vordere Song läuft als Nächstes. Wer sich etwas wünscht, stellt sich hinten an.</p></div>
+  <div class="row"><div class="rh"><b>Zurück-Verlauf</b><span class="ty">Stapel · Stack</span></div>
+   <div class="srow"><div class="scol">${['relief','otto'].map(k=>sc(k)).join('')}</div><p class="note side"><span class="ar">←</span> Oben liegt der Song, der gerade vorher lief. „Zurück“ holt ihn wieder.</p></div></div>
+  <div class="row"><div class="rh"><b>Playlist „Lernen“</b><span class="ty">Liste · List</span></div>
+   <div class="qrow">${['neonlicht','otto','morgenrot','bahnsteig','rekorder'].map(k=>sc(k,k==='morgenrot'?'cur':'')).join('')}</div>
+   <p class="note"><span class="ar">↑</span> Der gelb umrandete Song ist markiert. Dort fügt die Playlist ein, liest oder löscht.</p></div>
+ </div></div></section>
+ <section class="road"><div class="wrap"><h2>Euer Fahrplan</h2>
+ <ol class="steps5">${ROAD.map(([id,std,t,d],i)=>`<li><a href="#${id}"><span class="n">${i+1}</span><span class="std">${std}</span><b>${t}</b><span>${d}</span></a></li>`).join('')}</ol>
+ <p class="small">Jeder Schritt ist eine Ausbaustufe eures BlueJ-Projekts. Was ihr hier übt, programmiert ihr dort.</p>
+ <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQ_Schuelerfassung.zip" download>⬇ BlueJ-Projekt SoundQ herunterladen (ZIP)</a></p></div></section>
+ <div class="wrap">
+ <h2>Trainings</h2>
+ <div class="units">${S.map(s=>{const [a,b]=prog(s);return `<a class="unit" href="#${s.id}"><span class="std">${s.std}</span><span><b>${s.title}</b><span class="d">${s.short}</span></span><span><span class="bar"><i style="width:${b?a/b*100:0}%"></i></span><span class="pc">${a} von ${b}</span></span></a>`}).join('')}
+ <a class="unit" href="#training"><span class="std">jederzeit</span><span><b>Freies Training: Was steht jetzt drin?</b><span class="d">Zufällige Aufrufe für Warteschlange, Stapel und Playlist</span></span><span></span></a>
+ <a class="unit" href="#spick"><span class="std">jederzeit</span><span><b>Spickzettel für Übung und Klausur</b><span class="d">Alle Befehle der drei Abiturklassen auf einen Blick</span></span><span></span></a>
+ </div>
+ <details class="teach"><summary>Hinweise für die Lehrkraft</summary>
+ <ul>
+ <li>Die App passt zum BlueJ-Projekt SoundQ (Stufen 1 bis 5, Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
+ <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in Std. 3, 6 und 9 über Bearbeiten → Klasse aus Datei hinzufügen eingebunden. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
+ <li>Notation der Implementationsdiagramme wie im Lehrwerk: Attribut als Pfeil mit Name und Multiplizität, generische Klasse als „Queue“ mit gestricheltem Kasten „ContentType : Song“ und ohne Pfeil zum Inhaltstyp, Methoden in der Form „name(p : Typ) : Rückgabetyp“.</li>
+ <li>Musterlösungen stehen nicht vollständig in der App. Die Schülerinnen und Schüler erarbeiten sie über Reihenfolge-, Baustein- und Fehlerübungen.</li>
+ <li>Der Fortschritt wird nur im Browser des jeweiligen Geräts gespeichert.</li>
+ <li>Das Verhalten von Queue, Stack und List (auch Sonderfälle von insert, append, remove, next) folgt der Schnittstellendokumentation der NRW-Abiturklassen.</li>
+ </ul><p><button data-a="reset">Fortschritt auf diesem Gerät löschen</button></p></details>
+ </div>`;
+}
+
+function secPage(s){
+ const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
+ return `<section class="sechead"><div class="wrap"><p class="tag">${s.std} · ${s.short} · ${a} von ${b} Übungen geschafft</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
+ <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html}</div><div class="side">
+ <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
+ <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
+ </div></div>
+ <h2>Übungen</h2>${s.ex.map(exHTML).join('')}
+ <div class="pager">${prev?`<a href="#${prev.id}">← ${prev.title}</a>`:'<a href="#soundq">← SoundQ-Start</a>'}${next?`<a href="#${next.id}">${next.title} →</a>`:'<a href="#training">Freies Training →</a>'}</div></div>`;
+}
+
+function trainPage(){
+ if(!ALL.train) {ALL.train=randTask(TR.kind);delete X.train}
+ return `<section class="sechead"><div class="wrap"><p class="tag">jederzeit</p><h1>Freies Training: Was steht jetzt drin?</h1><p class="lead">Zufällige Operationsfolgen. Wähle eine Datenstruktur und sag den Zustand vorher. Hier wird nichts gezählt, übe so lange du willst.</p></div></section>
+ <div class="wrap" style="margin-top:24px"><div class="btns">${['queue','stack','list'].map(k=>`<button data-a="tkind" data-v="${k}" class="${TR.kind===k?'pri':''}">${esc(KIND[k])}</button>`).join('')}<button data-a="tnew">Neue Aufgabe</button></div>
+ <div style="margin-top:16px">${exHTML(ALL.train)}</div>
+ <div class="merk"><h3>So gehst du vor</h3><p>Zeichne nach jedem Aufruf den Zustand auf Papier. Bei der List markiere immer, wo das aktuelle Element steht.</p></div></div>`;
+}
+function spickPage(){
+ return `<section class="sechead"><div class="wrap"><p class="tag">jederzeit</p><h1>Spickzettel für Übung und Klausur</h1><p class="lead">Die Methoden der drei Abiturklassen. Genaueres steht in der Schnittstellendokumentation.</p></div></section>
+ <div class="wrap">${CHEAT}
+ <h2>Die wichtigsten Fallen</h2>
+ <div class="merk"><p><code>dequeue()</code> und <code>pop()</code> liefern nichts zurück. Erst <code>front()</code> bzw. <code>top()</code> lesen.</p></div>
+ <div class="merk"><p><code>front()</code>, <code>top()</code> und <code>getContent()</code> liefern null, wenn es nichts zu lesen gibt.</p></div>
+ <div class="merk"><p><code>insert(p)</code> ohne aktuelles Element macht nichts, außer die Liste ist leer.</p></div>
+ <div class="merk"><p>Nach <code>remove()</code> ist der Nachfolger schon aktuell, also kein <code>next()</code> hinterher.</p></div>
+ <div class="merk"><p>Typparameter sind immer Klassen: <code>Integer</code>, <code>Character</code>, <code>Double</code> statt int, char, double.</p></div>
+ <div class="merk"><p>Strings vergleicht man mit <code>equals</code>, nicht mit <code>==</code>.</p></div>
+ <div style="height:40px"></div></div>`;
+}
+
+function render(keepScroll){
+ const h=location.hash.slice(1)||'start';
+ const sec=S.find(s=>s.id===h);
+ const y=scrollY;
+ app.innerHTML=sec?secPage(sec):h==='training'?trainPage():h==='spick'?spickPage():h==='soundq'?home():abiPage();
+ nav.innerHTML=pages.map(p=>`<a href="#${p.id}" class="${p.id===(sec?sec.id:(['training','spick','soundq'].includes(h)?h:'start'))?'on':''}">${navShort[p.id]}</a>`).join('');
+ if(keepScroll) scrollTo(0,y); else scrollTo(0,0);
+ nav.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function rerender(){render(true)}
+
+function solve(id){ if(id==='train'||!ALL[id]) return; if(!done[id]){done[id]=1;save()} }
+
+function check(e){
+ const s=st(e);
+ if(e.type==='predict'){const sol=run(e.kind,e.init,e.ops),f=sol[sol.length-1];s.res=s.items.join()===f.items.join()&&(e.kind!=='list'||s.cur===f.cur);s.mark=false}
+ if(e.type==='build'){const a=s.placed.map(t=>e.tokens[t]).join(' ');s.res=e.answers.some(x=>x.join(' ')===a)}
+ if(e.type==='order'){const a=s.placed.map(t=>e.lines[t][0]).join('\n');s.res=a===e.lines.map(l=>l[0]).join('\n')}
+ if(e.type==='match'){s.res=true}
+ if(e.type==='match'&&e.items.every((it,i)=>s.sel[i]===it[1])) solve(e.id);
+ if(s.res===true&&e.type!=='match') solve(e.id);
+}
+
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-a]');if(!t) return;
+ const a=t.dataset.a,id=t.dataset.id,v=t.dataset.v,e=ALL[id];
+ if(a==='abiview'){ABIVIEW=v;rerender();return}
+ if(a==='reset'){done={};save();X={};rerender();return}
+ if(a==='tkind'){TR.kind=v;ALL.train=randTask(v);delete X.train;rerender();return}
+ if(a==='tnew'){ALL.train=randTask(TR.kind);delete X.train;rerender();return}
+ if(!e) return;
+ const s=st(e);
+ switch(a){
+  case 'add': if(s.items.length<8){s.items.push(v)} s.res=null; break;
+  case 'rm': if(e.kind==='list'&&s.cur>=0){const i=+v;if(i<s.cur)s.cur--;else if(i===s.cur)s.cur=-1} s.items.splice(+v,1); s.res=null; break;
+  case 'mark': s.cur=s.cur===+v?-1:+v; s.res=null; break;
+  case 'markmode': s.mark=!s.mark; break;
+  case 'show': s.show=!s.show; break;
+  case 'clear': if(e.type==='predict'){s.items=[];s.cur=-1;s.res=null}else{s.placed=[];s.res=null} break;
+  case 'place': s.placed.push(+v); s.res=null; break;
+  case 'unplace': s.placed.splice(+v,1); s.res=null; break;
+  case 'check': check(e); break;
+  case 'line': if(s.found) break; if(+v===e.bug){s.found=true;solve(id)} else if(!s.wrong.includes(+v)) s.wrong.push(+v); else {s.wrong=s.wrong.filter(x=>x!==+v);s.wrong.push(+v)} break;
+  case 'pick': s.pick=+v; if(e.options[+v][1]) solve(id); break;
+  case 'sel': {const [i,j]=v.split(':').map(Number);s.sel[i]=j;s.res=null;break}
+ }
+ const box=document.getElementById('ex-'+id);
+ if(box){const tmp=document.createElement('div');tmp.innerHTML=exHTML(e);box.replaceWith(tmp.firstElementChild);
+  const nb=document.getElementById('ex-'+id);
+  const sel=t.dataset.v!==undefined?`[data-a="${a}"][data-v="${CSS.escape(v)}"]`:`[data-a="${a}"]`;
+  (nb.querySelector(sel)||nb.querySelector('[data-a="check"]'))?.focus({preventScroll:true});
+  const tag=document.querySelector('.sechead .tag');const sec=S.find(x=>x.ex.includes(e));
+  if(tag&&sec){const [p,q]=prog(sec);tag.textContent=`${sec.std} · ${sec.short} · ${p} von ${q} Übungen geschafft`}
+ }
+});
+document.addEventListener('submit',ev=>{
+ const f=ev.target.closest('form[data-f]');if(!f) return;ev.preventDefault();
+ const id=f.dataset.f,e=ALL[id],s=st(e),inp=f.querySelector('input');
+ s.val=inp.value;const norm=x=>x.trim().toLowerCase().replace(/\s|sekunden|s$/g,'');
+ s.res=e.answers.some(x=>norm(x)===norm(s.val));if(s.res) solve(id);
+ const box=document.getElementById('ex-'+id);const tmp=document.createElement('div');tmp.innerHTML=exHTML(e);box.replaceWith(tmp.firstElementChild);
+ document.getElementById('in-'+id)?.focus({preventScroll:true});
+});
+addEventListener('hashchange',()=>render(false));
+render(false);
+}
+</script>
+</body>
+</html>
