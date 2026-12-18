@@ -996,7 +996,7 @@ function randTask(kind){
 /* ---------- Seiten ---------- */
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const pages=[{id:'start',t:'Abi 2028'},{id:'soundq',t:'SoundQ'},...S.map(s=>({id:s.id,t:s.title.replace('Die Schlange: ','').replace('Der Stapel: ','').replace('Die Liste: ','')})),{id:'training',t:'Training'},{id:'spick',t:'Spickzettel'}];
-const navShort={start:'Abi 2028',soundq:'SoundQ-Start',eigene:'Mediathek',generik:'Eine Liste für alles',queue:'Als Nächstes','queue-app':'Player',stack:'Zurück',verlauf:'Verlauf',liste:'Playlist',einfuegen:'Einfügen & Löschen',gesamt:'Ganze App',auswahl:'Welcher Speicher?',training:'Training',spick:'Spickzettel'};
+const navShort={start:'← Übersicht',soundq:'SoundQ-Start',eigene:'Mediathek',generik:'Eine Liste für alles',queue:'Als Nächstes','queue-app':'Player',stack:'Zurück',verlauf:'Verlauf',liste:'Playlist',einfuegen:'Einfügen & Löschen',gesamt:'Ganze App',auswahl:'Welcher Speicher?',training:'Training',spick:'Spickzettel'};
 const prog=s=>{const c=counted(s);return [c.filter(e=>done[e.id]).length,c.length]};
 
 
@@ -1009,7 +1009,7 @@ const UV={
  'E-VI':{p:'EF',t:'Suchen und Sortieren auf Feldern',k:'ef'},
  'E-VII':{p:'EF',t:'Leben in der digitalen Welt',k:'ef'},
  'Q1-I':{p:'Q1 · 1. Quartal',t:'Objektorientierte Modellierung wiederholen',h:14,k:'q1',q:0,it:['Klassen, Objekte, Beziehungen','Entwurfs- und Implementationsdiagramme']},
- 'Q1-II':{p:'Q1 · 2. Quartal',t:'Lineare Datenstrukturen: Musik-App SoundQ',h:20,k:'q1',q:1,it:['Array und seine Grenzen','Schlange, Stapel, Liste (Queue, Stack, List)','Datenschutz'],train:'#soundq'},
+ 'Q1-II':{p:'Q1 · 2. Quartal',t:'Lineare Datenstrukturen',h:20,k:'q1',q:1,it:['Array und seine Grenzen','Schlange, Stapel, Liste (Queue, Stack, List)','Datenschutz']},
  'Q1-III':{p:'Q1 · 3. Quartal',t:'Suchen und Sortieren auf linearen Datenstrukturen',h:16,k:'q1',q:2,it:['Such- und Sortierverfahren entwickeln','Laufzeit vergleichen','Struktogramme']},
  'Q1-IV':{p:'Q1 · 4. Quartal',t:'Automaten und formale Sprachen',h:24,k:'q1',q:3,it:['Endliche Automaten','Grammatiken regulärer Sprachen','Von-Neumann-Rechner, Grenzen der Berechenbarkeit']},
  'Q2-I':{p:'Q2 · 1. Quartal',t:'Bäume: nicht-lineare Datenstrukturen',h:20,k:'q2',q:0,it:['Binärbaum (Klasse BinaryTree)','Traversierungen']},
@@ -1023,9 +1023,9 @@ const ABI=[
    {t:'Implementationsdiagramme',uv:['E-V','Q1-I','Q1-II']}]},
   {t:'Lineare Datenstrukturen',abi:1,q:'Q1-II',uv:['Q1-II'],fk:[
    {t:'Array bis zweidimensional',uv:['E-VI','Q1-II'],gap:'Zweidimensionale Arrays stehen im Schulplan nur beim LK.'},
-   {t:'Stapel (Klasse Stack)',uv:['Q1-II'],train:'#stack'},
-   {t:'Schlange (Klasse Queue)',uv:['Q1-II'],train:'#queue'},
-   {t:'Lineare Liste (Klasse List)',uv:['Q1-II'],train:'#liste'},
+   {t:'Stapel (Klasse Stack)',uv:['Q1-II']},
+   {t:'Schlange (Klasse Queue)',uv:['Q1-II']},
+   {t:'Lineare Liste (Klasse List)',uv:['Q1-II']},
   ]},
   {t:'Nicht-lineare Datenstrukturen',abi:2,q:'Q2-I',uv:['Q2-I'],fk:[
    {t:'Binärbaum (Klasse BinaryTree)',uv:['Q2-I']}]},
@@ -1058,7 +1058,7 @@ let ABIVIEW='themen';
 const qchips=(ids,tr)=>{const g={};ids.forEach(id=>{const u=UV[id],l=u.k==='ef'?'EF':u.p;(g[l]=g[l]||{k:u.k,t:[]}).t.push(id+': '+u.t)});return `<div class="qc">${Object.entries(g).map(([l,x])=>`<span class="qchip ${x.k}" title="${esc(x.t.join(' / '))}">${l}</span>`).join('')}${tr?`<a class="qchip tr" href="${tr}">Training ▸</a>`:''}</div>`};
 function abiPage(){
  const total=S.reduce((a,s)=>a+prog(s)[1],0),got=S.reduce((a,s)=>a+prog(s)[0],0);
- const themen=`<div class="ifgrid">${[[0],[1],[2],[3,4]].map(g=>`<div class="ifstack">${g.map(k=>ABI[k]).map(F=>`<div class="ifcol ${F.abi?'abicol':''}" style="--if:${F.c}">${F.abi?`<span class="star big">★ Abi-Schwerpunkt ${F.abi}: ganzes Inhaltsfeld</span>`:''}<h3>${F.f}<small>${F.q}</small></h3>${F.sp.map(sp=>`<div class="sp ${sp.also?'also':''} ${sp.abi?'abisp':''}">${sp.abi?`<span class="star">★ Abi-Schwerpunkt ${sp.abi} · ${sp.q}</span>`:''}<b>${sp.t}</b>${sp.also?`<span class="alsonote">auch in unserer Reihe: ${sp.also}</span>`:''}${sp.fk.length?`<div class="fk">Laut Vorgaben 2028</div><ul>${sp.fk.map(k=>`<li class="${k.cur?'cur':''}">${k.cur?'<span class="curlab">♪ Unser aktuelles Thema</span>':''}${k.t}${k.train?`<div class="qc"><a class="qchip tr" href="${k.train}">Training ▸</a></div>`:''}${k.gap?`<span class="gap">⚑ ${k.gap}</span>`:''}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`).join('')}</div>`).join('')}</div>`;
+ const themen=`<div class="ifgrid">${[[0],[1],[2],[3,4]].map(g=>`<div class="ifstack">${g.map(k=>ABI[k]).map(F=>`<div class="ifcol ${F.abi?'abicol':''}" style="--if:${F.c}">${F.abi?`<span class="star big">★ Abi-Schwerpunkt ${F.abi}: ganzes Inhaltsfeld</span>`:''}<h3>${F.f}<small>${F.q}</small></h3>${F.sp.map(sp=>`<div class="sp ${sp.also?'also':''} ${sp.abi?'abisp':''}">${sp.abi?`<span class="star">★ Abi-Schwerpunkt ${sp.abi} · ${sp.q}</span>`:''}<b>${sp.t}</b>${sp.also?`<span class="alsonote">auch in unserer Reihe: ${sp.also}</span>`:''}${sp.fk.length?`<div class="fk">Laut Vorgaben 2028</div><ul>${sp.fk.map(k=>`<li class="${k.cur?'cur':''}">${k.cur?'<span class="curlab">♪ Unser aktuelles Thema</span>':''}${k.t}${k.gap?`<span class="gap">⚑ ${k.gap}</span>`:''}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`).join('')}</div>`).join('')}</div>`;
  const uvbox=id=>{const u=UV[id];return `<div class="uv" style="--uvc:${u.k==='q1'?'var(--q)':'var(--l)'}"><span class="id">${id}</span><b>${u.t}</b><ul>${u.it.map(x=>`<li>${x}</li>`).join('')}</ul><span class="h">${u.h} Stunden laut Schulplan</span>${u.train?`<a class="trn" href="${u.train}">Zum Training ▸</a>`:u.soon?`<span class="soon">${u.soon}</span>`:''}</div>`};
  const qlab=['1. Quartal','2. Quartal','3. Quartal','4. Quartal'];
  const zeit=['q1','q2'].map(k=>`<h3>${k.toUpperCase()}</h3><div class="tl">${qlab.map((l,i)=>{const id=Object.keys(UV).find(x=>UV[x].k===k&&UV[x].q===i);return `<div><p class="qh">${l}</p>${id?uvbox(id):`<div class="uv" style="--uvc:var(--line)"><b>Abitur</b><ul><li>Wiederholung und Prüfungsvorbereitung</li><li>Schriftliche Prüfung: 225 Minuten</li></ul></div>`}</div>`}).join('')}</div>`).join('');
@@ -1068,14 +1068,16 @@ function abiPage(){
  <h2>Die vier Abitur-Schwerpunkte</h2>
  <p>Fürs schriftliche Abitur gibt es genau vier Schwerpunkte. Die anderen Themen brauchst du dabei als Werkzeug, zum Beispiel Java, Implementationsdiagramme oder Struktogramme.</p>
  <ol class="four">
- <li><span class="n">1</span><b>Lineare Datenstrukturen</b><span>Array, Stapel, Schlange, Liste</span><span class="w">Q1-II</span><a href="#soundq">Training: Musik-App SoundQ ▸</a></li>
+ <li><span class="n">1</span><b>Lineare Datenstrukturen</b><span>Array, Stapel, Schlange, Liste</span><span class="w">Q1-II</span></li>
  <li><span class="n">2</span><b>Nicht-lineare Datenstrukturen</b><span>Binärbaum</span><span class="w">Q2-I</span></li>
  <li><span class="n">3</span><b>Formale Sprachen und Automaten</b><span>Endliche Automaten, Grammatiken</span><span class="w">Q1-IV</span></li>
  <li><span class="n">4</span><b>Datenbanken</b><span>ER-Modell, SQL, DatabaseConnector</span><span class="w">Q2-III</span></li>
  </ol>
  <h2>Alle Themen</h2>
  <div class="vtabs" role="tablist"><button data-a="abiview" data-v="themen" class="${ABIVIEW==='themen'?'on':''}">Nach Themen</button><button data-a="abiview" data-v="zeit" class="${ABIVIEW==='zeit'?'on':''}">Nach Quartalen</button></div>
- ${ABIVIEW==='themen'?`<div class="legend"><span><span class="qchip tr">Training ▸</span> hier üben</span><span><span class="star">★ Abi-Schwerpunkt</span> blau umrandet</span></div>${themen}<p class="small" style="margin-top:10px">Quelle: Vorgaben Zentralabitur 2028 Informatik, Grundkurs (abitur.nrw), und schulinterner Lehrplan Informatik, Stand April 2024.</p>`:zeit}
+ ${ABIVIEW==='themen'?`<div class="legend"><span><span class="star">★ Abi-Schwerpunkt</span> blau umrandet</span></div>${themen}<p class="small" style="margin-top:10px">Quelle: Vorgaben Zentralabitur 2028 Informatik, Grundkurs (abitur.nrw), und schulinterner Lehrplan Informatik, Stand April 2024.</p>`:zeit}
+ <h2>Trainings</h2>
+ <div class="units"><a class="unit" href="#soundq"><span class="std">Q1-II</span><span><b>Lineare Datenstrukturen: Musik-App SoundQ</b><span class="d">Schlange, Stapel und Liste üben, passend zum BlueJ-Projekt</span></span><span></span></a></div>
  <details class="teach"><summary>Hinweise für die Lehrkraft: Abgleich Vorgaben 2028 und Schulplan</summary>
  <ul>
  <li>Grundlage: Vorgaben Zentralabitur 2028 Informatik (Grundkurs, Abschnitt III) und schulinterner Lehrplan, Stand April 2024, Übersichtsraster Qualifikationsphase Grundkurs.</li>
@@ -1168,7 +1170,7 @@ function render(keepScroll){
  const sec=S.find(s=>s.id===h);
  const y=scrollY;
  app.innerHTML=sec?secPage(sec):h==='training'?trainPage():h==='spick'?spickPage():h==='soundq'?home():abiPage();
- nav.innerHTML=pages.map(p=>`<a href="#${p.id}" class="${p.id===(sec?sec.id:(['training','spick','soundq'].includes(h)?h:'start'))?'on':''}">${navShort[p.id]}</a>`).join('');
+ nav.innerHTML=(!sec&&!['training','spick','soundq'].includes(h)?[]:pages).map(p=>`<a href="#${p.id}" class="${p.id===(sec?sec.id:(['training','spick','soundq'].includes(h)?h:'start'))?'on':''}">${navShort[p.id]}</a>`).join('');
  if(keepScroll) scrollTo(0,y); else scrollTo(0,0);
  nav.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
