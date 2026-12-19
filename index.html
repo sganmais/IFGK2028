@@ -190,7 +190,21 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .steps5 span:last-child{font-size:15px;color:var(--mut)}
 /* home list */
 .units{display:grid;gap:8px;margin:20px 0 30px}
-.unit{display:grid;grid-template-columns:5.5em minmax(0,1fr) 9em;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
+:root{--mE:light-dark(#0b7a75,#4fd1c5);--mK:light-dark(#1c5fd6,#7aa7ff);--mF:light-dark(#7b3fc4,#c49bff);--mU:light-dark(#a15c00,#ffb547);--mI:light-dark(#1e7d32,#6fdc84);--mA:light-dark(#b0234f,#ff7aa2)}
+.m-e{--m:var(--mE)}.m-k{--m:var(--mK)}.m-f{--m:var(--mF)}.m-u{--m:var(--mU)}.m-i{--m:var(--mI)}.m-a{--m:var(--mA)}
+.mchip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--m);border:1.5px solid var(--m);background:color-mix(in srgb,var(--m) 10%,transparent);white-space:nowrap}
+.unit .std .mchip{margin:0 2px 2px 0}
+.sechead .mchip{background:var(--bg)}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.cyc{margin:0 0 18px}.cyc h3{margin:0 0 8px;font-size:18px}
+.mods{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.mod{display:flex;flex-direction:column;gap:6px;height:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;border-left:6px solid var(--m)}
+.mod:hover{outline:2px solid var(--m)}
+.mod .mh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mod .mcode{font-family:Sora,sans-serif;font-size:20px;color:var(--m)}
+.mod .mt{font-size:13px;font-weight:700;color:var(--m)}.mod .ms{font-size:13px;color:var(--mut);margin-left:auto}
+.mod .mn{font-family:Sora,sans-serif;font-weight:700;font-size:16px;line-height:1.3}
+.unit{display:grid;grid-template-columns:10.5em minmax(0,1fr) 9em;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
 .unit:hover{outline:2px solid var(--hi)}
 .unit .std{font-size:14px;color:var(--mut)}
 .unit b{font-family:Sora,sans-serif;font-size:17px;display:block}
@@ -606,7 +620,7 @@ const FIGS={};
 /* ---------- Inhalte ---------- */
 const S=[];
 
-S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Was passiert im Player, wenn ich drücke?',
+S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Den Player erkunden',
  short:'Beobachten: Was merkt sich SoundQ, und wie?',
  lead:'Bevor wir programmieren, schauen wir dem fertigen Player bei der Arbeit zu. Öffne ihn, drück die Tasten und beobachte genau.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Dein Auftrag</h3>
@@ -655,7 +669,7 @@ S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Was pas
    hints:['Als Nächstes: Schlange. Weiter nimmt vorne, „Als Nächstes“ stellt hinten an.','Zurück-Verlauf: Stapel. Weiter legt oben drauf, Zurück nimmt oben weg.','Playlist: Liste. Anfang, Weiter, Löschen, Sofort und Als Nächstes arbeiten an der Markierung.','In den nächsten Stunden bauen wir genau diese drei Teile nacheinander.']}
  ]});
 
-S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Den Player planen: „Als Nächstes“ mit eigener Schlange',
+S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Warteschlange mit eigener Verkettung planen',
  short:'Implementationsdiagramm mit selbst verketteter Schlange',
  lead:'Ihr habt beobachtet, was der Player können muss. Jetzt plant eure Gruppe, wie er aufgebaut ist. Die Warteschlange baut ihr dabei selbst als verkettete Struktur, wie ihr es von eurer verketteten Liste kennt.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Die Warteschlange baut ihr selbst als verkettete Struktur: Jeder Song kennt seinen Nachfolger. <b>Wählt eines der drei Niveaus.</b> Ihr dürft jederzeit auf ein leichteres Niveau wechseln.</p></div>
@@ -706,7 +720,7 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Den Pl
    hints:['Stehen Referenzen als Pfeil mit Namen und Multiplizität da?','Hat die Schlange einen Pfeil nach vorne und einen nach hinten?','Kennt jeder Song seinen Nachfolger?','Sind alle vier Methoden der Schlange da?']}
  ]});
 
-S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',title:'Eine Schlange für Songs und Podcasts',
+S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',title:'Generische Klassen verstehen',
  short:'Generische Klassen',
  lead:'Eure SongSchlange funktioniert. Aber SoundQ soll auch Podcastfolgen und später Hörbücher einreihen. Brauchen wir jetzt für alles eine eigene Schlange?',
  html:`<p>So benutzt der Player eure SongSchlange aus K1:</p>
@@ -803,7 +817,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
    items:[['<code>hintenAnstellen(p)</code>',0,'enqueue stellt hinten an.'],['<code>vorneEntfernen()</code>',1,'dequeue entfernt vorne.'],['<code>gibVorderen()</code>',2,'front liefert den vorderen Inhalt.'],['<code>istLeer()</code>',3,'isEmpty prüft, ob die Schlange leer ist.']]}
  ]});
 
-S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Abiturklasse Queue arbeiten',k:'queue',
+S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Klasse Queue üben',k:'queue',
  short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
  lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
  html:`<p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
@@ -846,7 +860,7 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Abi
    options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = alsNaechstes.front();</code>, dann <code>alsNaechstes.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]}
  ]});
 
-S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'Den Plan umbauen: Queue statt eigener Schlange',
+S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'Plan auf die Queue umstellen',
  short:'Implementationsdiagramm auf die Abiturklasse Queue umstellen',
  lead:'Ihr kennt jetzt die generische Klasse Queue. Damit wird euer Plan aus K1 viel kürzer: Die eigene SongSchlange braucht ihr nicht mehr, und Song muss seinen Nachfolger nicht mehr selbst kennen.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Nehmt euer Implementationsdiagramm aus K1 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
@@ -890,7 +904,7 @@ S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'
    hints:['Zählt die Klassen vorher und nachher.','Denkt an hintenAnstellen mit dem Sonderfall leere Schlange.','Könnte dieselbe Queue auch Podcastfolgen speichern?']}
  ]});
 
-S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',title:'„Als Nächstes“ in BlueJ programmieren',k:'queue',
+S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',title:'Warteschlange in BlueJ programmieren',k:'queue',
  short:'Player programmieren, Spielzeit der Warteschlange berechnen',
  lead:'Jetzt bekommt SoundQ eine Klasse Player. Sie speichert die Songs für „Als Nächstes“ in einer Queue<Song>.',
  html:`<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA1}</div>
@@ -933,7 +947,7 @@ S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',tit
   {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>alsNaechstes</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'}
  ]});
 
-S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C',title:'Mit „Zurück“ den letzten Song zurückholen',k:'stack',
+S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C',title:'Die Klasse Stack kennenlernen und üben',k:'stack',
  short:'Fachbegriff: Stapel (Stack). Der zuletzt gehörte Song liegt oben',
  lead:'Mit „Zurück“ springt SoundQ zum Song, den du gerade vorher gehört hast. Der zuletzt gehörte Song liegt ganz oben.',
  html:`<p>Was zuletzt hineinkommt, kommt zuerst wieder heraus. Das heißt <b>LIFO</b>: Last In, First Out. Die Abiturklasse dafür ist <code>Stack&lt;ContentType&gt;</code>.</p>
@@ -966,7 +980,7 @@ S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C
    options:[['Es passiert nichts.',true,'Richtig, laut Dokumentation bleibt der Stapel einfach leer.'],['Es gibt eine Fehlermeldung.',false,'Nein, es passiert einfach nichts.'],['pop() liefert null.',false,'pop() liefert nie etwas zurück, es ist void.']]}
  ]});
 
-S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'Den Plan erweitern: ein Verlauf für „Zurück“',
+S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'Verlauf mit dem Stack planen',
  short:'Implementationsdiagramm um einen Stack erweitern',
  lead:'Der Player soll sich merken, welche Songs schon gelaufen sind, damit „Zurück“ funktioniert. Eure Gruppe erweitert dafür das Diagramm aus K2.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Erweitert euer Implementationsdiagramm aus K2 um den Verlauf.</p>
@@ -999,7 +1013,7 @@ S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'
    hints:['Erst prüfen, ob der Verlauf leer ist.','Den aktuellen Song vorne in die Warteschlange bringen.','Den obersten Song vom Verlauf lesen, er wird der aktuelle, dann vom Verlauf entfernen.']}
  ]});
 
-S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'Den Verlauf in BlueJ programmieren',k:'stack',
+S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'Verlauf in BlueJ programmieren',k:'stack',
  short:'Player mit Warteschlange und Stapel',
  lead:'Der Player bekommt einen Verlauf. Beim Abspielen wandert der alte Song in den Verlauf, mit „Zurück“ kommt er wieder heraus.',
  html:`<p>Der Player kennt jetzt drei Dinge: die Schlange <code>alsNaechstes</code>, den Stapel <code>verlauf</code> und den Song <code>aktuell</code>, der gerade läuft.</p>
@@ -1039,7 +1053,7 @@ S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'D
    options:[['Die Queue liefert die Zeichen vorwärts, der Stack rückwärts.',true,'Richtig. Bei o-t-t-o kommen aus beiden dieselben Zeichen in derselben Reihenfolge, also ist es ein Palindrom.'],['Queue und Stack liefern beide die Zeichen rückwärts.',false,'Die Queue behält die Reihenfolge bei (FIFO).'],['Man könnte genauso gut Queue&lt;char&gt; nehmen.',false,'char ist ein einfacher Datentyp. Als Typparameter muss es die Hüllklasse Character sein.']]}
  ]});
 
-S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Playlist Song für Song durchgehen',k:'list',
+S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Klasse List kennenlernen',k:'list',
  short:'Fachbegriff: Liste (List) mit markiertem, aktuellem Song',
  lead:'In einer Playlist willst du Songs mitten drin einfügen, löschen oder ändern. Mit Queue und Stack kommst du aber nur an ein Ende heran.',
  html:`<p>Die Abiturklasse <code>List&lt;ContentType&gt;</code> hat ein <b>aktuelles Element</b>. Stell es dir wie eine Markierung vor, die du durch die Playlist schiebst. Fast alle Methoden arbeiten mit diesem aktuellen Element.</p>
@@ -1068,7 +1082,7 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Pla
    options:[['Die Liste ist leer.',false,'Nicht unbedingt. Nach einem Durchlauf gibt es kein aktuelles Element, die Songs sind aber noch da.'],['Es gibt kein aktuelles Element. Die Liste kann trotzdem Songs enthalten.',true,'Richtig.'],['getContent() erzeugt einen Fehler.',false,'Nein, getContent() liefert dann null.']]}
  ]});
 
-S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Songs in die Playlist einfügen und löschen',k:'list',
+S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfügen und Löschen üben',k:'list',
  short:'append, insert und remove sicher benutzen',
  lead:'Jetzt wird die Playlist bearbeitet: Songs an eine bestimmte Stelle einfügen und alle Songs eines Interpreten löschen.',
  html:`<table><thead><tr><th>Aufruf</th><th>Was passiert</th><th>Sonderfall</th></tr></thead><tbody>
@@ -1089,7 +1103,7 @@ S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Songs 
   {id:'e8',type:'input',title:'Alle von Die Kassetten löschen',prompt:'Nach <code>beispielLaden()</code> enthält die Playlist Neonlicht, Otto, Morgenrot, Bahnsteig 7, Kassettenrekorder und Reliefpfeiler. Drei davon sind von „Die Kassetten“. Wie viele Songs bleiben nach <code>alleLoeschenVon("Die Kassetten")</code> übrig?',answers:['3'],explain:'Neonlicht, Bahnsteig 7 und Kassettenrekorder werden gelöscht. Otto, Morgenrot und Reliefpfeiler bleiben.'}
  ]});
 
-S.push({id:'gesamt',std:'K4 Konzeption · Std. 13',phase:'Phase D',title:'Die Playlist ins Modell einbauen',k:'list',
+S.push({id:'gesamt',std:'K4 Konzeption · Std. 13',phase:'Phase D',title:'Playlist ins Gesamtmodell planen',k:'list',
  short:'Implementationsdiagramm der ganzen App planen',
  lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App. Eure Gruppe erweitert dafür das Diagramm aus K3.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K3: Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
@@ -1108,7 +1122,7 @@ S.push({id:'gesamt',std:'K4 Konzeption · Std. 13',phase:'Phase D',title:'Die Pl
    options:[['Ein Song kennt seine Playlist.',false,'Die Pfeile zeigen zu Song hin, nicht von Song weg.'],['Player hat ein Attribut vom Typ Playlist.',false,'Es gibt keinen Pfeil von Player zu Playlist. Playlist kommt nur als Parameter vor.'],['Player und Playlist nutzen beide Song, aber in verschiedenen Datenstrukturen.',true,'Richtig: Queue und Stack im Player, List in der Playlist.']]},
  ]});
 
-S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',title:'Die Playlist in BlueJ programmieren',
+S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',title:'Playlist in BlueJ programmieren',
  short:'Playlist mit List&lt;Song&gt; durchlaufen, einfügen, löschen und umdrehen',
  lead:'Euer Plan aus K4 steht. Jetzt programmiert eure Gruppe die Playlist und verbindet sie mit dem Player.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Programmiert in BlueJ Stufe 5 „Playlist“ die Aufgaben aus dem Kasten „Im BlueJ-Projekt SoundQ“. Teilt die Aufgaben in der Gruppe auf, testet aber jede Methode gemeinsam mit <code>beispielLaden()</code>.</p></div>
@@ -1163,7 +1177,7 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',t
    explain:'Erst die Liste durchlaufen und alles auf den Stapel legen, dann den Stapel abbauen. So kommt der letzte Song der Playlist zuerst in die Schlange.'}
  ]});
 
-S.push({id:'auswahl',std:'A Abschluss · Std. 15',phase:'Phase E',title:'Welcher Speicher passt zu welchem Knopf?',
+S.push({id:'auswahl',std:'A Abschluss · Std. 15',phase:'Phase E',title:'Für jeden Knopf die passende Datenstruktur wählen',
  short:'Fachbegriff: passende Datenstruktur wählen',
  lead:'Jede Datenstruktur kann etwas besonders gut. Wer die passende wählt, schreibt kürzeren und sichereren Code.',
  html:`<p>Frag dich: Wie greife ich auf die Daten zu?</p>
@@ -1498,7 +1512,6 @@ function nmPhone(){
 function home(){
  const total=S.reduce((a,s)=>a+prog(s)[1],0),got=S.reduce((a,s)=>a+prog(s)[0],0);
  const sc=(k,cls='')=>`<span class="sc ${cls}" style="--c:${SONGS[k][3]}"><b>${esc(SONGS[k][0])}</b><small>${esc(SONGS[k][1])}</small></span>`;
- const ROAD=[['erkunden','E1 · Std. 1','Player erkunden','Beobachten, was die App speichert und warum'],['planen','K1 bis I1 · Std. 2–7','Zyklus 1: Als Nächstes','Eigene Schlange planen, Generik, Queue üben, Plan umbauen, programmieren'],['stack','F2 bis I2 · Std. 8–10','Zyklus 2: Zurück','Stack kennenlernen, Verlauf planen, programmieren'],['liste','F3 bis I3 · Std. 11–14','Zyklus 3: Playlist','List kennenlernen, einfügen und löschen, planen, programmieren'],['auswahl','A · Std. 15','Klausur-fit','Für jeden Knopf den passenden Speicher wählen']];
  return `<section class="hero"><div class="wrap"><div>
  <h1>Wir bauen unsere eigene Musik-App</h1>
  <p><b>Das Ziel:</b> Am Ende der Reihe läuft eure App SoundQ in BlueJ. Sie verwaltet Songs und Podcasts, spielt Wünsche der Reihe nach ab, springt mit „Zurück“ zum letzten Song und bearbeitet Playlists.</p>
@@ -1508,12 +1521,12 @@ function home(){
  </div>
  ${nmPhone()}</div></section>
  <section class="road"><div class="wrap"><h2>Euer Fahrplan</h2>
- <ol class="steps5">${ROAD.map(([id,std,t,d],i)=>`<li><a href="#${id}"><span class="n">${i+1}</span><span class="std">${std}</span><b>${t}</b><span>${d}</span></a></li>`).join('')}</ol>
- <p class="small">Jeder Zyklus besteht aus Modulen, die ihr in eurer Kleingruppe nacheinander bearbeitet: <b>E</b> Erkunden, <b>K</b> Konzeption (Implementationsdiagramm planen), <b>F</b> Fachwissen, <b>Ü</b> Übung, <b>I</b> Implementation in BlueJ, <b>A</b> Abschluss. Ein Modul gilt als geschafft, wenn eure Lehrkraft den Plan oder den Code abgenommen hat.</p>
+ ${roadHTML()}
+ <p class="small">Jeder Zyklus besteht aus Modulen, die ihr in eurer Kleingruppe nacheinander bearbeitet. In der Konzeption plant ihr ein Implementationsdiagramm, in der Implementierung programmiert ihr es in BlueJ. Ein Modul gilt als geschafft, wenn eure Lehrkraft den Plan oder den Code abgenommen hat.</p>
  <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQ_Schuelerfassung.zip" download>⬇ BlueJ-Projekt SoundQ herunterladen (ZIP)</a></p></div></section>
  <div class="wrap">
  <h2>Trainings</h2>
- <div class="units">${S.map(s=>{const [a,b]=prog(s);return `<a class="unit" href="#${s.id}"><span class="std">${s.std}</span><span><b>${s.title}</b><span class="d">${s.short}</span></span><span><span class="bar"><i style="width:${b?a/b*100:0}%"></i></span><span class="pc">${a} von ${b}</span></span></a>`}).join('')}
+ <div class="units">${S.map(s=>{const [a,b]=prog(s);return `<a class="unit" href="#${s.id}"><span class="std">${secChips(s)||s.std}</span><span><b>${s.title}</b><span class="d">${s.short}</span></span><span><span class="bar"><i style="width:${b?a/b*100:0}%"></i></span><span class="pc">${a} von ${b}</span></span></a>`}).join('')}
  <a class="unit" href="#training"><span class="std">jederzeit</span><span><b>Freies Training: Was steht jetzt drin?</b><span class="d">Zufällige Aufrufe für Warteschlange, Stapel und Playlist</span></span><span></span></a>
  <a class="unit" href="#spick"><span class="std">jederzeit</span><span><b>Spickzettel für Übung und Klausur</b><span class="d">Alle Befehle der drei Abiturklassen auf einen Blick</span></span><span></span></a>
  </div>
@@ -1543,9 +1556,22 @@ function reviewHTML(s){
  <form data-rev="${s.id}"><input name="code" autocomplete="off" aria-label="Freigabecode" placeholder="Freigabecode"><button class="pri" type="submit">Freischalten</button></form><p class="small" id="revmsg-${s.id}" role="status"></p></div>`;
  return h;
 }
+const MT={E:['Erkundung','e'],K:['Konzeption','k'],F:['Fachwissen','f'],Ü:['Übung','u'],I:['Implementierung','i'],A:['Abschluss','a']};
+const MODS=[
+ [null,[['erkunden','E1','E','Den Player erkunden','1']]],
+ ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['planen','K1','K','Warteschlange mit eigener Verkettung planen','2'],['generik','F1','F','Generische Klassen verstehen','3'],['queue','Ü1','Ü','Mit der Klasse Queue üben','4'],['modell-queue','K2','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
+ ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K3','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
+ ['Zyklus 3 · Liste (List) für die Playlist',[['liste','F3','F','Die Klasse List kennenlernen','11'],['einfuegen','Ü3','Ü','Einfügen und Löschen üben','12'],['gesamt','K4','K','Playlist ins Gesamtmodell planen','13'],['playlist-impl','I3','I','Playlist in BlueJ programmieren','14']]],
+ [null,[['auswahl','A','A','Für jeden Knopf die passende Datenstruktur wählen','15']]]];
+const mchip=(code,t)=>`<span class="mchip m-${MT[t][1]}">${code} ${MT[t][0]}</span>`;
+const secChips=s=>MODS.flatMap(g=>g[1]).filter(m=>m[0]===s.id).map(m=>mchip(m[1],m[2])).join(' ');
+function roadHTML(){
+ return `<div class="mlegend">${Object.entries(MT).map(([k,[n,c]])=>`<span class="mchip m-${c}">${k} ${n}</span>`).join('')}</div>`+
+ MODS.map(([h,ms])=>`<div class="cyc">${h?`<h3>${h}</h3>`:''}<ol class="mods">${ms.map(([id,code,t,name,std])=>`<li><a class="mod m-${MT[t][1]}" href="#${id}"><span class="mh"><b class="mcode">${code}</b><span class="mt">${MT[t][0]}</span><span class="ms">Std. ${std}</span></span><span class="mn">${name}</span></a></li>`).join('')}</ol></div>`).join('');
+}
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
- return `<section class="sechead"><div class="wrap"><p class="tag">${s.std} · ${s.short} · ${a} von ${b} Übungen geschafft</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
+ return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short} · ${a} von ${b} Übungen geschafft</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
  <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
