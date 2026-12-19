@@ -461,6 +461,52 @@ body.docked .ex .nmopen{display:none}
 /* Breite Monitore (z. B. WQHD) */
 @media(min-width:1700px){:root{--wrapw:1640px}.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}.body.wide>div:first-child{max-width:1240px}.cmp2.cmpv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:2300px){:root{--wrapw:1440px}.body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}body.docked #nmdock{right:calc((100vw - 460px - var(--wrapw))/2 + 16px)}}
+.mbj{margin:14px 0}
+.mbtip{background:color-mix(in srgb,var(--mI) 14%,var(--bg));border-left:4px solid var(--mI);padding:10px 14px;border-radius:8px;margin-bottom:8px;min-height:3.2em}
+.mberr{color:#c92a2a;font-size:14px;margin-top:4px}
+.mbctl{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.mbwin{position:relative;background:#e9e8e4;color:#222;border:1px solid #999;border-radius:6px;font:13px/1.3 "Segoe UI",system-ui,sans-serif;overflow:hidden;max-width:720px}
+.mbwin button{font:inherit;color:inherit;min-height:0;border-radius:3px}
+.mbtitle{display:flex;justify-content:space-between;padding:5px 10px;background:#fff;border-bottom:1px solid #ccc}
+.mbmenu{position:relative;display:flex;gap:2px;padding:2px 4px;background:#f3f2ef;border-bottom:1px solid #ccc}
+.mbm{background:none;border:0;padding:3px 8px;border-radius:3px;cursor:pointer}.mbm:hover{background:#dcdcdc}
+.mbdrop{position:absolute;top:100%;z-index:5;display:flex;flex-direction:column;background:#fff;border:1px solid #999;box-shadow:0 4px 12px rgba(0,0,0,.25);min-width:190px}
+.mbdrop button{background:none;border:0;text-align:left;padding:5px 14px;cursor:pointer}.mbdrop button:hover{background:#dbe7f7}
+.mbmain{display:flex;gap:8px;padding:8px}
+.mbside{display:flex;flex-direction:column;gap:8px;width:84px;flex:none}
+.mbside button{background:#f5f5f5;border:1px solid #999;border-radius:3px;padding:4px 2px;cursor:pointer}
+.mbcanvas{position:relative;flex:1;aspect-ratio:2/1;background:#f7f5ef;border:1px solid #aaa;border-radius:3px;min-height:150px}
+.mbsvg{position:absolute;inset:0;width:100%;height:100%}
+.mbdoc{position:absolute;right:3%;top:5%;width:5%;aspect-ratio:3/4;background:#fff;border:1px solid #777;box-shadow:2px 2px 0 #ccc}
+.mbcls{position:absolute;width:20.7%;height:24%;background:#edc993;border:1.5px solid #6b5a3c;border-radius:4px;box-shadow:2px 2px 3px rgba(0,0,0,.3);cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:stretch}
+.mbcls b{display:block;border-bottom:1px solid #6b5a3c;padding:2px 0;font-size:12px}
+.mbhatch{background-image:repeating-linear-gradient(135deg,transparent 0 7px,rgba(90,70,40,.35) 7px 8px)}
+.mbempty{position:absolute;inset:0;display:grid;place-items:center;color:#888}
+.mbstatus{height:20px;padding:0 10px;font-size:12px;color:#555}
+.mbdlgwrap{position:absolute;inset:0;background:rgba(0,0,0,.18);display:grid;place-items:center;z-index:6}
+.mbdlg{background:#f3f2ef;border:1px solid #888;box-shadow:0 8px 24px rgba(0,0,0,.35);width:min(340px,90%);padding:10px 14px;display:flex;flex-direction:column;gap:5px}
+.mbdt{font-weight:700;margin-bottom:4px}
+.mbfield{background:#fff;border:1px solid #888;padding:4px 6px;text-align:left;min-height:24px;cursor:text}
+.mbro{color:#666}
+.mbradio{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.mbbtns{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.mbbtns button{background:#f5f5f5;border:1px solid #888;border-radius:3px;padding:3px 14px;cursor:pointer}
+.mbbtns .mbpri{border-color:#3a6ea5}
+.mbpath{font-size:12px;color:#555}
+.mbfiles{display:flex;flex-direction:column;background:#fff;border:1px solid #999;min-height:90px}
+.mbfile{background:none;border:0;text-align:left;padding:4px 8px;cursor:pointer}.mbsel{background:#cfe0f5}
+.mbed{position:absolute;inset:30px 10px 10px;background:#fff;border:1px solid #888;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;z-index:7}
+.mbtool{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px;background:#f3f2ef;border-bottom:1px solid #ccc;align-items:center}
+.mbtool button{background:#f5f5f5;border:1px solid #999;border-radius:3px;padding:2px 8px;cursor:pointer;font-size:12px}
+.mbsrc{margin-left:auto;font-size:12px}
+.mbcode{flex:1;margin:0;padding:8px 10px;overflow:auto;font:12px/1.4 "JetBrains Mono",monospace;background:#fffef5;white-space:pre;color:#222}
+.mbcode mark{background:#fff3a3}
+.mbfill{margin:6px;align-self:flex-start;background:#e7f0fb;border:1px solid #3a6ea5;border-radius:4px;padding:4px 10px;cursor:pointer}
+.mbwin .mbnext{outline:3px solid #f5b800;outline-offset:1px;animation:mbpulse 1.2s infinite;position:relative;z-index:4}
+.mbwin .mbcls.mbnext{position:absolute}
+@keyframes mbpulse{50%{outline-color:#ffe066}}
+@media (prefers-reduced-motion:reduce){.mbwin .mbnext{animation:none}}
+@media(max-width:600px){.mbside{width:64px}.mbside button{font-size:11px}.mbwin{font-size:12px}.mbed{inset:28px 4px 4px}}
 </style>
 </head>
 <body>
@@ -651,6 +697,113 @@ const DIA_ST=svgWrap('0 0 850 420',
 const FIGS={};
 
 /* ---------- Inhalte ---------- */
+/* ===== Mini-BlueJ: zeigt die Klickfolge in BlueJ ===== */
+const MBJ_CODE={
+ tmpl:n=>`/**\n * Write a description of class ${n} here.\n *\n * @author (your name)\n * @version (a version number or a date)\n */\npublic class ${n}\n{\n    // instance variables - replace the example below with your own\n    private int x;\n\n    /**\n     * Constructor for objects of class ${n}\n     */\n    public ${n}()\n    {\n        // initialise instance variables\n        x = 0;\n    }\n    …\n}`,
+ Song:`public class Song {\n    private String titel;\n    private String interpret;\n    private int dauer;\n\n    public Song(String pTitel, String pInterpret, int pDauer) {\n        titel = pTitel;\n        interpret = pInterpret;\n        dauer = pDauer;\n    }\n\n    public String getTitel() { return titel; }\n    public String getInterpret() { return interpret; }\n    public int getDauer() { return dauer; }\n}`,
+ Player1:`public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n\n    public Player() {\n        warteschlange = new Queue<Song>();\n    }\n\n    public void songHinzufuegen(Song pSong) { }\n    public Song naechsterSong() { return null; }\n    public Song gibVorderenSong() { return null; }\n    public boolean warteschlangeLeer() { return true; }\n    public void abspielen(Song pSong) { }\n    public Song gibAktuellenSong() { return null; }\n    public void warteschlangeAusgeben() { }\n    public int gibAnzahlInWarteschlange() { return 0; }\n    public int gesamtspielzeit() { return 0; }\n}`,
+ Player2:`public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n+    private Stack<Song> verlauf;\n\n    public Player() {\n        warteschlange = new Queue<Song>();\n+        verlauf = new Stack<Song>();\n    }\n\n    // … eure Methoden aus I1 …\n\n+    public Song zurueck() { return null; }\n+    public void warteschlangeUmdrehen() { }\n}`,
+ Player3:`public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n    private Stack<Song> verlauf;\n\n    // … Konstruktor und Methoden aus I1 und I2 …\n\n+    public void playlistHinzufuegen(Playlist pPlaylist) { }\n}`,
+ Playlist:`public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public Playlist(String pName) {\n        name = pName;\n        songs = new List<Song>();\n    }\n\n    public List<Song> getSongs() { return songs; }\n    public void songHinzufuegen(Song pSong) { }\n    public int gesamtdauer() { return 0; }\n    public void songsVonAusgeben(String pInterpret) { }\n    public void einfuegenAn(Song pSong, int pPosition) { }\n    public void alleLoeschenVon(String pInterpret) { }\n    public void umdrehen() { }\n}`
+};
+const MBJ_POS={Player:[30,30],Song:[30,200],Queue:[230,30],Stack:[230,200],Playlist:[430,30],List:[430,200]};
+const MBJ_ARROWS=[['Player','Song','90,100 90,198'],['Player','Queue','150,62 228,62'],['Player','Stack','150,88 196,88 196,232 228,232'],['Player','Playlist','90,30 90,12 490,12 490,28'],['Playlist','Song','450,100 450,170 130,170 130,198'],['Playlist','List','490,100 490,198']];
+function mbjCls(o){return Object.fromEntries(o.map(([n,c,f])=>[n,{c,f}]))}
+const MBJ_SCN={
+ q:{title:'Gerüst für I1 anlegen',start:()=>({proj:null,cls:{},uses:{}}),steps:[
+  ['menu:Project','Öffne ein neues Projekt: Klicke im Menü auf <b>Project</b> (deutsch: Projekt).',s=>s.menu='Project'],
+  ['item:newproject','Wähle <b>New Project…</b> (Neues Projekt).',s=>{s.menu=null;s.dlg={k:'proj',v:''}}],
+  ['dlg:field','Klicke in das Feld <b>Project Name</b> und tippe <code>SoundQ</code>.',s=>s.dlg.v='SoundQ'],
+  ['dlg:ok','Klicke auf <b>Create</b>. BlueJ legt einen Ordner SoundQ an.',s=>{s.dlg=null;s.proj='SoundQ'}],
+  ['btn:newclass','Lege die erste Klasse aus dem Diagramm an: Klicke links auf <b>New Class…</b>',s=>s.dlg={k:'cls',v:''}],
+  ['dlg:field','Tippe den Klassennamen <code>Song</code>. Class Type bleibt <b>Class</b>.',s=>s.dlg.v='Song'],
+  ['dlg:ok','Klicke auf <b>OK</b>. Song erscheint schraffiert: Die Klasse ist noch nicht übersetzt.',s=>{s.dlg=null;s.cls.Song={c:0,f:0}}],
+  ['btn:newclass','Genauso die zweite Klasse: <b>New Class…</b>',s=>s.dlg={k:'cls',v:''}],
+  ['dlg:field','Tippe <code>Player</code>.',s=>s.dlg.v='Player'],
+  ['dlg:ok','<b>OK</b>.',s=>{s.dlg=null;s.cls.Player={c:0,f:0}}],
+  ['cls:Song','Öffne Song mit einem <b>Doppelklick</b> (hier reicht ein Klick).',s=>s.ed={n:'Song',code:MBJ_CODE.tmpl('Song')}],
+  ['ed:fill','BlueJ hat eine Vorlage eingetragen. Löscht sie und schreibt Attribute, Konstruktor und get-Methoden aus eurem K3-Diagramm. Klicke auf <b>Aus dem Diagramm übertragen</b>.',s=>s.ed.code=MBJ_CODE.Song],
+  ['ed:close','Klicke auf <b>Close</b>. Gespeichert wird automatisch.',s=>{s.ed=null;s.cls.Song.f=1}],
+  ['cls:Player','Öffne Player mit einem <b>Doppelklick</b>.',s=>s.ed={n:'Player',code:MBJ_CODE.tmpl('Player')}],
+  ['ed:fill','Übertragt Attribute, Konstruktor und alle Methodenköpfe. Methoden mit Rückgabe bekommen vorläufig ein <code>return</code>, damit BlueJ übersetzen kann. Klicke auf <b>Aus dem Diagramm übertragen</b>.',s=>s.ed.code=MBJ_CODE.Player1],
+  ['ed:close','<b>Close</b>. Der gestrichelte Pfeil zeigt: Player benutzt Song.',s=>{s.ed=null;s.cls.Player.f=1;s.uses.Player=['Song','Queue']}],
+  ['menu:Edit','Jetzt fehlt noch die Abiturklasse Queue. Klicke auf <b>Edit</b> (Bearbeiten).',s=>s.menu='Edit'],
+  ['item:addfile','Wähle <b>Add Class from File…</b> (Klasse aus Datei hinzufügen).',s=>{s.menu=null;s.dlg={k:'file',dir:null,sel:null}}],
+  ['fc:Abiturklassen','Öffne den Ordner <b>Abiturklassen</b> aus dem Download (Doppelklick).',s=>s.dlg.dir='Abiturklassen'],
+  ['fc:Queue.java','Wähle <b>Queue.java</b>.',s=>s.dlg.sel='Queue.java'],
+  ['dlg:ok','Klicke auf <b>Add</b>. BlueJ kopiert Queue in euer Projekt.',s=>{s.dlg=null;s.cls.Queue={c:0,f:1}}],
+  ['btn:compile','Zum Schluss: <b>Compile</b> (Übersetzen). Erst jetzt kennt BlueJ alle Klassen.',s=>{for(const k in s.cls)s.cls[k].c=1;s.msg='Compiling… Done.'}]],
+  done:'Geschafft: Song, Player und Queue sind übersetzt. Jetzt legt ihr die Testfälle fest und füllt die Methoden.'},
+ v:{title:'Gerüst für I2 ergänzen',start:()=>({proj:'SoundQ',cls:mbjCls([['Song',1,1],['Player',1,1],['Queue',1,1]]),uses:{Player:['Song','Queue']}}),steps:[
+  ['cls:Player','Öffnet euren Player aus I1 mit einem <b>Doppelklick</b>.',s=>s.ed={n:'Player',code:MBJ_CODE.Player1}],
+  ['ed:fill','Ergänzt, was in K4 dazugekommen ist: das Attribut verlauf, im Konstruktor <code>new Stack&lt;Song&gt;()</code> und die neuen Methodenköpfe. Klicke auf <b>Aus dem Diagramm übertragen</b>.',s=>s.ed.code=MBJ_CODE.Player2],
+  ['ed:close','<b>Close</b>.',s=>{s.ed=null;s.cls.Player.c=0;s.uses.Player=['Song','Queue','Stack']}],
+  ['menu:Edit','Jetzt die Abiturklasse Stack holen: <b>Edit</b>.',s=>s.menu='Edit'],
+  ['item:addfile','<b>Add Class from File…</b>',s=>{s.menu=null;s.dlg={k:'file',dir:null,sel:null}}],
+  ['fc:Abiturklassen','Ordner <b>Abiturklassen</b> öffnen.',s=>s.dlg.dir='Abiturklassen'],
+  ['fc:Stack.java','<b>Stack.java</b> wählen.',s=>s.dlg.sel='Stack.java'],
+  ['dlg:ok','<b>Add</b>.',s=>{s.dlg=null;s.cls.Stack={c:0,f:1}}],
+  ['btn:compile','<b>Compile</b>.',s=>{for(const k in s.cls)s.cls[k].c=1;s.msg='Compiling… Done.'}]],
+  done:'Geschafft: Der Player kennt jetzt Queue und Stack. Weiter mit den Testfällen.'},
+ p:{title:'Gerüst für I3 ergänzen',start:()=>({proj:'SoundQ',cls:mbjCls([['Song',1,1],['Player',1,1],['Queue',1,1],['Stack',1,1]]),uses:{Player:['Song','Queue','Stack']}}),steps:[
+  ['btn:newclass','Neu aus K5 ist die Klasse Playlist: <b>New Class…</b>',s=>s.dlg={k:'cls',v:''}],
+  ['dlg:field','Tippe <code>Playlist</code>.',s=>s.dlg.v='Playlist'],
+  ['dlg:ok','<b>OK</b>.',s=>{s.dlg=null;s.cls.Playlist={c:0,f:0}}],
+  ['cls:Playlist','Playlist mit einem <b>Doppelklick</b> öffnen.',s=>s.ed={n:'Playlist',code:MBJ_CODE.tmpl('Playlist')}],
+  ['ed:fill','Vorlage löschen, Attribute, Konstruktor und Methodenköpfe aus K5 übertragen: <b>Aus dem Diagramm übertragen</b>.',s=>s.ed.code=MBJ_CODE.Playlist],
+  ['ed:close','<b>Close</b>.',s=>{s.ed=null;s.cls.Playlist.f=1;s.uses.Playlist=['Song','List']}],
+  ['cls:Player','Auch der Player bekommt eine neue Methode: <b>Doppelklick</b> auf Player.',s=>s.ed={n:'Player',code:MBJ_CODE.Player2.replace(/\+/g,'')}],
+  ['ed:fill','<b>Aus dem Diagramm übertragen</b>: playlistHinzufuegen.',s=>s.ed.code=MBJ_CODE.Player3],
+  ['ed:close','<b>Close</b>.',s=>{s.ed=null;s.cls.Player.c=0;s.uses.Player=['Song','Queue','Stack','Playlist']}],
+  ['menu:Edit','Abiturklasse List holen: <b>Edit</b>.',s=>s.menu='Edit'],
+  ['item:addfile','<b>Add Class from File…</b>',s=>{s.menu=null;s.dlg={k:'file',dir:null,sel:null}}],
+  ['fc:Abiturklassen','Ordner <b>Abiturklassen</b> öffnen.',s=>s.dlg.dir='Abiturklassen'],
+  ['fc:List.java','<b>List.java</b> wählen.',s=>s.dlg.sel='List.java'],
+  ['dlg:ok','<b>Add</b>.',s=>{s.dlg=null;s.cls.List={c:0,f:1}}],
+  ['btn:compile','<b>Compile</b>.',s=>{for(const k in s.cls)s.cls[k].c=1;s.msg='Compiling… Done.'}]],
+  done:'Geschafft: Playlist und List sind im Projekt. Weiter mit den Testfällen.'}};
+const MBJ={};
+function mbjState(k){if(!MBJ[k]){const s=MBJ_SCN[k].start();s.i=0;s.menu=null;s.dlg=null;s.ed=null;s.msg='';s.err='';MBJ[k]=s}return MBJ[k]}
+function mbjT(k,t){const s=mbjState(k),st=MBJ_SCN[k].steps[s.i];return st&&st[0]===t?' mbnext':''}
+function mbjInner(k){
+ const S=MBJ_SCN[k],s=mbjState(k),st=S.steps[s.i],A=(t,lbl,cls='')=>`<button type="button" class="${cls}${mbjT(k,t)}" data-mb="${k}|${t}">${lbl}</button>`;
+ let h=`<div class="mbwin"><div class="mbtitle"><span>BlueJ: ${s.proj||''}</span><span aria-hidden="true">–&nbsp;&nbsp;☐&nbsp;&nbsp;✕</span></div><div class="mbmenu">`;
+ h+=['Project','Edit','Tools','View','Help'].map(m=>A('menu:'+m,m,'mbm')).join('');
+ if(s.menu==='Project')h+=`<div class="mbdrop" style="left:4px">${A('item:newproject','New Project…')}<button type="button" data-mb="${k}|item:x">Open Project…</button><button type="button" data-mb="${k}|item:x">Save</button><button type="button" data-mb="${k}|item:x">Quit</button></div>`;
+ if(s.menu==='Edit')h+=`<div class="mbdrop" style="left:70px"><button type="button" data-mb="${k}|item:x">New Class…</button><button type="button" data-mb="${k}|item:x">New Package…</button>${A('item:addfile','Add Class from File…')}<button type="button" data-mb="${k}|item:x">Remove</button></div>`;
+ h+=`</div><div class="mbmain"><div class="mbside">${A('btn:newclass','New Class…')}<button type="button" data-mb="${k}|btn:x">⟶▷</button>${A('btn:compile','Compile')}</div><div class="mbcanvas">`;
+ if(s.proj){
+  let svg='';for(const [a,b,p] of MBJ_ARROWS){if(s.cls[a]&&s.cls[b]&&(s.uses[a]||[]).includes(b))svg+=`<polyline points="${p}" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#mbah)"/>`}
+  h+=`<svg class="mbsvg" viewBox="0 0 580 290" aria-hidden="true"><defs><marker id="mbah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333"/></marker></defs>${svg}</svg>`;
+  for(const n in s.cls){const [x,y]=MBJ_POS[n];h+=`<button type="button" class="mbcls${s.cls[n].c?'':' mbhatch'}${mbjT(k,'cls:'+n)}" style="left:${x/5.8}%;top:${y/2.9}%" data-mb="${k}|cls:${n}"><b>${n}</b></button>`}
+ } else h+=`<div class="mbempty">Kein Projekt geöffnet</div>`;
+ h+=`</div></div><div class="mbstatus">${s.msg||''}</div>`;
+ if(s.dlg){h+=`<div class="mbdlgwrap"><div class="mbdlg">`;
+  if(s.dlg.k==='proj')h+=`<div class="mbdt">New Project</div><label>Project Name:</label>${A('dlg:field',s.dlg.v||'&nbsp;','mbfield')}<label>Parent Folder:</label><div class="mbfield mbro">…/Informatik/Q1</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','Create','mbpri')}</div>`;
+  if(s.dlg.k==='cls')h+=`<div class="mbdt">Create New Class</div><label>Class Name:</label>${A('dlg:field',s.dlg.v||'&nbsp;','mbfield')}<label>Class Type:</label><div class="mbradio"><span>◉ Class</span><span>○ Abstract Class</span><span>○ Interface</span><span>○ Unit Test</span><span>○ Enum</span></div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','OK','mbpri')}</div>`;
+  if(s.dlg.k==='file'){const items=s.dlg.dir?['List.java','Queue.java','Stack.java']:['Abiturklassen','SoundQ','SoundQ_Stufe3_Warteschlange'];
+   h+=`<div class="mbdt">Add Class from File</div><div class="mbpath">${s.dlg.dir?'Downloads › Abiturklassen':'Downloads'}</div><div class="mbfiles">${items.map(f=>`<button type="button" class="mbfile${s.dlg.sel===f?' mbsel':''}${mbjT(k,'fc:'+f)}" data-mb="${k}|fc:${f}">${f.endsWith('.java')?'☕':'📁'} ${f}</button>`).join('')}</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','Add','mbpri')}</div>`}
+  h+=`</div></div>`}
+ if(s.ed){const code=esc(s.ed.code).split('\n').map(l=>l.startsWith('+')?`<mark>${l.slice(1)}</mark>`:l).join('\n');
+  h+=`<div class="mbed"><div class="mbtitle"><span>${s.ed.n} – ${s.proj}</span><span aria-hidden="true">✕</span></div><div class="mbtool"><button type="button" data-mb="${k}|ed:x">Compile</button><button type="button" data-mb="${k}|ed:x">Undo</button><button type="button" data-mb="${k}|ed:x">Cut</button><button type="button" data-mb="${k}|ed:x">Copy</button><button type="button" data-mb="${k}|ed:x">Paste</button><button type="button" data-mb="${k}|ed:x">Find…</button>${A('ed:close','Close')}<span class="mbsrc">Source Code ▾</span></div><pre class="mbcode">${code}</pre>${A('ed:fill','✎ Aus dem Diagramm übertragen','mbfill')}</div>`}
+ h+=`</div>`;
+ const done=s.i>=S.steps.length;
+ const tip=`<div class="mbtip" role="status"><b>${done?'✓':'Schritt '+(s.i+1)+' von '+S.steps.length}</b> ${done?S.done:st[1]}${s.err?`<div class="mberr">${s.err}</div>`:''}</div>`;
+ const ctl=`<div class="mbctl"><button type="button" class="pri" data-mbc="${k}|play">▶ Vorführen</button><button type="button" data-mbc="${k}|reset">Neu starten</button></div>`;
+ return tip+h+ctl;
+}
+function mbjHTML(k){return `<div class="mbj" id="mbj-${k}" aria-label="Mini-BlueJ: ${MBJ_SCN[k].title}">${mbjInner(k)}</div>`}
+function mbjRender(k){const el=document.getElementById('mbj-'+k);if(el)el.innerHTML=mbjInner(k)}
+function mbjDo(k,t){const s=mbjState(k),S=MBJ_SCN[k],st=S.steps[s.i];if(!st)return;
+ if(st[0]===t){st[2](s);s.i++;s.err='';if(s.i>=S.steps.length)s.done=1}
+ else s.err='Nicht ganz. Der nächste Klick ist gelb markiert.';
+ mbjRender(k)}
+const MBJT={};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){const [k,t]=b.dataset.mb.split('|');clearInterval(MBJT[k]);mbjDo(k,t);return}
+ const c=e.target.closest('[data-mbc]');if(!c)return;const [k,a]=c.dataset.mbc.split('|');clearInterval(MBJT[k]);
+ if(a==='reset'){delete MBJ[k];mbjRender(k)}
+ if(a==='play'){delete MBJ[k];mbjRender(k);MBJT[k]=setInterval(()=>{const s=mbjState(k),st=MBJ_SCN[k].steps[s.i];if(!st){clearInterval(MBJT[k]);return}mbjDo(k,st[0])},1400)}});
+
 const S=[];
 
 function DSOV(h){const R=[['array','Array','statisch: die Länge steht beim Erzeugen fest','wahlfrei über den Index, z. B. <code>a[3]</code>','–','aus der EF bekannt'],
@@ -823,9 +976,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
   ['Generische Klasse','Eine generische Klasse hat einen <b>Typparameter</b>, z. B. <code>&lt;ContentType&gt;</code>. Er ist ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird: <code>new Schlange&lt;Song&gt;()</code>. Die Klasse wird nur einmal geschrieben und funktioniert für jeden Inhaltstyp. Ein Knoten übernimmt die Verkettung. Der Inhalt muss nichts über die Schlange wissen und bleibt dadurch in anderen Zusammenhängen <b>wiederverwendbar</b>.'],
   ['Nur Klassen als Typ','Als Inhaltstyp gehen nur Klassen. Statt <code>int</code> nimmst du <code>Integer</code>, statt <code>char</code> nimmst du <code>Character</code>.']
  ],
- bluej:{proj:'Stufe 1 „Selbst verkettet“',steps:[
-  'Stufe 1: <code>Player</code> und <code>Song</code> mit Nachfolger sind fertig, so wie in K2 geplant. Führt <code>doppeltTesten()</code> aus: Derselbe Song wird zweimal eingereiht, danach werden sechs Songs abgespielt. Welche Titel erscheinen in der Konsole, und warum? Passt das zum Punkt Kohäsion oben?',
-  'Die übrigen Aufgaben zu Stufe 1 und 2 bearbeitet ihr in Ü1.'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['In F1 wird verstanden, noch nicht programmiert.','In Ü1 probiert ihr die Grenzen des selbst verketteten Players in BlueJ aus (Stufe 1 und 2). Ab I1 baut ihr euer eigenes Projekt.'],code:''},
  ex:[
   {id:'f1a',type:'mc',title:'Womit ist der Player verbunden?',prompt:'Womit ist der Player im neuen Modell verbunden?',
    options:[['Über <code>- warteschlange</code> mit genau einer Queue.',true,'Richtig. Der Player kennt nur noch die Queue.'],['Über <code>- erster</code> mit dem ersten Song.',false,'So war es vorher. Im neuen Modell gibt es den Pfeil erster nicht mehr.'],['Mit der Queue und zusätzlich direkt mit jedem Song.',false,'Zwischen Player und Song gibt es keinen Pfeil mehr. Die Songs stehen in der Queue.']]},
@@ -854,17 +1005,6 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
  lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
  html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1, also Wiederverwendbarkeit, Kohäsion, kopierten Code und den Typparameter. Danach geht es um die Queue und zum Schluss um das Hilfsschlangen-Muster.</p>
  <p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Ihr braucht die Methoden der <code>Queue&lt;ContentType&gt;</code> aus F1: <code>enqueue</code> stellt hinten an, <code>dequeue</code> entfernt vorne und liefert nichts zurück, <code>front</code> liefert das vordere Objekt, <code>isEmpty</code> prüft, ob die Schlange leer ist.</p>
- <h3>Die Abiturklassen in BlueJ einbinden</h3>
- <ol>
- <li>Öffne das Projekt <b>SoundQ_Stufe3_Warteschlange</b>. Es lässt sich noch nicht übersetzen, weil die Klasse Queue fehlt. Das ist Absicht.</li>
- <li>Wähle im Menü <b>Bearbeiten → Klasse aus Datei hinzufügen …</b>, geh in den Ordner <b>Abiturklassen</b> (er liegt neben den SoundQ-Projekten) und wähle <code>Queue.java</code>. BlueJ kopiert die Datei in deinen Projektordner, und Queue erscheint als neues Kästchen im Klassendiagramm.</li>
- <li>Klicke auf <b>Übersetzen</b>. Die Klasse ist dann nicht mehr schraffiert.</li>
- <li>Rechtsklick auf Queue → Öffnen (oder Doppelklick) öffnet den Editor. Stell oben rechts von „Quelltext“ auf „Dokumentation“ um (in älteren BlueJ-Versionen „Implementation“ und „Interface“). Dann siehst du die Schnittstellendokumentation. Den Quelltext musst du nicht verstehen.</li>
- </ol>
- <p>Stack (Stufe 4) und List (Stufe 5) fügst du später genauso hinzu.</p>
- <p><b>So nutzt du Queue in deinem Code:</b> Ein <code>import</code> brauchst du nicht, weil Queue jetzt im selben Projekt liegt. Du schreibst einfach:</p>
- <pre><code>${hl('private Queue<Song> warteschlange;          // Attribut\nwarteschlange = new Queue<Song>();          // im Konstruktor')}</code></pre>
- <p><b>Achtung:</b> Java hat eigene Klassen namens <code>List</code> und <code>Stack</code>. Steht oben in deiner Klasse <code>import java.util.List;</code> oder <code>import java.util.Stack;</code>, nimmt Java diese statt der Abiturklasse, und es gibt seltsame Fehler. Lösch solche Zeilen.</p>
  <h3>Das Hilfsschlangen-Muster</h3>
  <p>Bei einer Queue kommt man nur an den vorderen Song heran. Um alle Songs anzusehen, nimmt man jeden vorne heraus und stellt ihn in eine Hilfsschlange. Am Ende wird die Hilfsschlange zur neuen Warteschlange:</p>
  <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!warteschlange.isEmpty()) {\n    Song s = warteschlange.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    warteschlange.dequeue();\n}\nwarteschlange = hilfsschlange;')}</code></pre>`,
@@ -873,15 +1013,13 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
   ['FIFO','Bei einer Schlange (Queue) wird hinten angestellt und vorne entfernt. Was zuerst hineinkommt, kommt zuerst wieder heraus. Du kommst immer nur an das vordere Objekt heran.'],
   ['front und dequeue','<code>front()</code> liest nur, <code>dequeue()</code> entfernt nur. Willst du den vorderen Song haben <i>und</i> entfernen, brauchst du beide: erst <code>front()</code>, dann <code>dequeue()</code>.']
  ],
- bluej:{proj:'Stufe 1 und 2, dann Stufe 3 „Warteschlange“',steps:[
+ bluej:{proj:'Stufe 1 „Selbst verkettet“ und Stufe 2 „Generische Schlange“',steps:[
 
   'Stufe 1, Aufgabe 1: <code>Podcastfolge</code> um den Nachfolger ergänzen und im Player <code>ersterPodcast</code>, <code>podcastHinzufuegen</code> und <code>naechstePodcastfolge</code> durch Kopieren anlegen. Zählt, wie viele Stellen ihr ändern musstet.',
   'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 3: <code>doppeltTesten()</code> noch einmal ausführen. Jetzt klappt es. Der Player in Stufe 2 verwaltet Medien in einer <code>Schlange&lt;Medium&gt;</code>, deshalb heißen seine Methoden <code>mediumHinzufuegen</code> und <code>naechstes</code>.',
   'Zusatz, Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> schreiben.',
-  'Zusatz: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?',
-  'Stufe 3, Schritt 0: <code>Queue.java</code> aus dem Ordner Abiturklassen einbinden (Anleitung links) und übersetzen.',
-  'Die Dokumentation von Queue lesen und Queue im Direkteingabe-Fenster (Codepad) ausprobieren. In I1 programmiert ihr damit im <code>Player</code>.'],
-  code:'Queue<Song> q = new Queue<Song>();\nq.enqueue(new Song("Neonlicht", "Die Kassetten", 215));\nq.enqueue(new Song("Otto", "Rentner Rockband", 182));\nq.front().getTitel()   // liefert "Neonlicht"'},
+  'Zusatz: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
+  code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
  ex:[
   {id:'k2',type:'match',title:'Kopieren: Was muss sich ändern?',prompt:'Ihr kopiert <code>songHinzufuegen</code> zu <code>podcastHinzufuegen</code>. Welche Zeilen müsst ihr ändern?',
    choices:['ändern','bleibt gleich'],
@@ -933,8 +1071,6 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
    options:[['neonlicht',false,'neonlicht wurde mit dequeue() entfernt.'],['otto',true,'Richtig, otto steht jetzt vorne.'],['null',false,'Die Schlange ist nicht leer, otto ist noch drin.']]},
   {id:'q4',type:'mc',title:'Leere Schlange',prompt:'Was liefert <code>front()</code>, wenn die Schlange leer ist?',
    options:[['Das Programm stürzt mit einem Fehler ab.',false,'Nein, laut Dokumentation gibt es keinen Fehler.'],['null',true,'Richtig. Darum vorher mit isEmpty() prüfen, sonst gibt es später beim Zugriff auf null eine NullPointerException.'],['Das zuletzt entfernte Objekt.',false,'Nein, entfernte Objekte sind weg.']]},
-  {id:'q6',type:'mc',title:'Queue einbinden',prompt:'Du hast <code>Queue.java</code> über „Klasse aus Datei hinzufügen“ ins Projekt geholt und übersetzt. Was musst du oben in der Klasse Player ergänzen, damit du Queue nutzen kannst?',
-   options:[['<code>import java.util.Queue;</code>',false,'Das wäre die Queue von Java, nicht die Abiturklasse. Die hat andere Methoden.'],['Nichts. Queue liegt im selben Projekt und kann direkt benutzt werden.',true,'Richtig. Du schreibst einfach <code>private Queue&lt;Song&gt; warteschlange;</code>'],['<code>import Queue;</code>',false,'So etwas gibt es in Java nicht. Ein import ist hier gar nicht nötig.']]},
   {id:'q5',type:'mc',title:'Passt das?',prompt:'Ein Schüler schreibt: <code>Song s = warteschlange.dequeue();</code> Was passiert?',
    options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = warteschlange.front();</code>, dann <code>warteschlange.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]},
   {id:'qa9',type:'order',title:'gibAnzahlInWarteschlange',prompt:'Bringe die Zeilen in die richtige Reihenfolge. Benutze das Hilfsschlangen-Muster.',
@@ -1006,17 +1142,18 @@ S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'
 S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',title:'Warteschlange in BlueJ programmieren',k:'queue',
  short:'Player programmieren, Spielzeit der Warteschlange berechnen',
  lead:'Jetzt programmiert ihr euren Plan aus K3: Der Player speichert die Songs für „Als Nächstes“ in einer Queue<Song>.',
- html:`${devHTML('queue-app')}<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA1}</div>
+ html:`${devHTML('queue-app')}<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA_K3}</div>
  <p>Der Pfeil von Player zu Queue bedeutet: Player hat ein Attribut <code>warteschlange</code>, das auf <b>eine</b> Schlange zeigt. Der gestrichelte Kasten <code>ContentType : Song</code> an der Queue sagt, welcher Inhaltstyp eingesetzt ist: In dieser Schlange stehen Songs. Zum Inhaltstyp selbst wird kein Pfeil gezeichnet. Über <code>aktuell</code> kennt Player höchstens einen Song, der gerade läuft (<code>0..1</code>). Das Minus vor dem Namen heißt private, das Plus public.</p>
- <p>Im Projekt erbt Song Titel und Dauer von der abstrakten Klasse Medium (siehe F1). Deshalb steht Medium hier mit im Diagramm. In euren Plänen K3 bis K5 reicht Song mit titel, interpret und dauer.</p>
- <p>Für <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code> braucht ihr das Hilfsschlangen-Muster aus Ü1. <code>warteschlangeAusgeben()</code> ist im Projekt fertig und zeigt es noch einmal.</p>`,
+ <p>Für <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code> braucht ihr das Hilfsschlangen-Muster aus Ü1. <code>warteschlangeAusgeben()</code> schreibt ihr selbst nach diesem Muster.</p>`,
  merk:[],
- bluej:{proj:'Stufe 3 „Warteschlange“',steps:[
-  'Aufgabe 1 und 2: <code>songHinzufuegen(Song pSong)</code> und <code>naechsterSong(): Song</code> im <code>Player</code>. Auch mit leerer Warteschlange testen.',
-  'Aufgabe 3: <code>warteschlangeAusgeben()</code> lesen und nach demselben Muster <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code> schreiben.',
-  'Hausaufgabe (Aufgabe 4): Party-Modus mit <code>anzahlWuenscheVon(String)</code> und <code>wunschAnnehmen(String, Song)</code>. Jeder Gast darf höchstens zwei Wünsche in der Schlange haben.',
-  'Zum Schluss: Vergleicht euren Code mit eurem Diagramm aus K3. <code>abspielen</code>, <code>gibAktuellenSong</code>, <code>gibVorderenSong</code>, <code>warteschlangeLeer</code> und <code>warteschlangeAusgeben</code> sind schon fertig.'],
-  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n\n    public void songHinzufuegen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 2 */ }\n    public int gibAnzahlInWarteschlange() { /* Aufgabe 3 */ }\n    public int gesamtspielzeit() { /* Aufgabe 3 */ }\n}'},
+ bluej:{proj:'Euer Projekt SoundQ',steps:[
+  'Aufgabe 1 und 2: <code>songHinzufuegen(Song pSong)</code> und <code>naechsterSong(): Song</code>. Auch mit leerer Warteschlange testen.',
+  'Aufgabe 3: die kurzen Methoden <code>gibVorderenSong</code>, <code>warteschlangeLeer</code>, <code>abspielen</code> und <code>gibAktuellenSong</code> (je eine Zeile).',
+  'Aufgabe 4: <code>warteschlangeAusgeben()</code> mit dem Hilfsschlangen-Muster aus Ü1, dann nach demselben Muster <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code>.',
+  'Hausaufgabe (Aufgabe 5): Party-Modus im Projekt SoundQ_Stufe3_Warteschlange aus dem Download, mit <code>anzahlWuenscheVon(String)</code> und <code>wunschAnnehmen(String, Song)</code>. Jeder Gast darf höchstens zwei Wünsche in der Schlange haben.',
+  'Zum Schluss: Vergleicht euren Code mit eurem Diagramm aus K3.',
+  'Wer nicht weiterkommt, macht im Projekt SoundQ_Stufe3_Warteschlange weiter. Dort ist das Gerüst schon fertig.'],
+  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n\n    public void songHinzufuegen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 2 */ }\n    // …\n    public int gesamtspielzeit() { /* Aufgabe 4 */ }\n}'},
  ex:[
   {id:'qa3',type:'build',title:'songHinzufuegen bauen',prompt:'Baue den Rumpf von <code>songHinzufuegen(Song pSong)</code>.',
    tokens:['warteschlange','.enqueue(','.push(','.add(','pSong','Song',');'],
@@ -1028,7 +1165,9 @@ S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',tit
    explain:'<code>front()</code> liefert den vorderen Song. <code>dequeue()</code> entfernt ihn, liefert aber nichts.'},
   {id:'qa8',type:'mc',title:'Leere Warteschlange',prompt:'<code>naechsterSong()</code> besteht aus <code>aktuell = warteschlange.front(); warteschlange.dequeue(); return aktuell;</code>. Was passiert, wenn die Warteschlange leer ist?',
    options:[['Es gibt eine Fehlermeldung, weil dequeue() auf einer leeren Schlange verboten ist.',false,'Laut Dokumentation passiert bei dequeue() auf einer leeren Schlange einfach nichts.'],['aktuell wird null, und die Methode liefert null.',true,'Richtig. front() liefert bei leerer Schlange null, dequeue() tut nichts.'],['aktuell bleibt der alte Song.',false,'aktuell wird mit dem Ergebnis von front() überschrieben, also mit null.']]},
-  {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>warteschlange</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'}
+  {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>warteschlange</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'},
+  {id:'q6',type:'mc',title:'Queue einbinden',prompt:'Du hast <code>Queue.java</code> über „Klasse aus Datei hinzufügen“ ins Projekt geholt und übersetzt. Was musst du oben in der Klasse Player ergänzen, damit du Queue nutzen kannst?',
+   options:[['<code>import java.util.Queue;</code>',false,'Das wäre die Queue von Java, nicht die Abiturklasse. Die hat andere Methoden.'],['Nichts. Queue liegt im selben Projekt und kann direkt benutzt werden.',true,'Richtig. Du schreibst einfach <code>private Queue&lt;Song&gt; warteschlange;</code>'],['<code>import Queue;</code>',false,'So etwas gibt es in Java nicht. Ein import ist hier gar nicht nötig.']]}
  ]});
 
 S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klasse Stack kennenlernen',k:'stack',
@@ -1056,10 +1195,7 @@ S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klas
  merk:[
   ['LIFO','Bei einem Stapel (Stack) wird oben aufgelegt und oben entfernt. Was zuletzt hineinkommt, kommt zuerst wieder heraus.']
  ],
- bluej:{proj:'Stufe 4 „Verlauf“',steps:[
-  'Schritt 0: <code>Stack.java</code> aus dem Ordner Abiturklassen einbinden, genau wie Queue (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen).',
-  'Die Dokumentation von Stack lesen und Stack im Codepad ausprobieren. In I2 bekommt der <code>Player</code> einen Verlauf.'],
-  code:'Stack<Song> st = new Stack<Song>();\nst.push(new Song("Neonlicht", "Die Kassetten", 215));\nst.push(new Song("Otto", "Rentner Rockband", 182));\nst.top().getTitel()   // liefert "Otto"'},
+ bluej:{proj:'Noch kein Code',steps:['Die Abiturklasse Stack holt ihr in I2 in euer eigenes Projekt.'],code:''},
  ex:[
   {id:'f2m',type:'match',title:'Methoden des Stacks',prompt:'Welche Methode der Abiturklasse <code>Stack</code> passt zur Beschreibung?',
    choices:['push','pop','top','isEmpty'],
@@ -1075,7 +1211,7 @@ S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit d
  <p>Was zuerst auf einen Stapel kommt, kommt zuletzt wieder herunter. Damit kann man eine Schlange umdrehen: erst alle Songs aus der Schlange auf den Stapel legen, dann alle vom Stapel zurück in die Schlange.</p>
  <pre><code>${hl('Stack<Song> stapel = new Stack<Song>();\nwhile (!warteschlange.isEmpty()) {\n    stapel.push(warteschlange.front());\n    warteschlange.dequeue();\n}\nwhile (!stapel.isEmpty()) {\n    warteschlange.enqueue(stapel.top());\n    stapel.pop();\n}')}</code></pre>`,
  merk:[['Umdrehen-Muster','Schlange → Stapel → Schlange. Was zuerst auf den Stapel kommt, kommt zuletzt wieder herunter. So wird die Reihenfolge umgedreht.']],
- bluej:{proj:'Stufe 4 „Verlauf“',steps:['Probiert eure Vorhersagen im Codepad mit einem <code>Stack&lt;Song&gt;</code> aus.'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['Ihr übt hier ohne BlueJ. In I2 programmiert ihr Verlauf und Umdrehen in eurem Projekt.'],code:''},
  ex:[
   {id:'s1',type:'predict',kind:'stack',title:'Zustand vorhersagen 1',prompt:'Der Stapel <code>verlauf</code> ist am Anfang leer. Wie sieht er danach aus? Baue ihn von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','push otto','push morgenrot','pop','push bahnsteig']},
   {id:'s2',type:'predict',kind:'stack',title:'Zustand vorhersagen 2',prompt:'Baue den Stapel von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','pop','pop','push otto','push rekorder','push relief','pop','push neonlicht']},
@@ -1136,12 +1272,13 @@ S.push({id:'verlauf',std:'I2 Implementation · Std. 9–10',phase:'Phase C',titl
  <li><b>warteschlangeUmdrehen():</b> Das Umdrehen-Muster aus Ü2: Alle Songs aus der Schlange kommen auf einen Stapel und dann zurück.</li>
  <li><b>Zusatz, Werkzeuge.istPalindrom(String pText):</b> Jedes Zeichen kommt in eine Queue und auf einen Stack. Die Queue liefert die Zeichen vorwärts, der Stack rückwärts. Stimmen alle Paare überein, ist der Text ein Palindrom, zum Beispiel „Otto“ oder „Reliefpfeiler“.</li></ul>`,
  merk:[],
- bluej:{proj:'Stufe 4 „Verlauf“',steps:[
+ bluej:{proj:'Euer Projekt SoundQ',steps:[
   'Aufgabe 1: <code>abspielen(Song)</code> und <code>naechsterSong()</code> so ändern, dass der bisherige Song auf den Verlauf kommt.',
   'Aufgabe 2: <code>zurueck()</code>. Zusatz: Der bisherige Song steht danach vorne in der Warteschlange.',
   'Aufgabe 3: <code>warteschlangeUmdrehen()</code> mit dem Umdrehen-Muster aus Ü2.',
-  'Zusatz, Aufgabe 4: <code>Werkzeuge.istPalindrom(String)</code>. Testet mit „Otto“, „Reliefpfeiler“ und „Neonlicht“.',
-  'Zum Schluss: Vergleicht euren Code mit eurem Diagramm aus K4.'],
+  'Zusatz, Aufgabe 4: <code>Werkzeuge.istPalindrom(String)</code> in einer neuen Klasse Werkzeuge. Testet mit „Otto“, „Reliefpfeiler“ und „Neonlicht“.',
+  'Zum Schluss: Vergleicht euren Code mit eurem Diagramm aus K4.',
+  'Wer nicht weiterkommt, macht im Projekt SoundQ_Stufe4_Verlauf weiter.'],
   code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n    private Stack<Song> verlauf;\n\n    public void abspielen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 1 */ }\n    public Song zurueck() { /* Aufgabe 2 */ }\n    public void warteschlangeUmdrehen() { /* Aufgabe 3 */ }\n}'},
  ex:[
   {id:'v1',type:'order',title:'naechsterSong mit Verlauf',prompt:'Bringe die Zeilen der neuen Fassung von <code>naechsterSong()</code> in die richtige Reihenfolge.',
@@ -1180,10 +1317,7 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Kla
  merk:[
   ['Durchlauf-Muster','<pre><code>'+hl('songs.toFirst();\nwhile (songs.hasAccess()) {\n    Song s = songs.getContent();\n    // etwas mit s machen\n    songs.next();\n}')+'</code></pre>']
  ],
- bluej:{proj:'Stufe 5 „Playlist“',steps:[
-  'Schritt 0: <code>List.java</code> aus dem Ordner Abiturklassen einbinden (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen). List im Codepad ausprobieren.',
-  'Die Methoden der Playlist programmiert ihr in I3.'],
-  code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public void songHinzufuegen(Song pSong) {\n        songs.append(pSong);\n    }\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n}'},
+ bluej:{proj:'Noch kein Code',steps:['Die Abiturklasse List holt ihr in I3 in euer eigenes Projekt.'],code:''},
  ex:[
   {id:'f3m',type:'match',title:'Methoden der List',prompt:'Welche Methode der Abiturklasse <code>List</code> passt zur Beschreibung?',
    choices:['toFirst','next','hasAccess','getContent','insert','append','remove'],
@@ -1201,7 +1335,7 @@ S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfü
  merk:[
   ['Löschen-Muster: nach remove kein next','<pre><code>'+hl('songs.toFirst();\nwhile (songs.hasAccess()) {\n    if (/* soll weg */) {\n        songs.remove();\n    } else {\n        songs.next();\n    }\n}')+'</code></pre>Nach <code>remove()</code> steht die Markierung schon auf dem Nachfolger. Ein zusätzliches <code>next()</code> würde ihn überspringen.']
  ],
- bluej:{proj:'Stufe 5 „Playlist“',steps:['List im Codepad ausprobieren: Baut eine kleine Liste mit Strings und probiert insert, append und remove an den Sonderfällen aus der Tabelle.','Die Methoden <code>einfuegenAn</code> und <code>alleLoeschenVon</code> programmiert ihr in I3.'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['Ihr übt hier ohne BlueJ. Die Methoden <code>einfuegenAn</code> und <code>alleLoeschenVon</code> programmiert ihr in I3.'],code:''},
  ex:[
   {id:'l1',type:'predict',kind:'list',title:'Zustand vorhersagen 1',prompt:'Die Liste <code>songs</code> ist am Anfang leer. Baue die Liste von links nach rechts. Klicke dann auf „Aktuelles markieren“ und auf den aktuellen Song (oder lass es, wenn es keins gibt).',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toFirst','next']},
   {id:'l2',type:'predict',kind:'list',title:'Zustand vorhersagen 2',prompt:'Achte auf das Ende der Liste.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toLast','next','setContent bahnsteig']},
@@ -1256,13 +1390,14 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 13–14',phase:'Zyklus
  <li><code>Player.playlistHinzufuegen(Playlist pPlaylist)</code> holt sich mit <code>getSongs()</code> die Liste der Playlist, durchläuft sie und stellt jeden Song hinten an „Als Nächstes“ an.</li></ul>
  <p>Zusatz: <code>playlistUmgedrehtEinreihen(Playlist pPlaylist)</code> stellt die Songs rückwärts an, ohne die Playlist zu verändern. Dafür nimmt man einen Stapel als Hilfe. Player kennt die Playlist in beiden Methoden nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>`,
  merk:[],
- bluej:{proj:'Stufe 5 „Playlist“',steps:[
-  'Aufgabe 1: <code>ausgeben()</code> lesen (Durchlauf-Muster), dann <code>gesamtdauer(): int</code> und <code>songsVonAusgeben(String pInterpret)</code> schreiben.',
+ bluej:{proj:'Euer Projekt SoundQ',steps:[
+  'Aufgabe 1: <code>songHinzufuegen</code> mit <code>append</code> und <code>ausgeben()</code> mit dem Durchlauf-Muster aus F3, dann <code>gesamtdauer(): int</code> und <code>songsVonAusgeben(String pInterpret)</code> schreiben.',
   'Aufgabe 2: <code>einfuegenAn(Song pSong, int pPosition)</code>. Position 1 ist der erste Song. Ist die Position größer als die Anzahl der Songs, wird hinten angehängt.',
   'Aufgabe 3: <code>alleLoeschenVon(String pInterpret)</code>. Testet mit „Die Kassetten“: Dort stehen Songs direkt hintereinander.',
   'Zusatz, Aufgabe 4: <code>Playlist.umdrehen()</code>.',
   'Aufgabe 5: <code>Player.playlistHinzufuegen(Playlist)</code>. Vergleicht danach euren Code mit eurem Diagramm aus K5.',
-  'Zusatz, Aufgabe 6: <code>Player.playlistUmgedrehtEinreihen(Playlist)</code> mit einem Stapel. Die Playlist bleibt dabei unverändert.'],
+  'Zusatz, Aufgabe 6: <code>Player.playlistUmgedrehtEinreihen(Playlist)</code> mit einem Stapel. Die Playlist bleibt dabei unverändert.',
+  'Wer nicht weiterkommt, macht im Projekt SoundQ_Stufe5_Playlist weiter.'],
   code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n    public void einfuegenAn(Song pSong, int pPosition) { /* Aufgabe 2 */ }\n    public void alleLoeschenVon(String pInterpret) { /* Aufgabe 3 */ }\n    public void umdrehen() { /* Aufgabe 4 */ }\n}'},
  ex:[
   {id:'l4',type:'order',title:'gesamtdauer in die richtige Reihenfolge',prompt:'Bringe die Zeilen von <code>gesamtdauer()</code> in die richtige Reihenfolge.',
@@ -1672,8 +1807,8 @@ function home(){
  <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (K1 Entwurfsdiagramm aus User Stories, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), A Abschluss. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
  <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist die Checkliste auf der Seite des Moduls. K1 (Entwurfsdiagramm) prüft sich selbst über die Bausteinübung und hat kein Review. Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
  <li>In E1 beobachten die Schülerinnen und Schüler den fertigen Player und ordnen Warteschlange, Stapel und Liste ihrem Zweck zu, bevor geplant wird. Der Player lässt sich auf jeder Seite über „♪ Player“ neben den Übungen öffnen.</li>
- <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 zu F1, Stufe 1 bis 3 zu Ü1, Stufe 3 zu I1, Stufe 4 zu I2, Stufe 5 zu I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
- <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in Ü1 (Queue), F2 (Stack) und F3 (List) über Bearbeiten → Klasse aus Datei hinzufügen eingebunden. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
+ <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 zu Ü1; ab I1 arbeiten die Gruppen in einem eigenen Projekt, das sie aus dem K3-Diagramm anlegen; Stufe 3, 4 und 5 sind Ersatzstände für I1, I2 und I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
+ <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in I1 (Queue), I2 (Stack) und I3 (List) über Edit → Add Class from File (deutsch: Bearbeiten → Klasse aus Datei hinzufügen) ins eigene Projekt eingebunden. Der Mini-BlueJ in I1 bis I3 zeigt die Klicks. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
  <li>Notation der Implementationsdiagramme wie im Lehrwerk: Attribut als Pfeil mit Name und Multiplizität, generische Klasse als „Queue“ mit gestricheltem Kasten „ContentType : Song“ und ohne Pfeil zum Inhaltstyp, Methoden in der Form „name(p : Typ) : Rückgabetyp“.</li>
  <li>Musterlösungen stehen nicht vollständig in der App. Die Schülerinnen und Schüler erarbeiten sie über Reihenfolge-, Baustein- und Fehlerübungen.</li>
  <li>Der Fortschritt wird nur im Browser des jeweiligen Geräts gespeichert.</li>
@@ -1713,27 +1848,42 @@ const TESTS={
  'queue-app':[['beispielLaden(), dann 1× naechsterSong()','Neonlicht läuft'],['beispielLaden(), dann 3× naechsterSong()','Morgenrot läuft, gibAnzahlInWarteschlange() liefert 1'],['beispielLaden(), dann gesamtspielzeit()','842, danach stehen noch 4 Songs in der Schlange'],['neuer Player, naechsterSong()','null, kein Absturz']],
  'verlauf':[['beispielLaden(), 3× naechsterSong(), dann zurueck()','Otto läuft, vorne in der Warteschlange steht Morgenrot'],['danach noch einmal zurueck()','Neonlicht läuft'],['neuer Player, zurueck()','null, kein Absturz'],['beispielLaden(), warteschlangeUmdrehen(), naechsterSong()','Bahnsteig 7 läuft'],['Zusatz: istPalindrom("Otto"), ("Reliefpfeiler"), ("Neonlicht")','true, true, false']],
  'playlist-impl':[['beispielLaden(), dann gesamtdauer()','1277'],['einfuegenAn(neuerSong, 2)','neuerSong ist der 2. Song'],['einfuegenAn(neuerSong, 99)','neuerSong ist der letzte Song'],['alleLoeschenVon("Die Kassetten")','3 Songs bleiben übrig'],['Zusatz: umdrehen()','Reliefpfeiler ist der erste Song'],['Player: playlistHinzufuegen(p)','6 Songs in der Warteschlange, zuerst Neonlicht']]};
+const GER={
+ 'queue-app':['Gerüst aus dem Diagramm anlegen.','Legt in BlueJ ein neues Projekt an, erstellt die Klassen aus eurem K3-Diagramm und füllt Attribute, Konstruktor und Methodenköpfe. Danach holt ihr die Abiturklasse Queue dazu und übersetzt.',
+  'Fangt vorne an: erst die Klassen aus eurem Implementationsdiagramm, dann die Abiturklasse. Der Mini-BlueJ zeigt, welche Klicks ihr braucht. Klickt selbst oder lasst es euch vorführen.','q',
+  `<p><b>So nutzt du Queue im Code:</b> Ein <code>import</code> brauchst du nicht, weil Queue im selben Projekt liegt. <b>Achtung:</b> Steht oben <code>import java.util.List;</code>, <code>import java.util.Queue;</code> oder <code>import java.util.Stack;</code>, nimmt Java seine eigene Klasse statt der Abiturklasse. Lösch solche Zeilen.</p>
+ <p>Die Dokumentation einer Abiturklasse seht ihr, wenn ihr sie öffnet und oben rechts von <b>Source Code</b> auf <b>Documentation</b> umstellt.</p>
+ <p>Für die Testfälle kopiert ihr diese Methode in den Player:</p><pre><code>${hl('public void beispielLaden() {\n    songHinzufuegen(new Song("Neonlicht", "Die Kassetten", 215));\n    songHinzufuegen(new Song("Otto", "Rentner Rockband", 182));\n    songHinzufuegen(new Song("Morgenrot", "Lina Vogt", 247));\n    songHinzufuegen(new Song("Bahnsteig 7", "Die Kassetten", 198));\n}')}</code></pre>`],
+ 'verlauf':['Gerüst aus dem Diagramm ergänzen.','Ergänzt in eurem Player, was in K4 dazugekommen ist. Danach holt ihr die Abiturklasse Stack dazu und übersetzt.',
+  'Ihr arbeitet in eurem Projekt aus I1 weiter. Erst kommt in den Code, was das K4-Diagramm Neues zeigt, dann die Abiturklasse Stack.','v',
+  `<p class="small">Zusatz Palindrom: Legt dafür mit <b>New Class…</b> die Klasse <code>Werkzeuge</code> an.</p>`],
+ 'playlist-impl':['Gerüst aus dem Diagramm ergänzen.','Legt die neue Klasse Playlist aus eurem K5-Diagramm an, ergänzt den Player und holt die Abiturklasse List dazu.',
+  'Ihr arbeitet in eurem Projekt weiter. Neu ist die Klasse Playlist aus K5, dazu kommt die Abiturklasse List.','p',
+  `<p>Für die Testfälle kopiert ihr diese Methode in die Playlist:</p><pre><code>${hl('public void beispielLaden() {\n    songHinzufuegen(new Song("Neonlicht", "Die Kassetten", 215));\n    songHinzufuegen(new Song("Otto", "Rentner Rockband", 182));\n    songHinzufuegen(new Song("Morgenrot", "Lina Vogt", 247));\n    songHinzufuegen(new Song("Bahnsteig 7", "Die Kassetten", 198));\n    songHinzufuegen(new Song("Kassettenrekorder", "Die Kassetten", 231));\n    songHinzufuegen(new Song("Reliefpfeiler", "Lina Vogt", 204));\n}')}</code></pre>`]};
 const DOCEX={'queue-app':'/**\n * Der Song pSong wird hinten an die Warteschlange angehängt.\n * Falls pSong gleich null ist, bleibt die Warteschlange unverändert.\n *\n * @param pSong der Song, der später laufen soll\n */',
  'verlauf':'/**\n * Der oberste Song des Verlaufs wird wieder zum aktuellen Song und vom\n * Verlauf entfernt. Der bisher aktuelle Song kommt vorne in die Warteschlange.\n * Falls der Verlauf leer ist, bleibt alles unverändert.\n *\n * @return der neue aktuelle Song\n */',
  'playlist-impl':'/**\n * Alle Songs von pInterpret werden aus der Playlist gelöscht.\n * Falls kein Song von pInterpret enthalten ist, bleibt die Playlist unverändert.\n *\n * @param pInterpret der Interpret, dessen Songs entfernt werden\n */'};
- return `<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Programmiert die Aufgaben aus dem Kasten „Im BlueJ-Projekt SoundQ“ in drei Schritten:</p>
- <ol><li><b>Testfälle festlegen, bevor ihr programmiert.</b> Übertragt die Tabelle unten und ergänzt mindestens zwei eigene Testfälle.</li>
- <li><b>Programmieren und dokumentieren.</b> Über jeder eurer Methoden steht „TODO Aufgabe D“. Schreibt dort einen Kommentar im Stil der Abiturklassen.</li>
+ return `<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Ihr arbeitet in eurem eigenen BlueJ-Projekt SoundQ, in vier Schritten:</p>
+ <ol><li><b>${GER[id][0]}</b> ${GER[id][1]}</li>
+ <li><b>Testfälle festlegen, bevor ihr programmiert.</b> Übertragt die Tabelle unten und ergänzt mindestens zwei eigene Testfälle.</li>
+ <li><b>Programmieren und dokumentieren.</b> Füllt die Methoden (Kasten „Im BlueJ-Projekt SoundQ“) und schreibt über jede Methode einen Kommentar im Stil der Abiturklassen.</li>
  <li><b>Testen und Code-Review.</b> Prüft jeden Testfall in BlueJ und hakt ihn ab. Danach prüft eine andere Gruppe euren Code mit der Checkliste.</li></ol></div>
- <details class="niv" open><summary><b>1 · Testfälle</b> · vorher aufschreiben, nachher in BlueJ prüfen</summary>
+ <details class="niv" open><summary><b>1 · Gerüst</b> · erst die Klassen aus dem Diagramm, dann die Abiturklasse</summary>
+ <p>${GER[id][2]}</p>${mbjHTML(GER[id][3])}${GER[id][4]}</details>
+ <details class="niv"><summary><b>2 · Testfälle</b> · vorher aufschreiben, nachher in BlueJ prüfen</summary>
  <table><thead><tr><th>Aufruf</th><th>Erwartetes Ergebnis</th><th>✓</th></tr></thead><tbody>${TESTS[id].map(([a,b])=>`<tr><td><code>${a}</code></td><td>${b}</td><td></td></tr>`).join('')}<tr><td><i>eigener Testfall</i></td><td></td><td></td></tr><tr><td><i>eigener Testfall</i></td><td></td><td></td></tr></tbody></table>
  <p class="small">So testet ihr in BlueJ: Rechtsklick auf die Klasse, Objekt erzeugen, dann auf dem Objekt beispielLaden() und die Methoden aufrufen. Mit „Inspizieren“ seht ihr die Attribute.</p></details>
- <details class="niv"><summary><b>2 · Dokumentieren</b> · wie bei den Abiturklassen</summary>
+ <details class="niv"><summary><b>3 · Dokumentieren</b> · wie bei den Abiturklassen</summary>
  <ul><li><b>1. Satz:</b> Was passiert (Auftrag) oder was wird geliefert (Anfrage)?</li><li><b>2. Satz:</b> Was passiert im Sonderfall, zum Beispiel bei leerer Schlange oder null?</li><li><b>@param</b> für jeden Parameter, <b>@return</b> für den Rückgabewert.</li></ul>
  <p>Vorbild ist die Dokumentation von Queue, Stack und List (in BlueJ: Klasse öffnen, oben rechts „Dokumentation“). Beispiel:</p><pre><code>${hl(DOCEX[id])}</code></pre></details>
- <details class="niv"><summary><b>3 · Code-Review</b> · 5 Minuten mit einer anderen Gruppe</summary>
+ <details class="niv"><summary><b>4 · Code-Review</b> · 5 Minuten mit einer anderen Gruppe</summary>
  <p>Tauscht eure Projekte. Die andere Gruppe prüft:</p>
  <ul class="rvl"><li>Alle Testfälle sind geprüft und erfüllt.</li><li>Jede eigene Methode hat einen Kommentar wie oben.</li><li>Namen, Parameter und Rückgabetypen passen zu eurem Diagramm aus der Konzeption.</li><li>Sonderfälle (leer, null) sind behandelt.</li><li>Ihr könnt jede Zeile erklären.</li></ul>
  <p>Notiert einen Punkt, der gut ist, und einen, der besser werden kann.</p></details>`;
 }
 let STMARK=false,MYST=JSON.parse(localStorage.getItem('soundq-stories-v1')||'[]');
 function myStoriesHTML(){
- return `<h3 style="margin-top:14px">Eure eigenen User Stories</h3>${MYST.length?`<ol class="stl own" start="7">${MYST.map((x,i)=>`<li><p class="st">Als ${esc(x.r)} will ich ${esc(x.w)}${x.d?`, damit ${esc(x.d)}`:''}.</p>${x.a?`<p class="ak"><b>Akzeptanzkriterium:</b> ${esc(x.a)}</p>`:''}<button class="stdel" data-a="stdel" data-v="${i}" aria-label="Story ${i+7} löschen">Löschen</button></li>`).join('')}</ol>`:'<p class="small">Noch keine. Was soll der Player noch können? Ergänzt eigene Stories, zum Beispiel zur Dauer der Warteschlange.</p>'}
+ return `<h3 style="margin-top:14px">Eure eigenen User Stories</h3>${MYST.length?`<ol class="stl own" start="19" style="padding-left:34px">${MYST.map((x,i)=>`<li><p class="st">Als ${esc(x.r)} will ich ${esc(x.w)}${x.d?`, damit ${esc(x.d)}`:''}.</p>${x.a?`<p class="ak"><b>Akzeptanzkriterium:</b> ${esc(x.a)}</p>`:''}<button class="stdel" data-a="stdel" data-v="${i}" aria-label="Story ${i+19} löschen">Löschen</button></li>`).join('')}</ol>`:'<p class="small">Noch keine. Was soll der Player noch können? Ergänzt eigene Stories, zum Beispiel zur Dauer der Warteschlange.</p>'}
  <form class="stform" data-story="1"><label>Als <input name="r" value="Hörer" required></label><label>will ich <input name="w" required placeholder="die Gesamtdauer der Warteschlange sehen"></label><label>damit <input name="d" placeholder="ich weiß, wie lange die Musik noch läuft"></label><label>Akzeptanzkriterium <input name="a" placeholder="Die Summe der Dauern aller wartenden Songs wird angezeigt."></label><button class="pri" type="submit">Story ergänzen</button></form>
  <p class="small">Eure Stories werden nur in diesem Browser gespeichert.</p>`;
 }
