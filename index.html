@@ -602,17 +602,13 @@ const F_COPY=svgWrap('0 0 800 280',
  T('podcastHinzufuegen, hoerbuchHinzufuegen, … nur mit anderen Typnamen',382,265,'text-anchor="middle" fill="var(--hi)" font-weight="700"'),
  'Kopierter Code: Der Player kennt den ersten Song, die erste Podcastfolge und das erste Hörbuch. Song, Podcastfolge und Hoerbuch brauchen jeweils ein eigenes Attribut nachfolger. Im Player stehen die Methoden mehrfach mit anderen Typnamen.');
 
-const F_GEN=svgWrap('0 0 1110 425',
- box(10,10,400,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibVorderenSong() : Song','+ warteschlangeLeer() : boolean'])+
- box(640,40,190,'Song',['- titel : String','- interpret : String','- dauer : int'],[])+
- box(10,250,370,'Schlange',[],['+ istLeer() : boolean','+ hintenAnstellen(pInhalt : ContentType) : void','+ vorneEntfernen() : void','+ gibVorderen() : ContentType'],{tmpl:'ContentType : Song'})+
- box(570,250,420,'Knoten',['- inhalt : ContentType'],['+ Knoten(pInhalt : ContentType)','+ getInhalt() : ContentType','+ getNachfolger() : Knoten<ContentType>','+ setNachfolger(pNachfolger : Knoten<ContentType>) : void'],{tmpl:'ContentType : Song'})+
- arrow('410,80 640,80',[['- aktuell',418,72],['0..1',604,98]])+
- arrow('180,143 180,250',[['- warteschlange',188,190],['1',188,242]])+
- arrow('380,295 570,295',[['- erster',388,287],['0..1',532,313]])+
- arrow('380,340 570,340',[['- letzter',388,332],['0..1',532,358]])+
- arrow('920,379 920,405 720,405 720,379',[['- nachfolger',760,420],['0..1',726,398]]),
- 'Implementationsdiagramm mit generischer Schlange: Der Player kennt über warteschlange genau eine Schlange mit ContentType Song und über aktuell höchstens einen Song. Die Schlange kennt den ersten und den letzten Knoten. Jeder Knoten verpackt einen Inhalt und kennt seinen Nachfolger. Song kennt keinen Nachfolger mehr.');
+const F_GEN=svgWrap('0 0 790 300',
+ box(10,10,360,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibVorderenSong() : Song','+ warteschlangeLeer() : boolean'])+
+ box(520,50,120,'Queue',[],[],{tmpl:'ContentType : Song'})+
+ arrow('370,76 520,76',[['- warteschlange',378,68],['1',506,94]])+
+ box(480,170,250,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ getInterpret() : String'])+
+ T('Kein Pfeil von Queue zu Song: Der gestrichelte Kasten sagt,',10,190,'font-style="italic"')+T('welcher Typ in der Queue steht. Song kennt',10,208,'font-style="italic"')+T('keinen Nachfolger mehr.',10,226,'font-style="italic"'),
+ 'Implementationsdiagramm mit der Abiturklasse Queue: Player kennt über warteschlange genau eine Queue mit ContentType Song. Die Queue ist mit leeren Fächern gezeichnet. Song steht ohne Pfeil daneben und kennt keinen Nachfolger mehr.');
 
 const F_BIND=svgWrap('0 0 960 250',
  box(380,24,140,'Schlange',[],[],{tmpl:'ContentType'})+T('einmal geschrieben',450,96,'text-anchor="middle" font-style="italic" font-size="11"')+
@@ -761,8 +757,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  <h3>Drei Probleme</h3>
  <div class="cmp2"><div><b>1. Song ist schlecht wiederverwendbar</b><p>Das Attribut <code>nachfolger</code> gehört eigentlich zur Schlange, nicht zum Song. In anderen Zusammenhängen ist es überflüssig: in der Mediathek mit allen Songs, in einer Suchergebnisliste oder in einem Array. Wer Song dort benutzen will, schleppt ein Attribut mit, das keinen Sinn ergibt. Dasselbe gilt für Podcastfolge und Hörbuch.</p></div><div><b>2. Geringe Kohäsion</b><p>Eine Klasse sollte sich um <b>eine</b> Aufgabe kümmern. Song speichert aber nicht nur Titel, Interpret und Dauer, sondern über <code>nachfolger</code> auch seinen Platz in der Schlange. Auch der Player hat zwei Aufgaben: Er spielt ab und verwaltet die Verkettung. Folge: Derselbe Song kann nicht zweimal in der Warteschlange stehen, denn er hat nur einen Nachfolger. Reiht ihr Bahnsteig 7, Kassettenrekorder und noch einmal Bahnsteig 7 ein, zeigt Kassettenrekorder wieder auf Bahnsteig 7. Die Warteschlange wird nie mehr leer.</p></div><div><b>3. Kopierter Code</b><p>Für jeden Inhaltstyp braucht der Player ein eigenes Attribut und eigene, fast gleiche Methoden. Findet ihr einen Fehler, steckt er in jeder Kopie und muss überall einzeln korrigiert werden.</p></div></div>
  <h3>Die Lösung: eine generische Schlange</h3>
- <p>Die Verkettung kommt aus dem Player heraus in eine eigene Klasse <code>Schlange</code>. Sie wird nur einmal geschrieben. Ein <b>Knoten</b> verpackt den Inhalt und kennt den nächsten Knoten. Song und Podcastfolge müssen also keinen Nachfolger mehr kennen und kümmern sich nur noch um ihre eigenen Daten. Deshalb lassen sie sich auch in der Mediathek oder in einer Suche ohne Ballast verwenden. Statt eines festen Typs wie Song steht in der Schlange ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse. Hier ist schon eingesetzt, dass der Player in seiner Schlange Songs speichert: <code>ContentType : Song</code>. Song selbst kennt keinen Nachfolger mehr.</p>
- <div class="fig">${F_GEN}</div>
+ <p>Die Verkettung kommt aus dem Player heraus in eine eigene Klasse <code>Schlange</code>. Sie wird nur einmal geschrieben. Ein <b>Knoten</b> verpackt den Inhalt und kennt den nächsten Knoten. Song und Podcastfolge müssen also keinen Nachfolger mehr kennen und kümmern sich nur noch um ihre eigenen Daten. Deshalb lassen sie sich auch in der Mediathek oder in einer Suche ohne Ballast verwenden. Statt eines festen Typs wie Song steht in der Schlange ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse.</p>
  <p>Erst beim Erzeugen legt ihr fest, wofür der Platzhalter steht. Im Diagramm schreibt man dann zum Beispiel <code>ContentType : Song</code> in den gestrichelten Kasten:</p>
  <div class="fig">${F_BIND}</div>
  <pre><code>${hl('Schlange<Song> nurSongs = new Schlange<Song>();\nSchlange<Medium> warteschlange = new Schlange<Medium>();   // Songs und Podcasts\n\nSong s = nurSongs.gibVorderen();\nint d = warteschlange.gibVorderen().getDauer(); // jedes Medium hat eine Dauer')}</code></pre>
@@ -775,7 +770,9 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  <tr><td>Derselbe Song zweimal einreihen</td><td>geht nicht</td><td>geht</td></tr>
  </tbody></table>
  <h3>Von der generischen Schlange zur Abiturklasse Queue</h3>
- <p>Die Abiturklasse <code>Queue&lt;ContentType&gt;</code> ist genau so eine generische Schlange. Ihr müsst sie nicht selbst schreiben. Nur die Methoden heißen anders. Ordnet zu:</p>
+ <p>Die Abiturklasse <code>Queue&lt;ContentType&gt;</code> ist genau so eine generische Schlange. Ihr müsst sie nicht selbst schreiben. So sieht der Player damit aus. Er ist nur noch mit der Queue verbunden, nicht mehr direkt mit Song:</p>
+ <div class="fig">${F_GEN}</div>
+ <p>Nur die Methoden heißen anders als in eurer Schlange aus BlueJ Stufe 2. Ordnet zu:</p>
  %EX:g8%
  ${DSOV('queue')}`,
  merk:[
