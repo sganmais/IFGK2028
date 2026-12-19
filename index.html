@@ -452,7 +452,7 @@ details.acc>summary h2{margin:12px 0}
 #nmdock .dockhead button{background:transparent;color:#e6e0e9;border:0;font-size:18px;min-height:40px;min-width:40px;border-radius:20px}
 #nmdock .dockbody{overflow-y:auto;flex:1;padding:0 4px 4px}
 #nmdock .phone{max-width:none;box-shadow:none;border-radius:28px}
-@media(min-width:1101px){body.docked .wrap{margin-left:max(0px,calc((100vw - 460px - var(--wrapw))/2));max-width:calc(100vw - 460px)}}
+@media(min-width:1101px){body.docked .wrap{margin-left:max(0px,calc((100vw - 460px - var(--wrapw))/2));max-width:min(var(--wrapw),calc(100vw - 460px))}}
 @media(max-width:1100px){#nmdock{left:0;right:0;bottom:0;top:auto;height:56vh;width:auto;border-radius:28px 28px 0 0}body.docked main{padding-bottom:58vh}}
 .nmopen{margin:0 0 8px;border-radius:18px;font-weight:700}
 .ex .nmopen{display:inline-flex;min-height:36px;padding:4px 12px;margin:0 8px 6px 0;font-size:14px;background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -460,7 +460,7 @@ body.docked .ex .nmopen{display:none}
 
 /* Breite Monitore (z. B. WQHD) */
 @media(min-width:1700px){:root{--wrapw:1640px}.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}.body.wide>div:first-child{max-width:1240px}.cmp2.cmpv{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:2300px){:root{--wrapw:2140px}.exgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+@media(min-width:2300px){:root{--wrapw:1720px}.body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}body.docked #nmdock{right:calc((100vw - 460px - var(--wrapw))/2 + 16px)}}
 </style>
 </head>
 <body>
