@@ -253,6 +253,7 @@ details.cyc .mods{margin:6px 0 12px}
 .pslot{min-height:56px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;cursor:pointer}.pslot+.pslot{border-top:1.5px solid var(--ink)}
 .pslot.tgt{background:color-mix(in srgb,var(--brand) 8%,transparent)}.pslot.over{background:color-mix(in srgb,var(--brand) 20%,transparent)}
 .psl{width:100%;font-size:12px;color:var(--mut)}
+.dsov{margin:18px 0}.dsov table{width:100%;font-size:14px}.dsov tr.hl td{background:color-mix(in srgb,var(--mF) 14%,transparent)}.dsnow{font-size:11px;font-weight:700;color:#fff;background:var(--mF);border-radius:999px;padding:1px 7px;margin-left:4px}
 .editor{border:2px solid var(--mK);border-radius:14px;padding:14px 16px;margin:0 0 22px}
 .edcls{display:grid;gap:12px}.edbox{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
 .edn{font-family:Sora,sans-serif;font-weight:700;text-align:center;padding:8px;border-bottom:1.5px solid var(--ink)}
@@ -660,6 +661,11 @@ const FIGS={};
 /* ---------- Inhalte ---------- */
 const S=[];
 
+function DSOV(h){const R=[['array','Array','statisch: die Länge steht beim Erzeugen fest','wahlfrei über den Index, z. B. <code>a[3]</code>','–','aus der EF bekannt'],
+ ['queue','Queue','dynamisch: wächst und schrumpft','nur vorne lesen und entfernen, hinten anstellen','FIFO: first in, first out','„Als Nächstes“'],
+ ['stack','Stack','dynamisch: wächst und schrumpft','nur oben lesen, auflegen und entfernen','LIFO: last in, first out','„Zurück“-Verlauf'],
+ ['list','List','dynamisch: wächst und schrumpft','wahlfrei über das aktuelle Element (toFirst, next, …), überall einfügen und entfernen','beliebige Reihenfolge','Playlist']];
+ return `<div class="dsov"><h3>Lineare Datenstrukturen im Überblick</h3><div class="scroll"><table><thead><tr><th>Datenstruktur</th><th>Größe</th><th>Zugriff</th><th>Prinzip</th><th>in SoundQ</th></tr></thead><tbody>${R.map(r=>`<tr class="${r[0]===h?'hl':''}"><td><b>${r[1]}</b>${r[0]===h?' <span class="dsnow">hier</span>':''}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div><p class="small">Queue, Stack und List sind generische Abiturklassen. Ihr legt beim Erzeugen fest, welchen Inhaltstyp sie speichern, z. B. <code>Stack&lt;Song&gt;</code>.</p></div>`}
 S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Den Player erkunden',
  short:'Beobachten: Was merkt sich SoundQ, und wie?',
  lead:'Bevor wir programmieren, schauen wir dem fertigen Player bei der Arbeit zu. Öffne ihn, drück die Tasten und beobachte genau.',
@@ -799,7 +805,8 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  <tr><td><code>hintenAnstellen(p)</code></td><td><code>enqueue(pContent)</code></td></tr>
  <tr><td><code>vorneEntfernen()</code></td><td><code>dequeue()</code></td></tr>
  <tr><td><code>gibVorderen()</code></td><td><code>front()</code></td></tr>
- <tr><td><code>istLeer()</code></td><td><code>isEmpty()</code></td></tr></tbody></table>`,
+ <tr><td><code>istLeer()</code></td><td><code>isEmpty()</code></td></tr></tbody></table>
+ ${DSOV('queue')}`,
  merk:[
   ['Nachteile ohne Generizität','<b>Kopieren:</b> Der Code ist nicht wiederverwendbar. Jede Kopie muss einzeln gepflegt werden, ein Fehler steckt in allen Kopien. <b>Object:</b> Beim Herausholen braucht man Casts. Ein falscher Typ fällt erst beim Ausführen auf (<code>ClassCastException</code>), nicht schon beim Übersetzen.'],
   ['Generische Klasse','Eine generische Klasse hat einen <b>Typparameter</b>, z. B. <code>&lt;ContentType&gt;</code>. Er ist ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird: <code>new Schlange&lt;Song&gt;()</code>. Vorteile: <b>wiederverwendbar</b> (nur einmal geschrieben), <b>typsicher</b> (nur der festgelegte Typ passt hinein), <b>vom Compiler geprüft</b> (Fehler schon beim Übersetzen).'],
@@ -811,12 +818,19 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
   'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> ohne Casts schreiben.',
   'Stufe 2, Aufgabe 3: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
   code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
- ex:[]});
+ ex:[
+  {id:'f1d',type:'match',title:'Datenstrukturen einordnen',prompt:'Welche Datenstruktur passt zur Beschreibung? Nutzt die Tabelle oben.',
+   choices:['Array','Queue','Stack','List'],
+   items:[['Die Größe steht beim Erzeugen fest.',0,'Ein Array ist statisch. Seine Länge lässt sich nicht mehr ändern.'],['Wer zuerst kommt, ist zuerst wieder draußen.',1,'FIFO, das ist die Queue.'],['Was zuletzt hineinkommt, kommt zuerst wieder heraus.',2,'LIFO, das ist der Stack.'],['Man kann an jeder Stelle einfügen und entfernen.',3,'Die List erlaubt das über das aktuelle Element.']]},
+  {id:'g8',type:'match',title:'Eure Schlange und die Abiturklasse',prompt:'Welche Methode der Abiturklasse <code>Queue</code> macht dasselbe wie eure Methode?',
+   choices:['enqueue','dequeue','front','isEmpty'],
+   items:[['<code>hintenAnstellen(p)</code>',0,'enqueue stellt hinten an.'],['<code>vorneEntfernen()</code>',1,'dequeue entfernt vorne.'],['<code>gibVorderen()</code>',2,'front liefert den vorderen Inhalt.'],['<code>istLeer()</code>',3,'isEmpty prüft, ob die Schlange leer ist.']]}
+ ]});
 
 S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit generischen Klassen und der Queue üben',k:'queue',
  short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
  lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
- html:`<p class="small">Die ersten Übungen unten wiederholen generische Klassen aus F1. Danach geht es um die Queue.</p>
+ html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1. Danach geht es um die Queue.</p>
  <p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
  <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
  <tr><td><code>Queue()</code></td><td>erzeugt eine leere Schlange</td></tr>
@@ -894,9 +908,6 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
     ['Ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird.',true,'Richtig. Bei <code>new Schlange&lt;Song&gt;()</code> steht ContentType für Song.'],
     ['Ein anderes Wort für Object.',false,'Nein. Bei Object geht alles hinein, bei ContentType nur der festgelegte Typ.']
    ]},
-  {id:'g8',type:'match',title:'Eure Schlange und die Abiturklasse',prompt:'Welche Methode der Abiturklasse <code>Queue</code> macht dasselbe wie eure Methode?',
-   choices:['enqueue','dequeue','front','isEmpty'],
-   items:[['<code>hintenAnstellen(p)</code>',0,'enqueue stellt hinten an.'],['<code>vorneEntfernen()</code>',1,'dequeue entfernt vorne.'],['<code>gibVorderen()</code>',2,'front liefert den vorderen Inhalt.'],['<code>istLeer()</code>',3,'isEmpty prüft, ob die Schlange leer ist.']]},
   {id:'q1',type:'predict',kind:'queue',title:'Zustand vorhersagen 1',prompt:'Die Schlange <code>warteschlange</code> ist am Anfang leer. Wie sieht sie nach diesen Aufrufen aus?',init:{items:[],cur:-1},ops:['enqueue neonlicht','enqueue otto','enqueue morgenrot','dequeue','enqueue bahnsteig']},
   {id:'q2',type:'predict',kind:'queue',title:'Zustand vorhersagen 2',prompt:'Achtung, hier wird auch eine leere Schlange bearbeitet.',init:{items:[],cur:-1},ops:['enqueue neonlicht','dequeue','dequeue','enqueue otto','enqueue rekorder','dequeue','enqueue relief','enqueue neonlicht']},
   {id:'q3',type:'mc',title:'Was liefert front()?',prompt:'<code>warteschlange</code> ist leer. Dann: <code>enqueue(neonlicht); enqueue(otto); dequeue();</code><br>Was liefert jetzt <code>warteschlange.front()</code>?',
@@ -912,14 +923,15 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
 S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'Plan auf die Queue umstellen',
  short:'Implementationsdiagramm auf die Abiturklasse Queue umstellen',
  lead:'Ihr kennt jetzt die generische Klasse Queue. Damit wird euer Plan aus K2 viel kürzer: Die eigene SongSchlange braucht ihr nicht mehr, und Song muss seinen Nachfolger nicht mehr selbst kennen.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Nehmt euer Implementationsdiagramm aus K2 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Nehmt euer Implementationsdiagramm aus K2 und stellt es im Editor unten auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
  <ol>
  <li><b>Streichen.</b> Welche Klassen hat die Abiturklasse schon eingebaut? Sie fallen aus eurem Diagramm heraus.</li>
  <li><b>Ersetzen.</b> Der Pfeil <code>- warteschlange</code> zeigt jetzt auf die Klasse <code>Queue</code>. Daran kommt der gestrichelte Kasten <code>ContentType : Song</code>.</li>
  <li><b>Umbenennen.</b> Schreibt neben eure Player-Methoden, welche Queue-Methode sie jetzt benutzen.</li>
  <li><b>Prüfen.</b> Geht die Checkliste unten durch. Was bleibt gleich?</li>
  </ol></div>
- <p>Vorher, mit eigener Schlange (K2):</p><div class="fig">${F_SCHL}</div>`,
+ <p>Vorher, mit eigener Schlange (K2):</p><div class="fig">${F_SCHL}</div>
+ %EDITOR:k3%`,
  review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K2.','Ihr nennt zwei Vorteile gegenüber K2 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
  <p class="small">SongSchlange ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
  merk:[['Generische Klasse im Diagramm','Eine Abiturklasse wie Queue zeichnet man als Kasten mit leeren Fächern. Der gestrichelte Kasten oben rechts sagt, welcher Typ eingesetzt ist, z. B. „ContentType : Song“. Zum Inhaltstyp wird kein Pfeil gezeichnet.']],
@@ -1012,7 +1024,8 @@ S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klas
  <tr><td>hinzufügen</td><td><code>enqueue</code> (hinten)</td><td><code>push</code> (oben)</td></tr>
  <tr><td>entfernen</td><td><code>dequeue</code> (vorne)</td><td><code>pop</code> (oben)</td></tr>
  <tr><td>ansehen</td><td><code>front</code></td><td><code>top</code></td></tr>
- </tbody></table>`,
+ </tbody></table>
+ ${DSOV('stack')}`,
  merk:[
   ['LIFO','Bei einem Stapel (Stack) wird oben aufgelegt und oben entfernt. Was zuletzt hineinkommt, kommt zuerst wieder heraus.']
  ],
@@ -1020,7 +1033,11 @@ S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klas
   'Schritt 0: <code>Stack.java</code> aus dem Ordner Abiturklassen einbinden, genau wie Queue (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen).',
   'Die Dokumentation von Stack lesen und Stack im Codepad ausprobieren. In I2 bekommt der <code>Player</code> einen Verlauf.'],
   code:'Stack<Song> st = new Stack<Song>();\nst.push(new Song("Neonlicht", "Die Kassetten", 215));\nst.push(new Song("Otto", "Rentner Rockband", 182));\nst.top().getTitel()   // liefert "Otto"'},
- ex:[]});
+ ex:[
+  {id:'f2m',type:'match',title:'Methoden des Stacks',prompt:'Welche Methode der Abiturklasse <code>Stack</code> passt zur Beschreibung?',
+   choices:['push','pop','top','isEmpty'],
+   items:[['legt ein Objekt oben auf den Stapel',0,'push legt oben auf.'],['entfernt das oberste Objekt und liefert nichts zurück',1,'pop ist void.'],['liefert das oberste Objekt, ohne es zu entfernen',2,'top schaut nur nach.'],['prüft, ob der Stapel leer ist',3,'isEmpty liefert true oder false.']]}
+ ]});
 
 
 S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit der Klasse Stack üben',k:'stack',
@@ -1122,7 +1139,8 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Kla
  <tr><td>einfügen</td><td><code>append(p)</code> hinten anhängen, <code>insert(p)</code> vor dem aktuellen einfügen, <code>concat(pList)</code> ganze Liste anhängen</td></tr>
  <tr><td>löschen</td><td><code>remove()</code> löscht das aktuelle Element</td></tr>
  </tbody></table>
- <p>Nach dem Erzeugen gibt es kein aktuelles Element. Erst <code>toFirst()</code> oder <code>toLast()</code> setzt die Markierung. Ruft man <code>next()</code> auf dem letzten Element auf, gibt es danach kein aktuelles Element mehr, und <code>hasAccess()</code> liefert false. Das ist kein Fehler, sondern das Ende eines Durchlaufs.</p>`,
+ <p>Nach dem Erzeugen gibt es kein aktuelles Element. Erst <code>toFirst()</code> oder <code>toLast()</code> setzt die Markierung. Ruft man <code>next()</code> auf dem letzten Element auf, gibt es danach kein aktuelles Element mehr, und <code>hasAccess()</code> liefert false. Das ist kein Fehler, sondern das Ende eines Durchlaufs.</p>
+ ${DSOV('list')}`,
  merk:[
   ['Durchlauf-Muster','<pre><code>'+hl('songs.toFirst();\nwhile (songs.hasAccess()) {\n    Song s = songs.getContent();\n    // etwas mit s machen\n    songs.next();\n}')+'</code></pre>']
  ],
@@ -1130,7 +1148,11 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Kla
   'Schritt 0: <code>List.java</code> aus dem Ordner Abiturklassen einbinden (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen). List im Codepad ausprobieren.',
   'Die Methoden der Playlist programmiert ihr in I3.'],
   code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public void songHinzufuegen(Song pSong) {\n        songs.append(pSong);\n    }\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n}'},
- ex:[]});
+ ex:[
+  {id:'f3m',type:'match',title:'Methoden der List',prompt:'Welche Methode der Abiturklasse <code>List</code> passt zur Beschreibung?',
+   choices:['toFirst','next','hasAccess','getContent','insert','append','remove'],
+   items:[['macht das erste Element zum aktuellen Element',0,'toFirst setzt die Markierung an den Anfang.'],['macht das nächste Element zum aktuellen Element',1,'next geht einen Schritt weiter.'],['prüft, ob es ein aktuelles Element gibt',2,'hasAccess liefert false, wenn der Durchlauf zu Ende ist.'],['liefert den Inhalt des aktuellen Elements',3,'getContent liest, ohne etwas zu ändern.'],['fügt ein neues Objekt vor dem aktuellen Element ein',4,'insert fügt vor dem aktuellen Element ein.'],['hängt ein neues Objekt hinten an',5,'append hängt ans Ende.'],['entfernt das aktuelle Element',6,'remove löscht das aktuelle Element. Danach ist sein Nachfolger aktuell.']]}
+ ]});
 
 S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfügen und Löschen üben',k:'list',
  short:'append, insert und remove sicher benutzen',
@@ -1673,15 +1695,17 @@ const ED_SONG=()=>[EDA('titel','String'),EDA('interpret','String'),EDA('dauer','
 const ED_K4P=()=>[EDC(''),EDM('songHinzufuegen','pSong : Song','void'),EDM('naechsterSong','','Song')];
 const EDCFG={
  k2:{key:'soundq-impl-v1',cls:['Player','SongSchlange','Song'],gens:[],start:()=>({cls:{Player:[],SongSchlange:[],Song:[]},gen:{},rel:[]})},
+ k3:{key:'soundq-impl-k3-v1',cls:['Player','SongSchlange','Song'],gens:['Queue','Stack','List'],del:['SongSchlange'],pre:'Die Musterlösung aus K2 ist schon eingetragen. Stellt sie auf die Abiturklasse Queue um.',
+  start:()=>({cls:{Player:ED_K4P(),SongSchlange:[EDC(''),EDM('istLeer','','boolean'),EDM('hintenAnstellen','pSong : Song','void'),EDM('vorneEntfernen','','void'),EDM('gibVorderen','','Song')],Song:[...ED_SONG(),EDM('getNachfolger','','Song'),EDM('setNachfolger','pNachfolger : Song','void')]},gen:{},rel:[{f:'Player',z:'SongSchlange',n:'- warteschlange',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'},{f:'SongSchlange',z:'Song',n:'- erster',m:'0..1'},{f:'SongSchlange',z:'Song',n:'- letzter',m:'0..1'},{f:'Song',z:'Song',n:'- nachfolger',m:'0..1'}]})},
  k4:{key:'soundq-impl-k4-v1',cls:['Player','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K3 ist schon eingetragen. Ergänzt, was für den Verlauf neu dazukommt.',
   start:()=>({cls:{Player:ED_K4P(),Song:ED_SONG()},gen:{Queue:'Song'},rel:[{f:'Player',z:'Queue',n:'- warteschlange',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'}]})},
  k5:{key:'soundq-impl-k5-v1',cls:['Player','Playlist','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K4 ist schon eingetragen, dazu eine leere Klasse Playlist. Ergänzt die Playlist und alles, was sie braucht.',
   start:()=>({cls:{Player:[...ED_K4P(),EDM('abspielen','pSong : Song','void'),EDM('zurueck','','Song')],Playlist:[],Song:ED_SONG()},gen:{Queue:'Song',Stack:'Song'},rel:[{f:'Player',z:'Queue',n:'- warteschlange',m:'1'},{f:'Player',z:'Stack',n:'- verlauf',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'}]})}};
 const EDS={};
-const edGet=e=>{if(!EDS[e]){let d=null;try{d=JSON.parse(localStorage.getItem(EDCFG[e].key)||'null')}catch(_){}d=d||EDCFG[e].start();d.gen=d.gen||{};d.rel=d.rel||[];EDCFG[e].cls.forEach(c=>{d.cls[c]=d.cls[c]||[]});EDS[e]=d}return EDS[e]};
+const edGet=e=>{if(!EDS[e]){let d=null;try{d=JSON.parse(localStorage.getItem(EDCFG[e].key)||'null')}catch(_){}d=d||EDCFG[e].start();d.gen=d.gen||{};d.rel=d.rel||[];EDS[e]=d}return EDS[e]};
 const edSave=e=>localStorage.setItem(EDCFG[e].key,JSON.stringify(EDS[e]));
 function editorHTML(e){
- const C=EDCFG[e],D=edGet(e),G=C.gens.filter(g=>g in D.gen),ALL=[...C.cls,...G];
+ const C=EDCFG[e],D=edGet(e),G=C.gens.filter(g=>g in D.gen),CL=C.cls.filter(c=>D.cls[c]),ALL=[...CL,...G];
  const inp=(key,val,ph,w)=>`<input class="edin" style="width:${Math.max(w,(val||'').length+2)}ch" data-ed="${e}|${key}" value="${esc(val||'')}" placeholder="${ph}" aria-label="${ph}">`;
  const row=(c,m,i)=>{const k=`${c}|${i}`;const vis=`<button class="edvis" data-a="edvis" data-v="${e}|${k}" title="Klick wechselt private (-) und public (+)" aria-label="Sichtbarkeit ${m.v==='-'?'private':'public'}, wechseln">${m.v}</button>`;const del=`<button class="eddel" data-a="eddel" data-v="${e}|${k}" aria-label="Zeile löschen">✕</button>`;
   if(m.k==='a') return `<div class="edrow">${vis}${inp(k+'|n',m.n,'name',10)}<span>:</span>${inp(k+'|t',m.t,'Typ',8)}${del}</div>`;
@@ -1689,10 +1713,10 @@ function editorHTML(e){
   return `<div class="edrow">${vis}${inp(k+'|n',m.n,'name',12)}<span>(</span>${inp(k+'|p',m.p,'pName : Typ',14)}<span>) :</span>${inp(k+'|t',m.t,'Typ / void',8)}${del}</div>`};
  const box=c=>{const L=D.cls[c]||[];const A=L.map((m,i)=>[m,i]).filter(([m])=>m.k==='a'),M=L.map((m,i)=>[m,i]).filter(([m])=>m.k!=='a');
   return `<div class="edbox"><div class="edn">${c}</div><div class="edsec">${A.map(([m,i])=>row(c,m,i)).join('')||'<span class="edph">keine Attribute</span>'}</div><div class="edsec">${M.map(([m,i])=>row(c,m,i)).join('')||'<span class="edph">keine Methoden</span>'}</div>
-  <div class="edadd"><button data-a="edadd" data-v="${e}|${c}|a">+ Attribut</button><button data-a="edadd" data-v="${e}|${c}|c">+ Konstruktor</button><button data-a="edadd" data-v="${e}|${c}|m">+ Methode</button></div></div>`};
+  <div class="edadd"><button data-a="edadd" data-v="${e}|${c}|a">+ Attribut</button><button data-a="edadd" data-v="${e}|${c}|c">+ Konstruktor</button><button data-a="edadd" data-v="${e}|${c}|m">+ Methode</button>${(C.del||[]).includes(c)?`<button class="eddel" data-a="edcdel" data-v="${e}|${c}">✕ ${c} entfernen</button>`:''}</div></div>`};
  const gbox=g=>`<div class="edbox edgen"><div class="edn">${g}<span class="edct">ContentType : ${inp('_gen|'+g+'|x',D.gen[g],'Typ',7)}</span></div><div class="edsec"><span class="edph">bleibt leer</span></div><div class="edsec"><span class="edph">bleibt leer</span></div><div class="edadd"><button class="eddel" data-a="edgdel" data-v="${e}|${g}">✕ ${g} entfernen</button></div></div>`;
  const free=C.gens.filter(g=>!(g in D.gen));
- return `<div class="editor"><h3>Euer Implementationsdiagramm</h3>${C.pre?`<p class="small"><b>${C.pre}</b></p>`:''}<p class="small">Fügt Zeilen hinzu und füllt sie aus. Ein Klick auf - oder + wechselt die Sichtbarkeit. Alles wird in diesem Browser gespeichert.</p><div class="edcls">${C.cls.map(box).join('')}${G.map(gbox).join('')}</div>
+ return `<div class="editor"><h3>Euer Implementationsdiagramm</h3>${C.pre?`<p class="small"><b>${C.pre}</b></p>`:''}<p class="small">Fügt Zeilen hinzu und füllt sie aus. Ein Klick auf - oder + wechselt die Sichtbarkeit. Alles wird in diesem Browser gespeichert.</p><div class="edcls">${CL.map(box).join('')}${G.map(gbox).join('')}</div>
  ${free.length?`<div class="edadd"><span class="small">Abiturklasse dazunehmen:</span>${free.map(g=>`<button data-a="edgadd" data-v="${e}|${g}">+ ${g}</button>`).join('')}</div>`:''}
   <h4>Pfeile (Referenzen auf Objekte)</h4>${D.rel.map((r,i)=>`<div class="edrow"><select data-ed="${e}|_rel|${i}|f" aria-label="von">${ALL.map(c=>`<option ${r.f===c?'selected':''}>${c}</option>`).join('')}</select><span>→</span><select data-ed="${e}|_rel|${i}|z" aria-label="nach">${ALL.map(c=>`<option ${r.z===c?'selected':''}>${c}</option>`).join('')}</select>${inp('_rel|'+i+'|n',r.n,'- name',12)}${inp('_rel|'+i+'|m',r.m,'0..1',5)}<button class="eddel" data-a="eddel" data-v="${e}|_rel|${i}" aria-label="Pfeil löschen">✕</button></div>`).join('')||'<p class="edph">Noch keine Pfeile.</p>'}
   <div class="edadd"><button data-a="edrel" data-v="${e}">+ Pfeil</button><button data-a="edreset" data-v="${e}">${C.pre?'Zurück zum Anfang':'Alles leeren'}</button></div></div>`;
@@ -1766,9 +1790,10 @@ document.addEventListener('click',ev=>{
   if(a==='edadd'){const k=P[2];D.cls[P[1]].push({k,v:k==='a'?'-':'+',n:'',t:'',p:''})}
   else if(a==='edvis'){const m=D.cls[P[1]][+P[2]];m.v=m.v==='-'?'+':'-'}
   else if(a==='eddel'){(P[1]==='_rel'?D.rel:D.cls[P[1]]).splice(+P[2],1)}
-  else if(a==='edrel'){D.rel.push({f:'Player',z:EDCFG[e].cls[EDCFG[e].cls.length-1],n:'',m:''})}
+  else if(a==='edrel'){D.rel.push({f:'Player',z:'Song',n:'',m:''})}
   else if(a==='edgadd'){D.gen[P[1]]=''}
   else if(a==='edgdel'){delete D.gen[P[1]];D.rel=D.rel.filter(r=>r.f!==P[1]&&r.z!==P[1])}
+  else if(a==='edcdel'){delete D.cls[P[1]];D.rel=D.rel.filter(r=>r.f!==P[1]&&r.z!==P[1])}
   else if(a==='edreset'){EDS[e]=EDCFG[e].start()}
   edSave(e);rerender();return}
  if(a==='stdel'){MYST.splice(+v,1);localStorage.setItem('soundq-stories-v1',JSON.stringify(MYST));rerender();return}
