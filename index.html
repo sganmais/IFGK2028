@@ -496,35 +496,30 @@ const T=(t,x,y,extra='')=>`<text x="${x}" y="${y}" ${extra}>${esc(t)}</text>`;
 const F_SCHL=svgWrap('0 0 850 430',
  box(10,10,300,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song'])+
  box(440,10,330,'SongSchlange',[],['+ SongSchlange()','+ istLeer() : boolean','+ hintenAnstellen(pSong : Song) : void','+ vorneEntfernen() : void','+ gibVorderen() : Song'])+
- box(440,250,400,'SongKnoten',[],['+ SongKnoten(pInhalt : Song)','+ getInhalt() : Song','+ getNachfolger() : SongKnoten','+ setNachfolger(pNachfolger : SongKnoten) : void'])+
- box(10,250,260,'Song',['- interpret : String'],['+ getInterpret() : String'])+
+ box(440,250,400,'Song',['- interpret : String'],['+ getInterpret() : String','+ getNachfolger() : Song','+ setNachfolger(pNachfolger : Song) : void'])+
  arrow('310,50 440,50',[['- alsNaechstes',318,42],['1',426,68]])+
  arrow('520,143 520,250',[['- erster',528,190],['0..1',528,242]])+
  arrow('690,143 690,250',[['- letzter',698,190],['0..1',698,242]])+
- arrow('440,300 270,300',[['- inhalt',350,292],['1',276,318]])+
- arrow('60,109 60,250',[['- aktuell',68,170],['0..1',68,242]])+
- arrow('790,366 790,402 610,402 610,366',[['- nachfolger',690,420],['0..1',616,386]]),
- 'Implementationsdiagramm mit eigener Schlange: Player kennt genau eine SongSchlange (alsNaechstes) und höchstens einen Song (aktuell). SongSchlange kennt den ersten und den letzten SongKnoten. Jeder SongKnoten kennt einen Song und höchstens einen Nachfolger.');
+ arrow('60,109 60,300 440,300',[['- aktuell',68,200],['0..1',404,292]])+
+ arrow('790,362 790,402 610,402 610,362',[['- nachfolger',690,420],['0..1',616,382]]),
+ 'Implementationsdiagramm mit eigener Schlange: Player kennt genau eine SongSchlange (alsNaechstes) und höchstens einen Song (aktuell). SongSchlange kennt den ersten und den letzten Song. Jeder Song kennt selbst höchstens einen Nachfolger.');
 
-const F_SKETTE=svgWrap('0 0 820 165',
+const F_SKETTE=svgWrap('0 0 860 100',
  obj(10,30,140,'alsNaechstes','SongSchlange')+
- obj(230,30,120,'k1','SongKnoten')+obj(430,30,120,'k2','SongKnoten')+obj(630,30,120,'k3','SongKnoten')+
- line('150,53 230,53')+T('erster',158,45,'font-size="11"')+
- line('350,53 430,53')+T('nachfolger',358,45,'font-size="11"')+
- line('550,53 630,53')+T('nachfolger',558,45,'font-size="11"')+
- line('750,53 782,53')+T('null',786,57,'font-weight="700"')+
- line('80,30 80,14 690,14 690,30')+T('letzter',360,10,'font-size="11"')+
- line('290,76 290,120')+line('490,76 490,120')+line('690,76 690,120')+
- T('inhalt',296,102,'font-size="11"')+
- song(220,120,140,'bahnsteig')+song(420,120,140,'rekorder')+song(620,120,140,'neonlicht'),
- 'Objektdiagramm: Die SongSchlange alsNaechstes zeigt mit erster auf den Knoten mit Bahnsteig 7 und mit letzter auf den Knoten mit Neonlicht. Dazwischen liegt Kassettenrekorder. Der letzte Knoten hat keinen Nachfolger (null).');
+ song(210,37,130,'bahnsteig')+song(430,37,130,'rekorder')+song(650,37,130,'neonlicht')+
+ line('150,53 210,53')+T('erster',156,45,'font-size="11"')+
+ line('340,53 430,53')+T('nachfolger',350,45,'font-size="11"')+
+ line('560,53 650,53')+T('nachfolger',570,45,'font-size="11"')+
+ line('780,53 810,53')+T('null',814,57,'font-weight="700"')+
+ line('80,30 80,14 715,14 715,37')+T('letzter',380,10,'font-size="11"'),
+ 'Objektdiagramm: Die SongSchlange alsNaechstes zeigt mit erster auf den Song Bahnsteig 7 und mit letzter auf Neonlicht. Bahnsteig 7 kennt als Nachfolger Kassettenrekorder, dieser kennt Neonlicht. Neonlicht hat keinen Nachfolger (null).');
 
-const col=(x,a,b,c,op)=>`<g opacity="${op}">`+box(x,20,210,a,[],[],{compact:1})+box(x,110,210,b,[],[],{compact:1})+box(x,200,210,c,[],[],{compact:1})+arrow(`${x+105},48 ${x+105},110`,[['- erster',x+112,84]])+arrow(`${x+105},138 ${x+105},200`,[['- inhalt',x+112,174]])+`</g>`;
+const col=(x,a,b,op)=>`<g opacity="${op}">`+box(x,20,210,a,[],[],{compact:1})+box(x,130,210,b,[],[],{compact:1})+arrow(`${x+105},48 ${x+105},130`,[['- erster',x+112,94]])+arrow(`${x+170},158 ${x+170},188 ${x+60},188 ${x+60},158`,[['- nachfolger',x+66,206]])+`</g>`;
 const F_COPY=svgWrap('0 0 760 260',
- col(10,'SongSchlange','SongKnoten','Song',1)+col(275,'PodcastSchlange','PodcastKnoten','Podcastfolge',1)+col(540,'HoerbuchSchlange','HoerbuchKnoten','Hoerbuch',.35)+
- `<text x="252" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="var(--hi)">=</text><text x="517" y="128" text-anchor="middle" font-size="26" font-weight="700" fill="var(--hi)">=</text>`+
- T('gleicher Code, nur andere Typnamen',382,252,'text-anchor="middle" fill="var(--hi)" font-weight="700"'),
- 'Drei kopierte Schlangen nebeneinander: SongSchlange, PodcastSchlange und HoerbuchSchlange mit je eigener Knotenklasse. Der Aufbau ist jedes Mal gleich.');
+ col(10,'SongSchlange','Song',1)+col(275,'PodcastSchlange','Podcastfolge',1)+col(540,'HoerbuchSchlange','Hoerbuch',.35)+
+ `<text x="252" y="100" text-anchor="middle" font-size="26" font-weight="700" fill="var(--hi)">=</text><text x="517" y="100" text-anchor="middle" font-size="26" font-weight="700" fill="var(--hi)">=</text>`+
+ T('gleicher Code, nur andere Typnamen',382,250,'text-anchor="middle" fill="var(--hi)" font-weight="700"'),
+ 'Drei kopierte Schlangen nebeneinander: SongSchlange, PodcastSchlange und HoerbuchSchlange. Song, Podcastfolge und Hoerbuch brauchen jeweils ein eigenes Attribut nachfolger. Der Aufbau ist jedes Mal gleich.');
 
 const F_OBJECT=svgWrap('0 0 880 320',
  box(10,20,320,'ObjektSchlange',[],['+ hintenAnstellen(pObjekt : Object) : void','+ gibVorderen() : Object'])+
@@ -629,24 +624,24 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Den Pl
  lead:'Ihr habt beobachtet, was der Player können muss. Jetzt plant eure Gruppe, wie er aufgebaut ist. Die Warteschlange baut ihr dabei selbst als verkettete Struktur, wie ihr es von eurer verketteten Liste kennt.',
  html:`<p><b>Euer Auftrag als Gruppe:</b> Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Geht in fünf Schritten vor. Die Übungen unten helfen euch bei jedem Schritt.</p>
  <ol>
- <li><b>Klassen finden.</b> Welche Dinge kommen vor? Tipp: der Player, die Songs, die Warteschlange und ihre Knoten.</li>
+ <li><b>Klassen finden.</b> Welche Dinge kommen vor? Tipp: der Player, die Songs und die Warteschlange.</li>
  <li><b>Was merkt sich der Player?</b> Den Song, der gerade läuft, und die Warteschlange.</li>
- <li><b>Was merkt sich die Schlange?</b> Wo vorne ist und wo hinten ist. Jeder Knoten merkt sich seinen Song und seinen Nachfolger.</li>
+ <li><b>Was merkt sich die Schlange?</b> Wo vorne ist und wo hinten ist, also den ersten und den letzten Song. Jeder Song merkt sich selbst seinen Nachfolger, so wie bei eurer verketteten Liste.</li>
  <li><b>Was kann die Schlange?</b> Denkt an eure Beobachtungen aus E1: hinten anstellen, vorne nachsehen, vorne entfernen und prüfen, ob sie leer ist.</li>
  <li><b>Beziehungen eintragen.</b> Referenzen auf Objekte zeichnet ihr als Pfeil mit Namen und Multiplizität, wie im Lehrbuch.</li>
  </ol>
  <p>So sieht eine Schlange mit drei Songs im Speicher aus. Das Objektdiagramm hilft beim Planen:</p>
  <div class="fig">${F_SKETTE}</div>
  <details class="teach"><summary>Musterlösung anzeigen (erst nach eurem eigenen Entwurf)</summary><div class="fig">${F_SCHL}</div>
- <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Knoten (vorne und hinten), eine Referenz von Knoten zu Knoten und eine vom Knoten zum Song.</p></details>`,
+ <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Songs (vorne und hinten) und eine Referenz von Song zu Song (nachfolger).</p></details>`,
  merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
  bluej:{proj:'Noch kein Code',steps:['In K1 wird nur geplant, auf Papier oder am Whiteboard.','In F1 findet ihr euren Entwurf als fertiges Projekt wieder (Stufe 1 „Eigene Schlange“).'],code:''},
  ex:[
   {id:'p1',type:'match',title:'Klasse, Attribut oder Methode?',prompt:'Sortiert die Begriffe aus eurer Planung.',
    choices:['Klasse','Attribut','Methode'],
    items:[
-    ['Player',0,'Player ist eine Klasse.'],['SongKnoten',0,'Für jeden Song in der Schlange gibt es ein Knoten-Objekt.'],
-    ['aktuell',1,'Der Player merkt sich den Song, der gerade läuft.'],['erster',1,'Die Schlange merkt sich den vorderen Knoten.'],['nachfolger',1,'Jeder Knoten merkt sich den nächsten Knoten.'],
+    ['Player',0,'Player ist eine Klasse.'],['Song',0,'Song ist eine Klasse. Ein Song merkt sich auch seinen Nachfolger.'],
+    ['aktuell',1,'Der Player merkt sich den Song, der gerade läuft.'],['erster',1,'Die Schlange merkt sich den vorderen Song.'],['nachfolger',1,'Jeder Song merkt sich den nächsten Song.'],
     ['hintenAnstellen',2,'Das ist etwas, das die Schlange tut.'],['istLeer',2,'Die Schlange beantwortet eine Frage.']]},
   {id:'p2',type:'match',title:'Welche Methode passt?',prompt:'Welche Methode der SongSchlange braucht der Player für diese Aktionen?',
    choices:['hintenAnstellen','gibVorderen','vorneEntfernen','istLeer'],
@@ -655,19 +650,19 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Den Pl
     ['Weiter: Welcher Song ist jetzt dran?',1,'Der vordere Song ist dran.'],
     ['Weiter: Der Song soll aus der Schlange verschwinden.',2,'Er wird vorne entfernt.'],
     ['Gibt es überhaupt noch einen nächsten Song?',3,'Erst prüfen, ob die Schlange leer ist.']]},
-  {id:'p3',type:'mc',fig:'skette',title:'Warum auch „letzter“?',prompt:'Die SongSchlange merkt sich den ersten <b>und</b> den letzten Knoten. Wozu braucht sie den letzten?',
-   options:[['Neue Songs werden hinten angestellt. Ohne letzter müsste man jedes Mal vom ersten Knoten bis zum Ende laufen.',true,'Richtig. Mit letzter geht das Anstellen sofort.'],['Damit man den letzten Song abspielen kann.',false,'Abgespielt wird immer vorne.'],['Ohne letzter weiß Java nicht, wo die Schlange endet.',false,'Das Ende erkennt man auch am Nachfolger null. Es geht ums schnelle Anstellen.']]},
-  {id:'p4',type:'mc',title:'Multiplizität',prompt:'Am Pfeil <code>- erster</code> von SongSchlange zu SongKnoten steht <code>0..1</code>. Was bedeutet die 0?',
-   options:[['Eine leere Schlange hat keinen ersten Knoten. Dann ist erster null.',true,'Richtig.'],['Der erste Knoten hat die Nummer 0.',false,'Multiplizitäten zählen, wie viele Objekte es geben kann, keine Nummern.'],['Die Schlange kann beliebig viele erste Knoten haben.',false,'Dann stünde dort 0..*.']]},
-  {id:'p5',type:'mc',fig:'skette',title:'Objekte zählen',prompt:'In „Als Nächstes“ stehen drei Songs. Wie viele SongKnoten-Objekte gibt es?',
-   options:[['1',false,'Die Schlange kennt zwar nur den ersten und letzten Knoten, aber jeder Song hat seinen eigenen.'],['3',true,'Richtig, ein Knoten pro Song.'],['4',false,'Das SongSchlange-Objekt ist kein Knoten.']]},
+  {id:'p3',type:'mc',fig:'skette',title:'Warum auch „letzter“?',prompt:'Die SongSchlange merkt sich den ersten <b>und</b> den letzten Song. Wozu braucht sie den letzten?',
+   options:[['Neue Songs werden hinten angestellt. Ohne letzter müsste man jedes Mal vom ersten Song über alle Nachfolger bis zum Ende laufen.',true,'Richtig. Mit letzter geht das Anstellen sofort.'],['Damit man den letzten Song abspielen kann.',false,'Abgespielt wird immer vorne.'],['Ohne letzter weiß Java nicht, wo die Schlange endet.',false,'Das Ende erkennt man auch am Nachfolger null. Es geht ums schnelle Anstellen.']]},
+  {id:'p4',type:'mc',title:'Multiplizität',prompt:'Am Pfeil <code>- erster</code> von SongSchlange zu Song steht <code>0..1</code>. Was bedeutet die 0?',
+   options:[['Eine leere Schlange hat keinen ersten Song. Dann ist erster null.',true,'Richtig.'],['Der erste Song hat die Nummer 0.',false,'Multiplizitäten zählen, wie viele Objekte es geben kann, keine Nummern.'],['Die Schlange kann beliebig viele erste Songs haben.',false,'Dann stünde dort 0..*.']]},
+  {id:'p5',type:'mc',fig:'skette',title:'Objekte zählen',prompt:'In „Als Nächstes“ stehen drei Songs. Wie viele Objekte zeigt das Objektdiagramm insgesamt?',
+   options:[['3',false,'Die Schlange selbst ist auch ein Objekt.'],['4',true,'Richtig: ein SongSchlange-Objekt und drei Songs. Weitere Objekte braucht man nicht, weil jeder Song seinen Nachfolger selbst kennt.'],['6',false,'Es gibt keine zusätzlichen Hilfsobjekte. Jeder Song kennt seinen Nachfolger selbst.']]},
   {id:'p6',type:'order',title:'Hinten anstellen planen',prompt:'Bringt die Schritte von <code>hintenAnstellen(pSong)</code> in die richtige Reihenfolge.',
-   lines:[['SongKnoten neu = new SongKnoten(pSong);',1],['if (istLeer()) {',1],['erster = neu;',2],['} else {',1],['letzter.setNachfolger(neu);',2],['}',1],['letzter = neu;',1]],
-   explain:'Erst den Knoten bauen. Ist die Schlange leer, ist er auch der erste. Sonst hängt er hinter dem bisher letzten. In jedem Fall ist er danach der letzte.'},
+   lines:[['pSong.setNachfolger(null);',1],['if (istLeer()) {',1],['erster = pSong;',2],['} else {',1],['letzter.setNachfolger(pSong);',2],['}',1],['letzter = pSong;',1]],
+   explain:'Der neue Song steht hinten, also hat er keinen Nachfolger. Ist die Schlange leer, ist er auch der erste. Sonst hängt er hinter dem bisher letzten Song. In jedem Fall ist er danach der letzte.'},
   {id:'p7',type:'mc',title:'Vorne entfernen planen',prompt:'Was muss <code>vorneEntfernen()</code> tun, wenn mindestens zwei Songs in der Schlange stehen?',
-   options:[['<code>erster = erster.getNachfolger();</code>',true,'Richtig. Der zweite Knoten wird zum ersten. Den alten ersten Knoten kennt dann niemand mehr.'],['<code>letzter = erster;</code>',false,'Dann wäre die Schlange kaputt: letzter muss hinten bleiben.'],['<code>erster = null;</code>',false,'Dann wären alle Songs weg.']]},
+   options:[['<code>erster = erster.getNachfolger();</code>',true,'Richtig. Der zweite Song wird zum ersten. Die Schlange kennt den alten ersten Song dann nicht mehr.'],['<code>letzter = erster;</code>',false,'Dann wäre die Schlange kaputt: letzter muss hinten bleiben.'],['<code>erster = null;</code>',false,'Dann wären alle Songs weg.']]},
   {id:'p8',type:'reflect',title:'Diagramm vergleichen',prompt:'Vergleicht euer Diagramm mit der Musterlösung oben. Was habt ihr anders gemacht? Ist es trotzdem richtig? Notiert eine Sache, die ihr übernehmen wollt.',
-   hints:['Stehen Referenzen als Pfeil mit Namen und Multiplizität da?','Hat die Schlange einen Pfeil nach vorne und einen nach hinten?','Kennt der Knoten seinen Song und seinen Nachfolger?','Sind alle vier Methoden der Schlange da?']}
+   hints:['Stehen Referenzen als Pfeil mit Namen und Multiplizität da?','Hat die Schlange einen Pfeil nach vorne und einen nach hinten?','Kennt jeder Song seinen Nachfolger?','Sind alle vier Methoden der Schlange da?']}
  ]});
 
 S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',title:'Eine Schlange für Songs und Podcasts',
@@ -678,15 +673,15 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
  <h3>Neue Anforderung: Podcastfolgen</h3>
  <p>SoundQ soll auch Podcastfolgen in „Als Nächstes“ einreihen, später Hörbücher. Song und Podcastfolge erben beide von der abstrakten Klasse <code>Medium</code> (Titel und Dauer). Eine Podcastfolge hat aber keinen Interpreten. In die SongSchlange passen nur Songs.</p>
  <h3>Versuch 1: Kopieren</h3>
- <p>Ihr kopiert SongSchlange und SongKnoten zu PodcastSchlange und PodcastKnoten und ersetzt überall Song durch Podcastfolge. Für Hörbücher kommt die dritte Kopie:</p>
+ <p>Ihr kopiert SongSchlange zu PodcastSchlange und ersetzt überall Song durch Podcastfolge. Außerdem muss jetzt auch Podcastfolge ihren Nachfolger kennen: Sie braucht das Attribut <code>nachfolger</code> mit get- und set-Methode. Für Hörbücher kommt die dritte Kopie:</p>
  <div class="fig">${F_COPY}</div>
  <h3>Versuch 2: Object</h3>
- <p>Ihr baut eine ObjektSchlange, die <code>Object</code> speichert. Weil jede Klasse von Object erbt, passt alles hinein:</p>
+ <p>Ihr baut eine ObjektSchlange, die <code>Object</code> speichert. Weil jede Klasse von Object erbt, passt alles hinein. Aber: In die Klasse Object könnt ihr kein Attribut <code>nachfolger</code> einbauen. Deshalb braucht ihr eine Hilfsklasse <code>ObjektKnoten</code>. Ein Knoten verpackt den Inhalt und kennt den nächsten Knoten. Der Inhalt selbst muss dann gar nichts über die Schlange wissen:</p>
  <div class="fig">${F_OBJECT}</div>
  <p>Beim Herausholen liefert <code>gibVorderen()</code> aber nur ein Object. Ihr müsst es mit einem Cast umwandeln, zum Beispiel wenn der Player den Interpreten anzeigen soll:</p>
  <div class="castflow"><div>alsNaechstes.gibVorderen()<br><span class="small">liefert Object</span></div><div>(Song)<br><span class="small">Cast</span></div><div class="okc">Song drin?<br>✓ klappt</div><div class="badc">Podcastfolge drin?<br>✗ ClassCastException</div></div>
  <h3>Die Lösung: eine generische Schlange</h3>
- <p>Die Schlange wird nur einmal geschrieben. Statt eines festen Typs wie Song steht dort ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse:</p>
+ <p>Die Schlange wird nur einmal geschrieben. Wie bei der ObjektSchlange verpackt ein Knoten den Inhalt, also müssen Song und Podcastfolge keinen Nachfolger mehr kennen. Statt eines festen Typs wie Song steht aber ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse:</p>
  <div class="fig">${F_GEN}</div>
  <p>Erst beim Erzeugen legt ihr fest, wofür der Platzhalter steht. Im Diagramm schreibt man dann zum Beispiel <code>ContentType : Song</code> in den gestrichelten Kasten:</p>
  <div class="fig">${F_BIND}</div>
@@ -707,25 +702,25 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
   ['Nur Klassen als Typ','Als Inhaltstyp gehen nur Klassen. Statt <code>int</code> nimmst du <code>Integer</code>, statt <code>char</code> nimmst du <code>Character</code>.']
  ],
  bluej:{proj:'Stufe 1 „Eigene Schlange“ und Stufe 2 „Generische Schlange“',steps:[
-  'Stufe 1: <code>Player</code>, <code>SongSchlange</code> und <code>SongKnoten</code> sind fertig, so wie in K1 geplant. Aufgabe 1: <code>PodcastSchlange</code> und <code>PodcastKnoten</code> durch Kopieren anlegen. Zählt, wie viele Stellen ihr ändern musstet.',
+  'Stufe 1: <code>Player</code>, <code>SongSchlange</code> und <code>Song</code> mit Nachfolger sind fertig, so wie in K1 geplant. Aufgabe 1: <code>PodcastSchlange</code> durch Kopieren anlegen und <code>Podcastfolge</code> um den Nachfolger ergänzen. Zählt, wie viele Stellen ihr ändern musstet.',
   'Stufe 1, Aufgabe 2 und 3: In der <code>ObjektSchlange</code> stehen Songs und Podcastfolgen gemischt. <code>gesamtspielzeitGemischt()</code> mit Cast schreiben, dann <code>interpretAnzeigen()</code> ausführen und die ClassCastException lesen.',
   'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> ohne Casts schreiben.',
   'Stufe 2, Aufgabe 3: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
   code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
  ex:[
-  {id:'k2',type:'match',title:'Kopieren: Was muss sich ändern?',prompt:'Ihr kopiert die Methode <code>hintenAnstellen</code> aus SongSchlange in PodcastSchlange. Welche Zeilen müsst ihr ändern?',
+  {id:'k2',type:'match',title:'Kopieren: Was muss sich ändern?',prompt:'Ihr kopiert SongSchlange zu PodcastSchlange. Welche Zeilen müsst ihr ändern?',
    choices:['ändern','bleibt gleich'],
    items:[
-    ['<code>public void hintenAnstellen(Song pSong) {</code>',0,'Der Parametertyp wird zu Podcastfolge.'],
-    ['<code>SongKnoten neu = new SongKnoten(pSong);</code>',0,'Der Knotentyp wird zu PodcastKnoten.'],
-    ['<code>if (istLeer()) { erster = neu; }</code>',1,'Die Logik ist genau gleich.'],
-    ['<code>else { letzter.setNachfolger(neu); }</code>',1,'Die Logik ist genau gleich.'],
-    ['<code>letzter = neu;</code>',1,'Die Logik ist genau gleich. Nur zwei von fünf Zeilen ändern sich, und auch dort nur der Typname.']
+    ['<code>private Song erster;</code>',0,'Der Typ wird zu Podcastfolge.'],
+    ['<code>public void hintenAnstellen(Song pInhalt) {</code>',0,'Der Parametertyp wird zu Podcastfolge.'],
+    ['<code>if (istLeer()) { erster = pInhalt; }</code>',1,'Die Logik ist genau gleich.'],
+    ['<code>else { letzter.setNachfolger(pInhalt); }</code>',1,'Die Zeile bleibt gleich. Aber sie klappt nur, wenn auch Podcastfolge ein Attribut nachfolger mit setNachfolger bekommt.'],
+    ['<code>letzter = pInhalt;</code>',1,'Die Logik ist genau gleich. Es ändern sich nur Typnamen, dafür muss aber auch Podcastfolge selbst umgebaut werden.']
    ]},
   {id:'k3',type:'mc',title:'Ein Fehler, zwei Kopien',prompt:'Ihr findet einen Fehler in <code>SongSchlange.vorneEntfernen</code> und korrigiert ihn. Was ist mit PodcastSchlange?',
    options:[['Die Korrektur gilt automatisch auch dort.',false,'Nein, PodcastSchlange ist eine eigene Klasse mit eigenem Code.'],['Der Fehler steckt dort weiter, bis ihn jemand auch dort korrigiert.',true,'Genau. Kopierter Code ist nicht wiederverwendbar und schwer zu pflegen.'],['BlueJ meldet, dass die Kopie veraltet ist.',false,'Das kann BlueJ nicht wissen.']]},
-  {id:'k5',type:'mc',fig:'copy',title:'Klassen zählen',prompt:'SoundQ reiht Songs, Podcastfolgen und Hörbücher mit kopierten Schlangen ein. Wie viele Schlangen- und Knotenklassen gibt es dann insgesamt?',
-   options:[['2',false,'Das wäre nur eine Schlange mit Knoten.'],['3',false,'Jede Schlange braucht auch ihre eigene Knotenklasse.'],['6',true,'Richtig: drei Schlangen und drei Knotenklassen mit fast gleichem Code. Mit Videos wären es schon 8.']]},
+  {id:'k5',type:'mc',fig:'copy',title:'Klassen zählen',prompt:'SoundQ reiht Songs, Podcastfolgen und Hörbücher mit kopierten Schlangen ein. Was muss es dann alles geben?',
+   options:[['Eine Schlange, nachfolger nur in Song.',false,'Die SongSchlange kann keine Podcastfolgen speichern.'],['Drei Schlangenklassen, und Song, Podcastfolge und Hoerbuch brauchen jeweils ein Attribut nachfolger.',true,'Richtig: drei fast gleiche Schlangen, und jede Inhaltsklasse muss die Verkettung selbst mitbringen. Mit Videos käme noch mehr dazu.'],['Drei Schlangenklassen, sonst ändert sich nichts.',false,'Podcastfolge und Hoerbuch müssen dann auch ihren Nachfolger kennen.']]},
   {id:'k4',type:'match',title:'ObjektSchlange: Wann fällt der Fehler auf?',prompt:'<code>ObjektSchlange</code> speichert <code>Object</code>. Wann fällt der Fehler auf?',
    choices:['Compiler meldet Fehler','Fehler beim Ausführen','Kein Fehler'],
    items:[
@@ -812,7 +807,7 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Abi
 
 S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'Den Plan umbauen: Queue statt eigener Schlange',
  short:'Implementationsdiagramm auf die Abiturklasse Queue umstellen',
- lead:'Ihr kennt jetzt die generische Klasse Queue. Damit wird euer Plan aus K1 viel kürzer: Die eigene Schlange und ihre Knoten braucht ihr nicht mehr.',
+ lead:'Ihr kennt jetzt die generische Klasse Queue. Damit wird euer Plan aus K1 viel kürzer: Die eigene SongSchlange braucht ihr nicht mehr, und Song muss seinen Nachfolger nicht mehr selbst kennen.',
  html:`<p><b>Euer Auftrag als Gruppe:</b> Nehmt euer Implementationsdiagramm aus K1 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
  <ol>
  <li><b>Streichen.</b> Welche Klassen hat die Abiturklasse schon eingebaut? Sie fallen aus eurem Diagramm heraus.</li>
@@ -822,7 +817,7 @@ S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'
  </ol>
  <p>Vorher, mit eigener Schlange (K1):</p><div class="fig">${F_SCHL}</div>
  <details class="teach"><summary>Nachher anzeigen (erst nach eurem eigenen Umbau)</summary><div class="fig">${DIA1}</div>
- <p class="small">SongSchlange und SongKnoten sind weg. Die Queue verwaltet ihre Knoten selbst, ihr seht sie im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p></details>`,
+ <p class="small">SongSchlange ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p></details>`,
  merk:[['Generische Klasse im Diagramm','Eine Abiturklasse wie Queue zeichnet man als Kasten mit leeren Fächern. Der gestrichelte Kasten oben rechts sagt, welcher Typ eingesetzt ist, z. B. „ContentType : Song“. Zum Inhaltstyp wird kein Pfeil gezeichnet.']],
  bluej:{proj:'Noch kein neuer Code',steps:['K2 ist Planung: Euer umgebautes Diagramm ist die Vorlage für I1.','In I1 öffnet ihr Stufe 3 „Warteschlange“ und programmiert den Player mit <code>Queue&lt;Song&gt;</code>.'],code:''},
  ex:[
@@ -833,10 +828,10 @@ S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'
   {id:'m1',type:'match',title:'Was passiert beim Umbau?',prompt:'Ordnet die Teile aus eurem K1-Diagramm zu.',
    choices:['fällt weg','bleibt','wird ersetzt'],
    items:[
-    ['SongKnoten',0,'Die Knoten verwaltet die Queue selbst. Ihr seht sie nicht mehr.'],
+    ['Pfeil - nachfolger an Song',0,'Die Verkettung übernimmt die Queue. Song muss seinen Nachfolger nicht mehr kennen.'],
     ['SongSchlange',2,'An ihre Stelle tritt die Abiturklasse Queue mit ContentType Song.'],
     ['Player',1,'Der Player bleibt. Er bekommt nur einen anderen Typ für alsNaechstes.'],
-    ['Song',1,'Die Songs bleiben dieselben.'],
+    ['Song',1,'Die Klasse Song bleibt, nur ohne nachfolger.'],
     ['Pfeil - aktuell',1,'Der Player merkt sich weiter den Song, der gerade läuft.'],
     ['Pfeile - erster und - letzter',0,'Diese Attribute stecken jetzt in der Queue.']]},
   {id:'m2',type:'match',title:'Neue Methodennamen',prompt:'Welche Queue-Methode ersetzt eure eigene Methode?',
