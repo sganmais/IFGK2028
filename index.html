@@ -229,6 +229,8 @@ details.cyc .mods{margin:6px 0 12px}
 .auftrag h3{margin:0 0 8px;color:var(--brand);font-size:20px}
 .auftrag ol{margin:0 0 8px;padding-left:22px}.auftrag li{margin:6px 0}
 .niv{border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 0 12px;background:var(--panel)}
+.niv{min-width:0;max-width:100%;overflow:hidden}
+.sechead h1{overflow-wrap:break-word;hyphens:auto}
 .niv>summary{cursor:pointer;font-size:18px;padding:6px 0;min-height:32px}
 .niv[open]{border-color:var(--brand)}
 .hint{border-top:1px dashed var(--line);padding:6px 0}.hint>summary{cursor:pointer;font-weight:700;min-height:32px;padding-top:4px}
@@ -243,6 +245,24 @@ details.cyc .mods{margin:6px 0 12px}
 .stform{display:grid;gap:8px;margin:8px 0}.stform label{display:grid;gap:3px;font-weight:700;font-size:15px}
 .stform input{font:inherit;font-weight:400;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
 .stform button{justify-self:start}.stdel{font-size:13px;margin-top:4px}
+.ppal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;min-height:40px}
+.pblk{font-family:JetBrains Mono,monospace;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:grab;min-height:36px}
+.pblk.sel{outline:3px solid var(--brand);border-color:var(--brand)}.pblk.r{border-color:var(--mI);background:color-mix(in srgb,var(--mI) 15%,var(--bg))}.pblk.w{border-color:#d9480f;background:color-mix(in srgb,#d9480f 15%,var(--bg))}
+.pboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pbox{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}.pbn{font-family:Sora,sans-serif;font-weight:700;text-align:center;padding:8px;border-bottom:1.5px solid var(--ink)}
+.pslot{min-height:56px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;cursor:pointer}.pslot+.pslot{border-top:1.5px solid var(--ink)}
+.pslot.tgt{background:color-mix(in srgb,var(--brand) 8%,transparent)}.pslot.over{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+.psl{width:100%;font-size:12px;color:var(--mut)}
+.editor{border:2px solid var(--mK);border-radius:14px;padding:14px 16px;margin:0 0 22px}
+.edcls{display:grid;gap:12px}.edbox{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
+.edn{font-family:Sora,sans-serif;font-weight:700;text-align:center;padding:8px;border-bottom:1.5px solid var(--ink)}
+.edsec{padding:6px 8px;min-height:30px}.edsec+.edsec{border-top:1.5px solid var(--ink)}
+.edrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0;font-family:JetBrains Mono,monospace;font-size:14px}
+.edin{font:inherit;padding:4px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%;min-width:4ch}
+.edvis{font:700 18px JetBrains Mono,monospace;min-width:36px;min-height:36px;border-radius:8px}
+.eddel{min-width:36px;min-height:36px;border-radius:8px;margin-left:auto}
+.edph{color:var(--mut);font-size:13px}.edadd{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-top:1px dashed var(--line)}
+.editor select{font:inherit;padding:4px;border-radius:6px}
 .dod{border:2px solid var(--q);border-radius:14px;padding:16px;margin:24px 0}
 .dod h3,.rev h3{margin:0 0 8px}
 .dod label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:17px;cursor:pointer}
@@ -650,7 +670,7 @@ S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Den Pla
  <p><button class="nmopen pri" data-a="nmopen">♪ Player öffnen</button></p>
  <table><thead><tr><th>Bereich</th><th>Wo kommt ein Song hinein?</th><th>Wo kommt er heraus?</th></tr></thead><tbody>
  <tr><td>Als Nächstes</td><td>?</td><td>?</td></tr><tr><td>Zurück-Verlauf</td><td>?</td><td>?</td></tr><tr><td>Playlist</td><td>?</td><td>?</td></tr></tbody></table>
- <p class="small">Die Übungen helfen dir dabei. Danach plant ihr in K1 den Player, programmiert wird erst später.</p>`,
+ <p class="small">Die Übungen helfen dir dabei. Danach plant ihr in K1 und K2 den Player, programmiert wird erst später.</p>`,
  merk:[['Drei Speicher, drei Regeln','SoundQ speichert Songs an drei Stellen. Jede Stelle hat ihre eigene Regel, wo ein Song hinein- und wieder herauskommt. Genau diese Regel macht eine Datenstruktur aus.']],
  bluej:{proj:'Noch kein Code',steps:['Heute wird nur beobachtet. Danach plant ihr SoundQ (K1) und baut es Schritt für Schritt in BlueJ nach.','Der Player hier verhält sich genau wie eure fertige App am Ende der Reihe (Stufe 5).'],code:''},
  ex:[
@@ -688,33 +708,28 @@ S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Den Pla
    hints:['Als Nächstes: Schlange. Weiter nimmt vorne, „Als Nächstes“ stellt hinten an.','Zurück-Verlauf: Stapel. Weiter legt oben drauf, Zurück nimmt oben weg.','Playlist: Liste. Anfang, Weiter, Löschen, Sofort und Als Nächstes arbeiten an der Markierung.','In den nächsten Stunden bauen wir genau diese drei Teile nacheinander.']}
  ]});
 
-S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Warteschlange mit eigener Verkettung planen',
- short:'Implementationsdiagramm mit selbst verketteter Schlange',
- lead:'Ihr habt beobachtet, was der Player können muss. Jetzt plant eure Gruppe, wie er aufgebaut ist. Die Warteschlange baut ihr dabei selbst als verkettete Struktur, wie ihr es von eurer verketteten Liste kennt.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Grundlage sind die User Stories unten. Die Warteschlange baut ihr selbst als verkettete Struktur: Jeder Song kennt seinen Nachfolger. <b>Wählt eines der drei Niveaus.</b> Auf Niveau 1 schaltet ihr die Markierungen in den Stories ein, auf Niveau 2 und 3 markiert ihr selbst auf eurem Blatt. Ihr dürft jederzeit auf ein leichteres Niveau wechseln.</p></div>
+S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Entwurfsdiagramm aus den User Stories erstellen',
+ short:'Entwurfsdiagramm: Klassen, Attribute und Methoden zuordnen',
+ lead:'Ihr habt beobachtet, was der Player können muss. Jetzt entwerft ihr, aus welchen Klassen er besteht. Noch ohne Datentypen und Sichtbarkeit: Das ist ein Entwurfsdiagramm.',
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Lest die User Stories. Erstellt dann in der ersten Übung unten das Entwurfsdiagramm: Schiebt jedes Attribut und jede Methode in die richtige Klasse. Tippt dazu einen Baustein an und dann das passende Fach, oder zieht ihn mit der Maus.</p>
+ <p>Die Warteschlange baut ihr selbst als verkettete Struktur: Jeder Song kennt seinen Nachfolger, so wie bei eurer verketteten Liste. Schaltet bei Bedarf die Markierungen in den Stories ein.</p></div>
  <div class="stories" id="stories"><div class="sthead"><h3>Die Anforderungen: User Stories</h3><button class="stmark" data-a="stmark" aria-pressed="%STMARK%">%STMARKLBL%</button></div>
  <p class="small">Die Stories beschreiben, was ihr in E1 am Player beobachtet habt. Leitet daraus Klassen, Attribute und Methoden ab. Tipp: <span class="sn">Substantive</span> werden oft zu Klassen oder Attributen, <span class="vb">Verben</span> zu Methoden.</p>
  <ol class="stl"><li><p class="st">Als Hörer will ich einen <span class="sn">Song</span> zur <span class="sn">Warteschlange</span> <span class="vb">hinzufügen</span>, damit er später läuft.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der neue Song steht hinten in der Warteschlange. Die anderen Songs behalten ihre Reihenfolge.</p></li><li><p class="st">Als Hörer will ich zum <span class="vb">nächsten Song</span> springen, damit Musik weiterläuft.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der vorderste Song wird zum aktuellen Song und verlässt die Warteschlange. Ist die Warteschlange leer, läuft danach kein Song.</p></li><li><p class="st">Als Hörer will ich sehen, welcher <span class="sn">Song</span> gerade <span class="sn">aktuell</span> läuft.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der Player kennt höchstens einen aktuellen Song. Am Anfang läuft keiner.</p></li><li><p class="st">Als Hörer will ich sehen, welcher Song <span class="vb">vorne</span> in der Warteschlange steht, ohne ihn zu starten.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der vorderste Song wird angezeigt und bleibt in der Warteschlange.</p></li><li><p class="st">Als Hörer will ich wissen, ob die Warteschlange <span class="vb">leer</span> ist.</p><p class="ak"><b>Akzeptanzkriterium:</b> Die Antwort ist wahr oder falsch. Eine neue Warteschlange ist leer.</p></li><li><p class="st">Als Hörer will ich zu jedem Song <span class="sn">Titel</span>, <span class="sn">Interpret</span> und <span class="sn">Dauer</span> sehen.</p><p class="ak"><b>Akzeptanzkriterium:</b> Jeder Song hat einen Titel, einen Interpreten und eine Dauer in Sekunden.</p></li></ol>
  %MYSTORIES%</div>
- <details class="niv"><summary><b>Niveau 1</b> · Klassen sind vorgegeben, füllt die Lücken</summary>
- <p>Übertragt das Diagramm auf euer Blatt und füllt alle Lücken (____). Achtet auf Typen, Methodennamen, Pfeilnamen und Multiplizitäten.</p><div class="fig">${F_NIV1}</div></details>
- <details class="niv"><summary><b>Niveau 2</b> · Leere Klassen, ihr füllt sie selbst</summary>
- <p>Die drei Klassen sind vorgegeben, aber leer. Tragt Attribute, Methoden, Pfeile mit Namen und Multiplizitäten selbst ein.</p><div class="fig">${F_NIV2}</div>
- <p class="small">Tipp: Die Schlange braucht vier Methoden: hinten anstellen, vorne nachsehen, vorne entfernen und prüfen, ob sie leer ist.</p></details>
- <details class="niv"><summary><b>Niveau 3</b> · Ohne Vorgabe, nur mit Hinweisen</summary>
- <p>Ihr entwerft das Diagramm komplett selbst. Öffnet einen Hinweis erst, wenn ihr nicht weiterkommt.</p>
- <details class="hint"><summary>Hinweis 1: Klassen finden</summary><p>Welche Dinge kommen vor? Der Player, die Songs und die Warteschlange.</p></details>
- <details class="hint"><summary>Hinweis 2: Was merkt sich der Player?</summary><p>Den Song, der gerade läuft, und die Warteschlange.</p></details>
- <details class="hint"><summary>Hinweis 3: Was merkt sich die Schlange?</summary><p>Wo vorne ist und wo hinten ist, also den ersten und den letzten Song. Jeder Song merkt sich selbst seinen Nachfolger, so wie bei eurer verketteten Liste.</p></details>
- <details class="hint"><summary>Hinweis 4: Was kann die Schlange?</summary><p>Denkt an eure Beobachtungen aus E1: hinten anstellen, vorne nachsehen, vorne entfernen und prüfen, ob sie leer ist.</p></details>
- <details class="hint"><summary>Hinweis 5: Beziehungen eintragen</summary><p>Referenzen auf Objekte zeichnet ihr als Pfeil mit Namen und Multiplizität, wie im Lehrbuch. Leere Fächer werden trotzdem gezeichnet.</p></details></details>
- <p>So sieht eine Schlange mit drei Songs im Speicher aus. Das Objektdiagramm hilft beim Planen:</p>
+ <p><b>Entwurfsdiagramm:</b> Es zeigt, welche Klassen es gibt und was sie sich merken (Attribute) und was sie können (Methoden). Datentypen, Parameter und Sichtbarkeit kommen erst im nächsten Schritt dazu.</p>
+ <p>So sieht eine Schlange mit drei Songs im Speicher aus. Das Objektdiagramm hilft beim Zuordnen:</p>
  <div class="fig">${F_SKETTE}</div>`,
- review:{h:2796511849,dod:[],sol:`<div class="fig">${F_SCHL}</div>
- <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Songs (vorne und hinten) und eine Referenz von Song zu Song (nachfolger).</p>`},
- merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
- bluej:{proj:'Noch kein Code',steps:['In K1 wird nur geplant, auf Papier oder am Whiteboard.','In F1 findet ihr euren Entwurf als fertiges Projekt wieder (Stufe 1 „Eigene Schlange“).'],code:''},
+ merk:[['Entwurfsdiagramm','Ein Entwurfsdiagramm zeigt Klassen mit ihren Attributen und Methoden, aber noch ohne Datentypen, Parameter und Sichtbarkeit. Es ist der erste Schritt vor dem Implementationsdiagramm.']],
+ bluej:{proj:'Noch kein Code',steps:['In K1 und K2 wird nur geplant.','In F1 findet ihr euren Plan als fertiges Projekt wieder (Stufe 1 „Eigene Schlange“).'],code:''},
  ex:[
+  {id:'d0',type:'place',title:'Entwurfsdiagramm erstellen',prompt:'Schiebt jedes Attribut und jede Methode in die richtige Klasse und das richtige Fach. Prüft am Ende.',
+   boxes:['Player','SongSchlange','Song'],
+   blocks:[['aktuell',0,0,'Der Player merkt sich den Song, der gerade läuft (Story 3).'],['warteschlange',0,0,'Der Player merkt sich seine Warteschlange.'],
+    ['songHinzufuegen()',0,1,'Der Hörer fügt über den Player einen Song hinzu (Story 1).'],['naechsterSong()',0,1,'Der Player springt zum nächsten Song (Story 2).'],
+    ['erster',1,0,'Die Schlange merkt sich, wo vorne ist.'],['letzter',1,0,'Die Schlange merkt sich, wo hinten ist, damit Anstellen schnell geht.'],
+    ['istLeer()',1,1,'Die Schlange beantwortet, ob sie leer ist (Story 5).'],['hintenAnstellen()',1,1,'Die Schlange stellt einen Song hinten an.'],['vorneEntfernen()',1,1,'Die Schlange entfernt den vorderen Song.'],['gibVorderen()',1,1,'Die Schlange zeigt den vorderen Song, ohne ihn zu entfernen (Story 4).'],
+    ['titel',2,0,'Jeder Song hat einen Titel (Story 6).'],['interpret',2,0,'Jeder Song hat einen Interpreten (Story 6).'],['dauer',2,0,'Jeder Song hat eine Dauer (Story 6).'],['nachfolger',2,0,'Jeder Song kennt selbst den nächsten Song in der Schlange.']]},
   {id:'p1',type:'match',title:'Klasse, Attribut oder Methode?',prompt:'Sortiert die Begriffe aus eurer Planung.',
    choices:['Klasse','Attribut','Methode'],
    items:[
@@ -730,10 +745,30 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Wartes
     ['Gibt es überhaupt noch einen nächsten Song?',3,'Erst prüfen, ob die Schlange leer ist.']]},
   {id:'p3',type:'mc',fig:'skette',title:'Warum auch „letzter“?',prompt:'Die SongSchlange merkt sich den ersten <b>und</b> den letzten Song. Wozu braucht sie den letzten?',
    options:[['Neue Songs werden hinten angestellt. Ohne letzter müsste man jedes Mal vom ersten Song über alle Nachfolger bis zum Ende laufen.',true,'Richtig. Mit letzter geht das Anstellen sofort.'],['Damit man den letzten Song abspielen kann.',false,'Abgespielt wird immer vorne.'],['Ohne letzter weiß Java nicht, wo die Schlange endet.',false,'Das Ende erkennt man auch am Nachfolger null. Es geht ums schnelle Anstellen.']]},
+  {id:'p5',type:'mc',fig:'skette',title:'Objekte zählen',prompt:'In „Als Nächstes“ stehen drei Songs. Wie viele Objekte zeigt das Objektdiagramm insgesamt?',
+   options:[['3',false,'Die Schlange selbst ist auch ein Objekt.'],['4',true,'Richtig: ein SongSchlange-Objekt und drei Songs. Weitere Objekte braucht man nicht, weil jeder Song seinen Nachfolger selbst kennt.'],['6',false,'Es gibt keine zusätzlichen Hilfsobjekte. Jeder Song kennt seinen Nachfolger selbst.']]}
+ ]});
+
+S.push({id:'modell-impl',std:'K2 Konzeption · Std. 2–3',phase:'Zyklus 1',title:'Vom Entwurf zum Implementationsdiagramm',
+ short:'Implementationsdiagramm mit Datentypen, Sichtbarkeit, Konstruktor, get und set',
+ lead:'Euer Entwurf steht. Jetzt macht ihr daraus ein Implementationsdiagramm, aus dem man direkt Java-Code schreiben kann.',
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überführt euer Entwurfsdiagramm aus K1 in ein Implementationsdiagramm. Tragt dazu im Editor unten Attribute und Methoden in die leeren Klassen ein. Lest vorher die Tipps. Geht am Ende die Checkliste durch.</p></div>
+ <details class="niv" open><summary><b>Tipps</b> · vom Entwurf zur Implementierung</summary><ul>
+ <li><b>Datentypen:</b> Jedes Attribut bekommt einen Typ, z. B. <code>- titel : String</code> oder <code>- dauer : int</code>.</li>
+ <li><b>Sichtbarkeit:</b> Attribute sind meist private (<code>-</code>), Methoden public (<code>+</code>). Ein Klick auf das Zeichen wechselt es.</li>
+ <li><b>Referenzen:</b> Attribute, die auf ein Objekt zeigen (z. B. <code>erster</code> oder <code>nachfolger</code>), werden im Implementationsdiagramm als Pfeil mit Namen und Multiplizität gezeichnet, nicht im Kasten. Tragt sie unten bei den Pfeilen ein.</li>
+ <li><b>Konstruktor:</b> Jede Klasse braucht einen Konstruktor. Er heißt wie die Klasse und bekommt die Werte als Parameter, die beim Erzeugen schon feststehen.</li>
+ <li><b>get und set:</b> Wenn eine andere Klasse ein Attribut lesen oder ändern muss, braucht ihr <code>getX()</code> oder <code>setX(pX : Typ)</code>. Beispiel: Die Schlange muss beim Song den Nachfolger lesen und setzen.</li>
+ <li><b>Parameter und Rückgabe:</b> Methoden stehen als <code>+ name(pName : Typ) : Rückgabetyp</code>. Ohne Rückgabe schreibt ihr <code>: void</code>.</li></ul></details>
+ %EDITOR%
+ <details class="niv"><summary><b>Hilfe</b> · Lückendiagramm, wenn ihr nicht weiterkommt</summary><p>Übertragt das Diagramm und füllt die Lücken (____).</p><div class="fig">${F_NIV1}</div></details>`,
+ review:{h:2796511849,title:'Checkliste: Habt ihr alles überführt?',dod:['Jede Klasse hat einen Konstruktor, der wie die Klasse heißt.','Jedes Attribut hat einen Datentyp und ist private (-).','Attribute, die auf Objekte zeigen (warteschlange, aktuell, erster, letzter, nachfolger), sind als Pfeil mit Namen und Multiplizität eingetragen und stehen nicht mehr im Kasten.','Jede Methode ist public (+), Parameter stehen als „pName : Typ“, und es gibt einen Rückgabetyp oder „: void“.','Für Attribute, die eine andere Klasse lesen oder ändern muss, gibt es get- und set-Methoden (z. B. getNachfolger und setNachfolger).','Zu jeder User Story aus K1 gibt es eine passende Methode.'],sol:`<div class="fig">${F_SCHL}</div>
+ <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Songs (vorne und hinten) und eine Referenz von Song zu Song (nachfolger).</p>`},
+ merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
+ bluej:{proj:'Noch kein Code',steps:['K2 ist Planung: Euer Implementationsdiagramm ist die Vorlage für Stufe 1 in F1.'],code:''},
+ ex:[
   {id:'p4',type:'mc',title:'Multiplizität',prompt:'Am Pfeil <code>- erster</code> von SongSchlange zu Song steht <code>0..1</code>. Was bedeutet die 0?',
    options:[['Eine leere Schlange hat keinen ersten Song. Dann ist erster null.',true,'Richtig.'],['Der erste Song hat die Nummer 0.',false,'Multiplizitäten zählen, wie viele Objekte es geben kann, keine Nummern.'],['Die Schlange kann beliebig viele erste Songs haben.',false,'Dann stünde dort 0..*.']]},
-  {id:'p5',type:'mc',fig:'skette',title:'Objekte zählen',prompt:'In „Als Nächstes“ stehen drei Songs. Wie viele Objekte zeigt das Objektdiagramm insgesamt?',
-   options:[['3',false,'Die Schlange selbst ist auch ein Objekt.'],['4',true,'Richtig: ein SongSchlange-Objekt und drei Songs. Weitere Objekte braucht man nicht, weil jeder Song seinen Nachfolger selbst kennt.'],['6',false,'Es gibt keine zusätzlichen Hilfsobjekte. Jeder Song kennt seinen Nachfolger selbst.']]},
   {id:'p6',type:'order',title:'Hinten anstellen planen',prompt:'Bringt die Schritte von <code>hintenAnstellen(pSong)</code> in die richtige Reihenfolge.',
    lines:[['pSong.setNachfolger(null);',1],['if (istLeer()) {',1],['erster = pSong;',2],['} else {',1],['letzter.setNachfolger(pSong);',2],['}',1],['letzter = pSong;',1]],
    explain:'Der neue Song steht hinten, also hat er keinen Nachfolger. Ist die Schlange leer, ist er auch der erste. Sonst hängt er hinter dem bisher letzten Song. In jedem Fall ist er danach der letzte.'},
@@ -743,7 +778,7 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Wartes
    hints:['Stehen Referenzen als Pfeil mit Namen und Multiplizität da?','Hat die Schlange einen Pfeil nach vorne und einen nach hinten?','Kennt jeder Song seinen Nachfolger?','Sind alle vier Methoden der Schlange da?']}
  ]});
 
-S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',title:'Generische Klassen verstehen',
+S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1',title:'Generische Klassen verstehen',
  short:'Generische Klassen',
  lead:'Eure SongSchlange funktioniert. Aber SoundQ soll auch Podcastfolgen und später Hörbücher einreihen. Brauchen wir jetzt für alles eine eigene Schlange?',
  html:`<p>So benutzt der Player eure SongSchlange aus K1:</p>
@@ -780,7 +815,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
   ['Nur Klassen als Typ','Als Inhaltstyp gehen nur Klassen. Statt <code>int</code> nimmst du <code>Integer</code>, statt <code>char</code> nimmst du <code>Character</code>.']
  ],
  bluej:{proj:'Stufe 1 „Eigene Schlange“ und Stufe 2 „Generische Schlange“',steps:[
-  'Stufe 1: <code>Player</code>, <code>SongSchlange</code> und <code>Song</code> mit Nachfolger sind fertig, so wie in K1 geplant. Aufgabe 1: <code>PodcastSchlange</code> durch Kopieren anlegen und <code>Podcastfolge</code> um den Nachfolger ergänzen. Zählt, wie viele Stellen ihr ändern musstet.',
+  'Stufe 1: <code>Player</code>, <code>SongSchlange</code> und <code>Song</code> mit Nachfolger sind fertig, so wie in K2 geplant. Aufgabe 1: <code>PodcastSchlange</code> durch Kopieren anlegen und <code>Podcastfolge</code> um den Nachfolger ergänzen. Zählt, wie viele Stellen ihr ändern musstet.',
   'Stufe 1, Aufgabe 2 und 3: In der <code>ObjektSchlange</code> stehen Songs und Podcastfolgen gemischt. <code>gesamtspielzeitGemischt()</code> mit Cast schreiben, dann <code>interpretAnzeigen()</code> ausführen und die ClassCastException lesen.',
   'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> ohne Casts schreiben.',
   'Stufe 2, Aufgabe 3: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
@@ -840,7 +875,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
    items:[['<code>hintenAnstellen(p)</code>',0,'enqueue stellt hinten an.'],['<code>vorneEntfernen()</code>',1,'dequeue entfernt vorne.'],['<code>gibVorderen()</code>',2,'front liefert den vorderen Inhalt.'],['<code>istLeer()</code>',3,'isEmpty prüft, ob die Schlange leer ist.']]}
  ]});
 
-S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Klasse Queue üben',k:'queue',
+S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit der Klasse Queue üben',k:'queue',
  short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
  lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
  html:`<p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
@@ -883,21 +918,21 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Kla
    options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = warteschlange.front();</code>, dann <code>warteschlange.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]}
  ]});
 
-S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'Plan auf die Queue umstellen',
+S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'Plan auf die Queue umstellen',
  short:'Implementationsdiagramm auf die Abiturklasse Queue umstellen',
- lead:'Ihr kennt jetzt die generische Klasse Queue. Damit wird euer Plan aus K1 viel kürzer: Die eigene SongSchlange braucht ihr nicht mehr, und Song muss seinen Nachfolger nicht mehr selbst kennen.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Nehmt euer Implementationsdiagramm aus K1 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
+ lead:'Ihr kennt jetzt die generische Klasse Queue. Damit wird euer Plan aus K2 viel kürzer: Die eigene SongSchlange braucht ihr nicht mehr, und Song muss seinen Nachfolger nicht mehr selbst kennen.',
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Nehmt euer Implementationsdiagramm aus K2 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
  <ol>
  <li><b>Streichen.</b> Welche Klassen hat die Abiturklasse schon eingebaut? Sie fallen aus eurem Diagramm heraus.</li>
  <li><b>Ersetzen.</b> Der Pfeil <code>- warteschlange</code> zeigt jetzt auf die Klasse <code>Queue</code>. Daran kommt der gestrichelte Kasten <code>ContentType : Song</code>.</li>
  <li><b>Umbenennen.</b> Schreibt neben eure Player-Methoden, welche Queue-Methode sie jetzt benutzen.</li>
  <li><b>Prüfen.</b> Geht die Checkliste unten durch. Was bleibt gleich?</li>
  </ol></div>
- <p>Vorher, mit eigener Schlange (K1):</p><div class="fig">${F_SCHL}</div>`,
- review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K1.','Ihr nennt zwei Vorteile gegenüber K1 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
+ <p>Vorher, mit eigener Schlange (K2):</p><div class="fig">${F_SCHL}</div>`,
+ review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K2.','Ihr nennt zwei Vorteile gegenüber K1 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
  <p class="small">SongSchlange ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
  merk:[['Generische Klasse im Diagramm','Eine Abiturklasse wie Queue zeichnet man als Kasten mit leeren Fächern. Der gestrichelte Kasten oben rechts sagt, welcher Typ eingesetzt ist, z. B. „ContentType : Song“. Zum Inhaltstyp wird kein Pfeil gezeichnet.']],
- bluej:{proj:'Noch kein neuer Code',steps:['K2 ist Planung: Euer umgebautes Diagramm ist die Vorlage für I1.','In I1 öffnet ihr Stufe 3 „Warteschlange“ und programmiert den Player mit <code>Queue&lt;Song&gt;</code>.'],code:''},
+ bluej:{proj:'Noch kein neuer Code',steps:['K3 ist Planung: Euer umgebautes Diagramm ist die Vorlage für I1.','In I1 öffnet ihr Stufe 3 „Warteschlange“ und programmiert den Player mit <code>Queue&lt;Song&gt;</code>.'],code:''},
  ex:[
     {id:'qa1',after:1,type:'mc',fig:'dia1',title:'Diagramm lesen: Attribut',prompt:'Wie heißt das Attribut von Player, in dem die Warteschlange gespeichert ist?',
    options:[['Queue',false,'Queue ist die Klasse, nicht der Attributname.'],['warteschlange',true,'Richtig. Der Name steht am Pfeil.'],['naechsterSong',false,'Das ist eine Methode.']]},
@@ -1003,7 +1038,7 @@ S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C
    options:[['Es passiert nichts.',true,'Richtig, laut Dokumentation bleibt der Stapel einfach leer.'],['Es gibt eine Fehlermeldung.',false,'Nein, es passiert einfach nichts.'],['pop() liefert null.',false,'pop() liefert nie etwas zurück, es ist void.']]}
  ]});
 
-S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'Verlauf mit dem Stack planen',
+S.push({id:'modell-stack',std:'K4 Konzeption · Std. 9',phase:'Zyklus 2',title:'Verlauf mit dem Stack planen',
  short:'Implementationsdiagramm um einen Stack erweitern',
  lead:'Der Player soll sich merken, welche Songs schon gelaufen sind, damit „Zurück“ funktioniert. Eure Gruppe erweitert dafür das Diagramm aus K2.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Erweitert euer Implementationsdiagramm aus K2 um den Verlauf.</p>
@@ -1017,7 +1052,7 @@ S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'
  review:{h:3940493681,dod:['Player zeigt mit „- verlauf“ und Multiplizität 1 auf Stack (ContentType : Song).','Neue Methoden: abspielen(pSong : Song) : void, zurueck() : Song, warteschlangeUmdrehen() : void.','Ihr begründet, warum der Verlauf ein Stapel ist und keine Schlange (LIFO).','Ihr sagt, in welchen Methoden push, top und pop vorkommen.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA_ST}</div>
  <p class="small">Neu ist der Pfeil <code>- verlauf</code> mit Multiplizität 1 zur Klasse <code>Stack</code> mit <code>ContentType : Song</code>. Die Methode <code>warteschlangeUmdrehen()</code> kommt in I2 als Zusatz dazu.</p>`},
  merk:[],
- bluej:{proj:'Noch kein neuer Code',steps:['K3 ist Planung: Euer erweitertes Diagramm ist die Vorlage für I2.','In I2 öffnet ihr Stufe 4 „Verlauf“ und programmiert den Player mit <code>Stack&lt;Song&gt;</code>.'],code:''},
+ bluej:{proj:'Noch kein neuer Code',steps:['K4 ist Planung: Euer erweitertes Diagramm ist die Vorlage für I2.','In I2 öffnet ihr Stufe 4 „Verlauf“ und programmiert den Player mit <code>Stack&lt;Song&gt;</code>.'],code:''},
  ex:[
   {id:'n1',type:'mc',title:'Welche Datenstruktur für den Verlauf?',prompt:'Bei „Zurück“ soll der Song wiederkommen, der <b>zuletzt</b> gelaufen ist. Welche Abiturklasse passt?',
    options:[['Queue',false,'Die Queue gibt den Song zurück, der am längsten wartet. Das wäre der allererste.'],['Stack',true,'Richtig. Was zuletzt oben drauf gelegt wurde, kommt zuerst wieder herunter.'],['List',false,'Das ginge auch, ist aber umständlich. Der Stack macht genau das, was gebraucht wird.']]},
@@ -1126,14 +1161,14 @@ S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfü
   {id:'e8',type:'input',title:'Alle von Die Kassetten löschen',prompt:'Nach <code>beispielLaden()</code> enthält die Playlist Neonlicht, Otto, Morgenrot, Bahnsteig 7, Kassettenrekorder und Reliefpfeiler. Drei davon sind von „Die Kassetten“. Wie viele Songs bleiben nach <code>alleLoeschenVon("Die Kassetten")</code> übrig?',answers:['3'],explain:'Neonlicht, Bahnsteig 7 und Kassettenrekorder werden gelöscht. Otto, Morgenrot und Reliefpfeiler bleiben.'}
  ]});
 
-S.push({id:'gesamt',std:'K4 Konzeption · Std. 13',phase:'Phase D',title:'Playlist ins Gesamtmodell planen',k:'list',
+S.push({id:'gesamt',std:'K5 Konzeption · Std. 13',phase:'Phase D',title:'Playlist ins Gesamtmodell planen',k:'list',
  short:'Implementationsdiagramm der ganzen App planen',
  lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App. Eure Gruppe erweitert dafür das Diagramm aus K3.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K3: Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K4: Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
  <p>Plant außerdem die Methoden der Playlist aus F3 und Ü3: <code>gesamtdauer()</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und <code>umdrehen()</code>.</p></div>`,
- review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void, alleLoeschenVon(pInterpret : String) : void und umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K2 und K3.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
+ review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void, alleLoeschenVon(pInterpret : String) : void und umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K3 und K4.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
  merk:[],
- bluej:{proj:'Noch kein neuer Code',steps:['K4 ist Planung: Zeichnet das Implementationsdiagramm der ganzen App. Es ist die Vorlage für I3.'],code:''},
+ bluej:{proj:'Noch kein neuer Code',steps:['K5 ist Planung: Zeichnet das Implementationsdiagramm der ganzen App. Es ist die Vorlage für I3.'],code:''},
  ex:[
   {id:'d1',after:1,type:'mc',fig:'dia2',title:'Multiplizität von aktuell',prompt:'Am Pfeil <code>aktuell</code> steht <code>0..1</code>. Was bedeutet das?',
    options:[['Es läuft immer genau ein Song.',false,'Das wäre die Multiplizität 1.'],['Es läuft höchstens ein Song, manchmal auch keiner.',true,'Richtig. Am Anfang ist aktuell null.'],['Es können beliebig viele Songs gleichzeitig laufen.',false,'Das wäre 0..*.']]},
@@ -1263,13 +1298,14 @@ function st(e){
  if(e.type==='bug') s={wrong:[],found:false};
  if(e.type==='mc') s={pick:null};
  if(e.type==='match') s={sel:{},res:null};
+ if(e.type==='place') s={pos:{},sel:null,res:null};
  if(e.type==='input') s={val:'',res:null};
  if(e.type==='reflect') s={};
  return X[e.id]=s;
 }
 
 /* ---------- Rendering der Übungen ---------- */
-const TYPN={predict:'Zustand vorhersagen',build:'Aufruf bauen',order:'Reihenfolge',bug:'Fehler finden',mc:'Auswahl',match:'Zuordnen',input:'Rechnen',reflect:'Nachdenken'};
+const TYPN={predict:'Zustand vorhersagen',build:'Aufruf bauen',order:'Reihenfolge',bug:'Fehler finden',mc:'Auswahl',match:'Zuordnen',input:'Rechnen',reflect:'Nachdenken',place:'Bausteine zuordnen'};
 const fb=(ok,msg,ex2='')=>`<div class="fb ${ok?'ok':'bad'}" role="status">${msg}${ex2?`<span class="ex2">${ex2}</span>`:''}</div>`;
 
 function exHTML(e){
@@ -1316,6 +1352,15 @@ function exHTML(e){
   b+=`<div class="btns"><button class="pri" data-a="check" data-id="${id}">Prüfen</button></div>`;
   if(s.res){const r=e.items.filter((it,i)=>s.sel[i]===it[1]).length;b+=r===e.items.length?fb(true,'Alles richtig!'):fb(false,`${r} von ${e.items.length} richtig.`,'Ändere die rot markierten und prüfe noch einmal.')}
  }
+ if(e.type==='place'){
+  const slot=['Attribute','Methoden'];
+  const blk=i=>{const p=s.pos[i],ok=s.res&&p===`${e.blocks[i][1]}:${e.blocks[i][2]}`;return `<button class="pblk ${s.sel===i?'sel':''} ${s.res&&p!==undefined?(ok?'r':'w'):''}" draggable="true" data-dragid="${id}" data-dragv="${i}" data-a="${p===undefined?'psel':'pback'}" data-id="${id}" data-v="${i}" aria-pressed="${s.sel===i}" title="${p===undefined?'Antippen und dann ein Fach wählen':'Antippen, um zurückzulegen'}">${esc(e.blocks[i][0])}</button>`};
+  const rest=e.blocks.map((_,i)=>i).filter(i=>s.pos[i]===undefined);
+  b+=`<div class="lbl">Bausteine${s.sel!==null?' · jetzt ein Fach antippen':''}:</div><div class="ppal">${rest.length?rest.map(blk).join(''):'<span class="small">Alle Bausteine sind verteilt.</span>'}</div>`;
+  b+=`<div class="pboxes">${e.boxes.map((n,bi)=>`<div class="pbox"><div class="pbn">${esc(n)}</div>${slot.map((sl,k)=>`<div class="pslot ${s.sel!==null?'tgt':''}" data-a="pdrop" data-id="${id}" data-v="${bi}:${k}" data-dropid="${id}" role="button" tabindex="0" aria-label="${esc(n)}: ${sl}"><span class="psl">${sl}</span>${e.blocks.map((_,i)=>i).filter(i=>s.pos[i]===`${bi}:${k}`).map(blk).join('')}</div>`).join('')}</div>`).join('')}</div>`;
+  b+=`<div class="btns"><button class="pri" data-a="check" data-id="${id}" ${rest.length?'disabled':''}>Prüfen</button><button data-a="clear" data-id="${id}">Zurücksetzen</button></div>`;
+  if(s.res){const w=e.blocks.map((bl,i)=>[bl,i]).filter(([bl,i])=>s.pos[i]!==`${bl[1]}:${bl[2]}`);b+=w.length?fb(false,`${e.blocks.length-w.length} von ${e.blocks.length} richtig.`,'Rot markierte Bausteine antippen, zurücklegen und neu zuordnen. '+w.map(([bl])=>`<br>${esc(bl[0])}: ${bl[3]}`).join('')):fb(true,'Alles richtig! Euer Entwurfsdiagramm ist fertig.')}
+ }
  if(e.type==='input'){
   b+=`<form data-f="${id}" class="btns" style="align-items:center"><input type="text" inputmode="numeric" id="in-${id}" aria-label="Antwort" value="${esc(s.val)}"><button class="pri" type="submit">Prüfen</button></form>`;
   if(s.res!==null) b+=s.res?fb(true,'Richtig!',e.explain):fb(false,'Noch nicht.','Rechne noch einmal nach.');
@@ -1356,7 +1401,7 @@ function randTask(kind){
 /* ---------- Seiten ---------- */
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const pages=[{id:'start',t:'Abi 2028'},{id:'soundq',t:'SoundQ'},...S.map(s=>({id:s.id,t:s.title.replace('Die Schlange: ','').replace('Der Stapel: ','').replace('Die Liste: ','')})),{id:'training',t:'Training'},{id:'spick',t:'Spickzettel'}];
-const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',planen:'K1 Planen',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K2 Umbauen','queue-app':'I1 Programmieren',stack:'F2/Ü2 Stack','modell-stack':'K3 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K4 Planen','playlist-impl':'I3 Programmieren',auswahl:'A Abschluss',training:'Training',spick:'Spickzettel'};
+const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',planen:'K1 Entwurf','modell-impl':'K2 Implementationsdiagramm',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K3 Umbauen','queue-app':'I1 Programmieren',stack:'F2/Ü2 Stack','modell-stack':'K4 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K5 Planen','playlist-impl':'I3 Programmieren',auswahl:'A Abschluss',training:'Training',spick:'Spickzettel'};
 const prog=s=>{const c=counted(s);return [c.filter(e=>done[e.id]).length,c.length]};
 
 
@@ -1555,8 +1600,8 @@ function home(){
  </div>
  <details class="teach"><summary>Hinweise für die Lehrkraft</summary>
  <ul>
- <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (K1 Planung mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K2 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K3, I2), Zyklus 3 Liste (F3, Ü3, K4, I3), A Abschluss. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
- <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist ab K2 die Checkliste „Definition of Done“ auf der Seite des Moduls. K1 hat keine Checkliste, dort wählen die Gruppen eines von drei Niveaus (Lückendiagramm, leere Klassen, nur Hinweise). Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
+ <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (K1 Entwurfsdiagramm aus User Stories, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), A Abschluss. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
+ <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist die Checkliste auf der Seite des Moduls. K1 (Entwurfsdiagramm) prüft sich selbst über die Bausteinübung und hat kein Review. Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
  <li>In E1 beobachten die Schülerinnen und Schüler den fertigen Player und ordnen Warteschlange, Stapel und Liste ihrem Zweck zu, bevor geplant wird. Der Player lässt sich auf jeder Seite über „♪ Player“ neben den Übungen öffnen.</li>
  <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 zu F1, Stufe 3 zu I1, Stufe 4 zu I2, Stufe 5 zu I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
  <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in Ü1 (Queue), F2 (Stack) und F3 (List) über Bearbeiten → Klasse aus Datei hinzufügen eingebunden. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
@@ -1573,7 +1618,7 @@ const revHash=c=>{let x=5381;for(const ch of c.trim().toUpperCase()){x=(Math.imu
 const unlocked=s=>!s.review||REV[s.id];
 function reviewHTML(s){
  const r=s.review,d=DODS[s.id]||[],n=r.dod.filter((_,i)=>d[i]).length;
- let h=!r.dod.length?'':`<div class="dod"><h3>Definition of Done: Ist euer Diagramm fertig?</h3><p class="cnt">${n} von ${r.dod.length} Punkten abgehakt</p>${r.dod.map((t,i)=>(i===r.dod.length-7?'<h4 style="margin:12px 0 4px">Notation (gilt für jedes Review)</h4>':'')+`<label><input type="checkbox" data-a="dod" data-id="${s.id}" data-v="${i}" ${d[i]?'checked':''}> <span>${t}</span></label>`).join('')}</div>`;
+ let h=!r.dod.length?'':`<div class="dod"><h3>${r.title||'Definition of Done: Ist euer Diagramm fertig?'}</h3><p class="cnt">${n} von ${r.dod.length} Punkten abgehakt</p>${r.dod.map((t,i)=>(r.dod.length>7&&i===r.dod.length-7?'<h4 style="margin:12px 0 4px">Notation (gilt für jedes Review)</h4>':'')+`<label><input type="checkbox" data-a="dod" data-id="${s.id}" data-v="${i}" ${d[i]?'checked':''}> <span>${t}</span></label>`).join('')}</div>`;
  if(REV[s.id]) h+=`<div class="rev"><h3>Sprint Review geschafft ✓</h3><p class="ok">Eure Lehrkraft hat euren Plan abgenommen. Ihr dürft weiter zum nächsten Modul.</p><details class="teach" open><summary>Musterlösung zum Vergleich</summary>${r.sol}</details></div>`;
  else h+=`<div class="rev"><h3>Sprint Review bei eurer Lehrkraft</h3><p>${r.dod.length?'Wenn alle Punkte abgehakt sind':'Wenn euer Diagramm fertig ist'}, meldet ihr am Board „Review bereit“. Eure Lehrkraft prüft euer Diagramm${r.dod.length?' mit dieser Checkliste':''}. Jedes Gruppenmitglied muss einen Punkt erklären können, die Lehrkraft wählt aus. Ergebnis ist „abgenommen“ oder „Nacharbeit“. Erst nach der Abnahme geht eure Gruppe weiter. Dann bekommt ihr einen Freigabecode. Er schaltet die Musterlösung und die Vergleichsübungen frei.</p>
  <form data-rev="${s.id}"><input name="code" autocomplete="off" aria-label="Freigabecode" placeholder="Freigabecode"><button class="pri" type="submit">Freischalten</button></form><p class="small" id="revmsg-${s.id}" role="status"></p></div>`;
@@ -1582,9 +1627,9 @@ function reviewHTML(s){
 const MT={E:['Erkundung','e'],K:['Konzeption','k'],F:['Fachwissen','f'],Ü:['Übung','u'],I:['Implementierung','i'],A:['Abschluss','a']};
 const MODS=[
  [null,[['erkunden','E1','E','Den Player erkunden','1']]],
- ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['planen','K1','K','Warteschlange mit eigener Verkettung planen','2'],['generik','F1','F','Generische Klassen verstehen','3'],['queue','Ü1','Ü','Mit der Klasse Queue üben','4'],['modell-queue','K2','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
- ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K3','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
- ['Zyklus 3 · Liste (List) für die Playlist',[['liste','F3','F','Die Klasse List kennenlernen','11'],['einfuegen','Ü3','Ü','Einfügen und Löschen üben','12'],['gesamt','K4','K','Playlist ins Gesamtmodell planen','13'],['playlist-impl','I3','I','Playlist in BlueJ programmieren','14']]],
+ ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['planen','K1','K','Entwurfsdiagramm aus User Stories erstellen','2'],['modell-impl','K2','K','Vom Entwurf zum Implementationsdiagramm','2–3'],['generik','F1','F','Generische Klassen verstehen','3–4'],['queue','Ü1','Ü','Mit der Klasse Queue üben','4–5'],['modell-queue','K3','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
+ ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K4','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
+ ['Zyklus 3 · Liste (List) für die Playlist',[['liste','F3','F','Die Klasse List kennenlernen','11'],['einfuegen','Ü3','Ü','Einfügen und Löschen üben','12'],['gesamt','K5','K','Playlist ins Gesamtmodell planen','13'],['playlist-impl','I3','I','Playlist in BlueJ programmieren','14']]],
  [null,[['auswahl','A','A','Für jeden Knopf die passende Datenstruktur wählen','15']]]];
 const mchip=(code,t)=>`<span class="mchip m-${MT[t][1]}">${code} ${MT[t][0]}</span>`;
 const secChips=s=>MODS.flatMap(g=>g[1]).filter(m=>m[0]===s.id).map(m=>mchip(m[1],m[2])).join(' ');
@@ -1623,10 +1668,25 @@ function myStoriesHTML(){
  <form class="stform" data-story="1"><label>Als <input name="r" value="Hörer" required></label><label>will ich <input name="w" required placeholder="die Gesamtdauer der Warteschlange sehen"></label><label>damit <input name="d" placeholder="ich weiß, wie lange die Musik noch läuft"></label><label>Akzeptanzkriterium <input name="a" placeholder="Die Summe der Dauern aller wartenden Songs wird angezeigt."></label><button class="pri" type="submit">Story ergänzen</button></form>
  <p class="small">Eure Stories werden nur in diesem Browser gespeichert.</p>`;
 }
+const EDCLS=['Player','SongSchlange','Song'];
+let EDI=JSON.parse(localStorage.getItem('soundq-impl-v1')||'null')||{cls:{Player:[],SongSchlange:[],Song:[]},rel:[]};
+const edSave=()=>localStorage.setItem('soundq-impl-v1',JSON.stringify(EDI));
+function editorHTML(){
+ const inp=(key,val,ph,w)=>`<input class="edin" style="width:${w}ch" data-ed="${key}" value="${esc(val||'')}" placeholder="${ph}" aria-label="${ph}">`;
+ const row=(c,m,i)=>{const k=`${c}:${i}`;const vis=`<button class="edvis" data-a="edvis" data-v="${k}" title="Klick wechselt private (-) und public (+)" aria-label="Sichtbarkeit ${m.v==='-'?'private':'public'}, wechseln">${m.v}</button>`;const del=`<button class="eddel" data-a="eddel" data-v="${k}" aria-label="Zeile löschen">✕</button>`;
+  if(m.k==='a') return `<div class="edrow">${vis}${inp(k+':n',m.n,'name',10)}<span>:</span>${inp(k+':t',m.t,'Typ',8)}${del}</div>`;
+  if(m.k==='c') return `<div class="edrow">${vis}<b>${c}</b><span>(</span>${inp(k+':p',m.p,'pName : Typ',16)}<span>)</span>${del}</div>`;
+  return `<div class="edrow">${vis}${inp(k+':n',m.n,'name',12)}<span>(</span>${inp(k+':p',m.p,'pName : Typ',14)}<span>) :</span>${inp(k+':t',m.t,'Typ / void',8)}${del}</div>`};
+ return `<div class="editor"><h3>Euer Implementationsdiagramm</h3><p class="small">Fügt Zeilen hinzu und füllt sie aus. Ein Klick auf - oder + wechselt die Sichtbarkeit. Alles wird in diesem Browser gespeichert.</p><div class="edcls">${EDCLS.map(c=>{const L=EDI.cls[c]||[];const A=L.map((m,i)=>[m,i]).filter(([m])=>m.k==='a'),M=L.map((m,i)=>[m,i]).filter(([m])=>m.k!=='a');
+  return `<div class="edbox"><div class="edn">${c}</div><div class="edsec">${A.map(([m,i])=>row(c,m,i)).join('')||'<span class="edph">keine Attribute</span>'}</div><div class="edsec">${M.map(([m,i])=>row(c,m,i)).join('')||'<span class="edph">keine Methoden</span>'}</div>
+  <div class="edadd"><button data-a="edadd" data-v="${c}:a">+ Attribut</button><button data-a="edadd" data-v="${c}:c">+ Konstruktor</button><button data-a="edadd" data-v="${c}:m">+ Methode</button></div></div>`}).join('')}</div>
+  <h4>Pfeile (Referenzen auf Objekte)</h4>${EDI.rel.map((r,i)=>`<div class="edrow">${`<select data-ed="_rel:${i}:f" aria-label="von">${EDCLS.map(c=>`<option ${r.f===c?'selected':''}>${c}</option>`).join('')}</select>`}<span>→</span><select data-ed="_rel:${i}:z" aria-label="nach">${EDCLS.map(c=>`<option ${r.z===c?'selected':''}>${c}</option>`).join('')}</select>${inp('_rel:'+i+':n',r.n,'- name',12)}${inp('_rel:'+i+':m',r.m,'0..1',5)}<button class="eddel" data-a="eddel" data-v="_rel:${i}" aria-label="Pfeil löschen">✕</button></div>`).join('')||'<p class="edph">Noch keine Pfeile.</p>'}
+  <div class="edadd"><button data-a="edrel">+ Pfeil</button><button data-a="edreset">Alles leeren</button></div></div>`;
+}
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
  return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short} · ${a} von ${b} Übungen geschafft</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
- <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
+ <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%EDITOR%',s.html.includes('%EDITOR%')?editorHTML():'').replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
  </div></div>
@@ -1675,8 +1735,9 @@ function check(e){
  if(e.type==='build'){const a=s.placed.map(t=>e.tokens[t]).join(' ');s.res=e.answers.some(x=>x.join(' ')===a)}
  if(e.type==='order'){const a=s.placed.map(t=>e.lines[t][0]).join('\n');s.res=a===e.lines.map(l=>l[0]).join('\n')}
  if(e.type==='match'){s.res=true}
+ if(e.type==='place'){s.res=true;if(e.blocks.every((bl,i)=>s.pos[i]===`${bl[1]}:${bl[2]}`)) solve(e.id)}
  if(e.type==='match'&&e.items.every((it,i)=>s.sel[i]===it[1])) solve(e.id);
- if(s.res===true&&e.type!=='match') solve(e.id);
+ if(s.res===true&&e.type!=='match'&&e.type!=='place') solve(e.id);
 }
 
 document.addEventListener('click',ev=>{
@@ -1687,6 +1748,11 @@ document.addEventListener('click',ev=>{
  if(a==='nmclose'){DOCK=false;dockSync();return}
  if(a==='dod'){const d=DODS[id]=DODS[id]||[];d[+v]=t.checked;localStorage.setItem('soundq-dod-v1',JSON.stringify(DODS));const c=t.closest('.dod').querySelector('.cnt');const sec=S.find(x=>x.id===id);c.textContent=`${sec.review.dod.filter((_,i)=>d[i]).length} von ${sec.review.dod.length} Punkten abgehakt`;return}
  if(a==='stmark'){STMARK=!STMARK;rerender();return}
+ if(a==='edadd'){const [c,k]=v.split(':');EDI.cls[c].push({k,v:k==='a'?'-':'+',n:'',t:'',p:''});edSave();rerender();return}
+ if(a==='edvis'){const [c,i]=v.split(':');const m=EDI.cls[c][+i];m.v=m.v==='-'?'+':'-';edSave();rerender();return}
+ if(a==='eddel'){const [c,i]=v.split(':');(c==='_rel'?EDI.rel:EDI.cls[c]).splice(+i,1);edSave();rerender();return}
+ if(a==='edrel'){EDI.rel.push({f:'Player',z:'Song',n:'',m:''});edSave();rerender();return}
+ if(a==='edreset'){EDI={cls:{Player:[],SongSchlange:[],Song:[]},rel:[]};edSave();rerender();return}
  if(a==='stdel'){MYST.splice(+v,1);localStorage.setItem('soundq-stories-v1',JSON.stringify(MYST));rerender();return}
  if(a==='abiview'){ABIVIEW=v;rerender();return}
  if(a==='reset'){done={};save();X={};rerender();return}
@@ -1700,10 +1766,13 @@ document.addEventListener('click',ev=>{
   case 'mark': s.cur=s.cur===+v?-1:+v; s.res=null; break;
   case 'markmode': s.mark=!s.mark; break;
   case 'show': s.show=!s.show; break;
-  case 'clear': if(e.type==='predict'){s.items=[];s.cur=-1;s.res=null}else{s.placed=[];s.res=null} break;
+  case 'clear': if(e.type==='place'){s.pos={};s.sel=null;s.res=null}else if(e.type==='predict'){s.items=[];s.cur=-1;s.res=null}else{s.placed=[];s.res=null} break;
   case 'place': s.placed.push(+v); s.res=null; break;
   case 'unplace': s.placed.splice(+v,1); s.res=null; break;
   case 'check': check(e); break;
+  case 'psel': s.sel=s.sel===+v?null:+v; break;
+  case 'pdrop': if(s.sel!==null){s.pos[s.sel]=v;s.sel=null;s.res=null} break;
+  case 'pback': if(s.sel!==null&&s.sel!==+v){s.pos[s.sel]=s.pos[+v];s.sel=null;s.res=null;break} delete s.pos[+v];s.sel=+v;s.res=null; break;
   case 'line': if(s.found) break; if(+v===e.bug){s.found=true;solve(id)} else if(!s.wrong.includes(+v)) s.wrong.push(+v); else {s.wrong=s.wrong.filter(x=>x!==+v);s.wrong.push(+v)} break;
   case 'pick': s.pick=+v; if(e.options[+v][1]) solve(id); break;
   case 'sel': {const [i,j]=v.split(':').map(Number);s.sel[i]=j;s.res=null;break}
@@ -1732,6 +1801,14 @@ document.addEventListener('submit',ev=>{
  const box=document.getElementById('ex-'+id);const tmp=document.createElement('div');tmp.innerHTML=exHTML(e);box.replaceWith(tmp.firstElementChild);
  document.getElementById('in-'+id)?.focus({preventScroll:true});
 });
+let DRAG=null;
+document.addEventListener('dragstart',ev=>{const t=ev.target.closest&&ev.target.closest('[data-dragid]');if(!t)return;DRAG=[t.dataset.dragid,+t.dataset.dragv];ev.dataTransfer.setData('text/plain','x');ev.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',ev=>{const z=ev.target.closest&&ev.target.closest('[data-dropid]');if(z&&DRAG&&z.dataset.dropid===DRAG[0]){ev.preventDefault();z.classList.add('over')}});
+document.addEventListener('dragleave',ev=>{const z=ev.target.closest&&ev.target.closest('[data-dropid]');if(z)z.classList.remove('over')});
+document.addEventListener('drop',ev=>{const z=ev.target.closest&&ev.target.closest('[data-dropid]');if(!z||!DRAG)return;ev.preventDefault();const e=ALL[DRAG[0]],s=st(e);s.sel=DRAG[1];DRAG=null;z.click()});
+document.addEventListener('keydown',ev=>{const z=ev.target.closest&&ev.target.closest('.pslot');if(z&&ev.target===z&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();z.click()}});
+/* Editor K2 */
+document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ed)return;const [c,i,k]=t.dataset.ed.split(':');const L=c==='_rel'?EDI.rel:EDI.cls[c];L[+i][k]=t.value;edSave()});
 addEventListener('hashchange',()=>render(false));
 render(false);
 }
