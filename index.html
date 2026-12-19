@@ -766,17 +766,7 @@ S.push({id:'modell-impl',std:'K2 Konzeption · Std. 2–3',phase:'Zyklus 1',titl
  <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Songs (vorne und hinten) und eine Referenz von Song zu Song (nachfolger).</p>`},
  merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
  bluej:{proj:'Noch kein Code',steps:['K2 ist Planung: Euer Implementationsdiagramm ist die Vorlage für Stufe 1 in F1.'],code:''},
- ex:[
-  {id:'p4',type:'mc',title:'Multiplizität',prompt:'Am Pfeil <code>- erster</code> von SongSchlange zu Song steht <code>0..1</code>. Was bedeutet die 0?',
-   options:[['Eine leere Schlange hat keinen ersten Song. Dann ist erster null.',true,'Richtig.'],['Der erste Song hat die Nummer 0.',false,'Multiplizitäten zählen, wie viele Objekte es geben kann, keine Nummern.'],['Die Schlange kann beliebig viele erste Songs haben.',false,'Dann stünde dort 0..*.']]},
-  {id:'p6',type:'order',title:'Hinten anstellen planen',prompt:'Bringt die Schritte von <code>hintenAnstellen(pSong)</code> in die richtige Reihenfolge.',
-   lines:[['pSong.setNachfolger(null);',1],['if (istLeer()) {',1],['erster = pSong;',2],['} else {',1],['letzter.setNachfolger(pSong);',2],['}',1],['letzter = pSong;',1]],
-   explain:'Der neue Song steht hinten, also hat er keinen Nachfolger. Ist die Schlange leer, ist er auch der erste. Sonst hängt er hinter dem bisher letzten Song. In jedem Fall ist er danach der letzte.'},
-  {id:'p7',type:'mc',title:'Vorne entfernen planen',prompt:'Was muss <code>vorneEntfernen()</code> tun, wenn mindestens zwei Songs in der Schlange stehen?',
-   options:[['<code>erster = erster.getNachfolger();</code>',true,'Richtig. Der zweite Song wird zum ersten. Die Schlange kennt den alten ersten Song dann nicht mehr.'],['<code>letzter = erster;</code>',false,'Dann wäre die Schlange kaputt: letzter muss hinten bleiben.'],['<code>erster = null;</code>',false,'Dann wären alle Songs weg.']]},
-  {id:'p8',after:1,type:'reflect',title:'Diagramm vergleichen',prompt:'Vergleicht euer Diagramm mit der Musterlösung oben. Was habt ihr anders gemacht? Ist es trotzdem richtig? Notiert eine Sache, die ihr übernehmen wollt.',
-   hints:['Stehen Referenzen als Pfeil mit Namen und Multiplizität da?','Hat die Schlange einen Pfeil nach vorne und einen nach hinten?','Kennt jeder Song seinen Nachfolger?','Sind alle vier Methoden der Schlange da?']}
- ]});
+ ex:[]});
 
 S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1',title:'Generische Klassen verstehen',
  short:'Generische Klassen',
@@ -1594,7 +1584,7 @@ function home(){
  <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQ_Schuelerfassung.zip" download>⬇ BlueJ-Projekt SoundQ herunterladen (ZIP)</a></p></div></section>
  <div class="wrap">
  <h2>Trainings</h2>
- <div class="units">${S.map(s=>{const [a,b]=prog(s);return `<a class="unit" href="#${s.id}"><span class="std">${secChips(s)||s.std}</span><span><b>${s.title}</b><span class="d">${s.short}</span></span><span><span class="bar"><i style="width:${b?a/b*100:0}%"></i></span><span class="pc">${a} von ${b}</span></span></a>`}).join('')}
+ <div class="units">${S.map(s=>{const [a,b]=prog(s);return `<a class="unit" href="#${s.id}"><span class="std">${secChips(s)||s.std}</span><span><b>${s.title}</b><span class="d">${s.short}</span></span><span><span class="bar"><i style="width:${b?a/b*100:0}%"></i></span><span class="pc">${b?`${a} von ${b}`:'Review'}</span></span></a>`}).join('')}
  <a class="unit" href="#training"><span class="std">jederzeit</span><span><b>Freies Training: Was steht jetzt drin?</b><span class="d">Zufällige Aufrufe für Warteschlange, Stapel und Playlist</span></span><span></span></a>
  <a class="unit" href="#spick"><span class="std">jederzeit</span><span><b>Spickzettel für Übung und Klausur</b><span class="d">Alle Befehle der drei Abiturklassen auf einen Blick</span></span><span></span></a>
  </div>
@@ -1685,13 +1675,13 @@ function editorHTML(){
 }
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
- return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short} · ${a} von ${b} Übungen geschafft</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
+ return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short}${b?` · ${a} von ${b} Übungen geschafft`:''}</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
  <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%EDITOR%',s.html.includes('%EDITOR%')?editorHTML():'').replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
  </div></div>
  ${s.review?reviewHTML(s):''}
- <h2>Übungen</h2>${s.ex.filter(e=>!e.after).map(exHTML).join('')}${s.ex.some(e=>e.after)?(unlocked(s)?`<h3>Nach dem Review: mit der Musterlösung vergleichen</h3>${s.ex.filter(e=>e.after).map(exHTML).join('')}`:`<div class="lockex">🔒 ${s.ex.filter(e=>e.after).length} weitere Übungen zum Vergleich mit der Musterlösung werden nach dem Sprint Review freigeschaltet.</div>`):''}
+ ${s.ex.length?'<h2>Übungen</h2>':''}${s.ex.filter(e=>!e.after).map(exHTML).join('')}${s.ex.some(e=>e.after)?(unlocked(s)?`<h3>Nach dem Review: mit der Musterlösung vergleichen</h3>${s.ex.filter(e=>e.after).map(exHTML).join('')}`:`<div class="lockex">🔒 ${s.ex.filter(e=>e.after).length} weitere Übungen zum Vergleich mit der Musterlösung werden nach dem Sprint Review freigeschaltet.</div>`):''}
  <div class="pager">${prev?`<a href="#${prev.id}">← ${prev.title}</a>`:'<a href="#soundq">← SoundQ-Start</a>'}${next?`<a href="#${next.id}">${next.title} →</a>`:'<a href="#training">Freies Training →</a>'}</div></div>`;
 }
 
