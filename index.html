@@ -247,7 +247,7 @@ details.cyc .mods{margin:6px 0 12px}
 .stform button{justify-self:start}.stdel{font-size:13px;margin-top:4px}
 .ppal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;min-height:40px}
 .pblk{font-family:JetBrains Mono,monospace;font-size:14px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:grab;min-height:36px}
-.pblk.sel{outline:3px solid var(--brand);border-color:var(--brand)}.pblk.r{border-color:var(--mI);background:color-mix(in srgb,var(--mI) 15%,var(--bg))}.pblk.w{border-color:#d9480f;background:color-mix(in srgb,#d9480f 15%,var(--bg))}
+.pblk.sel{outline:3px solid var(--brand);border-color:var(--brand)}.pblk.r{border-color:var(--mI);background:color-mix(in srgb,var(--mI) 15%,var(--bg))}.pblk.w{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 15%,var(--bg))}.pblk.h{border-color:#e67700;border-style:dashed;background:color-mix(in srgb,#f59f00 18%,var(--bg))}
 .pboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .pbox{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}.pbn{font-family:Sora,sans-serif;font-weight:700;text-align:center;padding:8px;border-bottom:1.5px solid var(--ink)}
 .pslot{min-height:56px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;cursor:pointer}.pslot+.pslot{border-top:1.5px solid var(--ink)}
@@ -1343,12 +1343,14 @@ function exHTML(e){
  }
  if(e.type==='place'){
   const slot=['Attribute','Methoden'];
-  const blk=i=>{const p=s.pos[i],ok=s.res&&p===`${e.blocks[i][1]}:${e.blocks[i][2]}`;return `<button class="pblk ${s.sel===i?'sel':''} ${s.res&&p!==undefined?(ok?'r':'w'):''}" draggable="true" data-dragid="${id}" data-dragv="${i}" data-a="${p===undefined?'psel':'pback'}" data-id="${id}" data-v="${i}" aria-pressed="${s.sel===i}" title="${p===undefined?'Antippen und dann ein Fach wählen':'Antippen, um zurückzulegen'}">${esc(e.blocks[i][0])}</button>`};
+  const blk=i=>{const p=s.pos[i],ok=s.res&&p===`${e.blocks[i][1]}:${e.blocks[i][2]}`,half=s.res&&!ok&&p!==undefined&&+p.split(':')[0]===e.blocks[i][1];return `<button class="pblk ${s.sel===i?'sel':''} ${s.res&&p!==undefined?(ok?'r':half?'h':'w'):''}" draggable="true" data-dragid="${id}" data-dragv="${i}" data-a="${p===undefined?'psel':'pback'}" data-id="${id}" data-v="${i}" aria-pressed="${s.sel===i}" title="${p===undefined?'Antippen und dann ein Fach wählen':'Antippen, um zurückzulegen'}">${esc(e.blocks[i][0])}</button>`};
   const rest=e.blocks.map((_,i)=>i).filter(i=>s.pos[i]===undefined);
   b+=`<div class="lbl">Bausteine${s.sel!==null?' · jetzt ein Fach antippen':''}:</div><div class="ppal">${rest.length?rest.map(blk).join(''):'<span class="small">Alle Bausteine sind verteilt.</span>'}</div>`;
   b+=`<div class="pboxes">${e.boxes.map((n,bi)=>`<div class="pbox"><div class="pbn">${esc(n)}</div>${slot.map((sl,k)=>`<div class="pslot ${s.sel!==null?'tgt':''}" data-a="pdrop" data-id="${id}" data-v="${bi}:${k}" data-dropid="${id}" role="button" tabindex="0" aria-label="${esc(n)}: ${sl}"><span class="psl">${sl}</span>${e.blocks.map((_,i)=>i).filter(i=>s.pos[i]===`${bi}:${k}`).map(blk).join('')}</div>`).join('')}</div>`).join('')}</div>`;
   b+=`<div class="btns"><button class="pri" data-a="check" data-id="${id}" ${rest.length?'disabled':''}>Prüfen</button><button data-a="clear" data-id="${id}">Zurücksetzen</button></div>`;
-  if(s.res){const w=e.blocks.map((bl,i)=>[bl,i]).filter(([bl,i])=>s.pos[i]!==`${bl[1]}:${bl[2]}`);b+=w.length?fb(false,`${e.blocks.length-w.length} von ${e.blocks.length} richtig.`,'Rot markierte Bausteine antippen, zurücklegen und neu zuordnen. '+w.map(([bl])=>`<br>${esc(bl[0])}: ${bl[3]}`).join('')):fb(true,'Alles richtig! Euer Entwurfsdiagramm ist fertig.')}
+  if(s.res){const FN=['Attributen','Methoden'];const w=e.blocks.map((bl,i)=>[bl,i]).filter(([bl,i])=>s.pos[i]!==`${bl[1]}:${bl[2]}`);
+   const why=([bl,i])=>{const [bx,sl]=s.pos[i].split(':').map(Number);return bx===bl[1]?`<b>Richtige Klasse, falsches Fach:</b> gehört zu den ${FN[bl[2]]}, nicht zu den ${FN[sl]}.`:`<b>Falsche Klasse:</b> gehört nicht zu ${esc(e.boxes[bx])}, sondern zu ${esc(e.boxes[bl[1]])}${sl!==bl[2]?`, und dort zu den ${FN[bl[2]]}`:''}.`};
+   b+=w.length?fb(false,`${e.blocks.length-w.length} von ${e.blocks.length} richtig.`,'Orange: richtige Klasse, aber falsches Fach. Rot: falsche Klasse. Tippt die markierten Bausteine an und ordnet sie neu zu.'+w.map(x=>`<br>${esc(x[0][0])}: ${why(x)} ${x[0][3]}`).join('')):fb(true,'Alles richtig! Euer Entwurfsdiagramm ist fertig.')}
  }
  if(e.type==='input'){
   b+=`<form data-f="${id}" class="btns" style="align-items:center"><input type="text" inputmode="numeric" id="in-${id}" aria-label="Antwort" value="${esc(s.val)}"><button class="pri" type="submit">Prüfen</button></form>`;
