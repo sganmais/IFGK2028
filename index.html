@@ -526,6 +526,9 @@ function drawState(kind,s,opt={}){
 }
 
 /* ---------- Implementationsdiagramme ---------- */
+function STORIES(intro,items,start){
+ return `<div class="stories"><div class="sthead"><h3>Neue User Stories</h3></div><p class="small">${intro}</p><ol class="stl" start="${start}" style="padding-left:34px">`+items.map(([st,ak])=>`<li><p class="st">${st}</p><p class="ak"><b>Akzeptanzkriterium:</b> ${ak}</p></li>`).join('')+`</ol></div>`;
+}
 function box(x,y,w,name,attrs,meths,o={}){
  const lh=17;let s='';
  s+=`<text x="${x+w/2}" y="${y+19}" text-anchor="middle" font-weight="700" font-family="Sora,sans-serif" font-size="14">${esc(name)}</text>`;
@@ -545,28 +548,35 @@ function box(x,y,w,name,attrs,meths,o={}){
 const arrow=(pts,labels)=>`<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>`+labels.map(([t,x,y])=>`<text x="${x}" y="${y}" font-weight="700">${esc(t)}</text>`).join('');
 const svgWrap=(vb,inner,title)=>`<svg viewBox="${vb}" role="img" aria-label="${esc(title)}" font-family="JetBrains Mono,monospace" font-size="12" fill="currentColor"><defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker><marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/></marker></defs>${inner}</svg>`;
 
-const DIA1=svgWrap('0 0 860 420',
- box(10,10,345,'Player',[],['+ Player()','+ abspielen(pSong : Song) : void','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibAktuellenSong() : Song','+ warteschlangeAusgeben() : void','+ gibAnzahlInWarteschlange() : int','+ gesamtspielzeit() : int'])+
+const K3M=['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibVorderenSong() : Song','+ warteschlangeLeer() : boolean','+ abspielen(pSong : Song) : void','+ gibAktuellenSong() : Song','+ warteschlangeAusgeben() : void','+ gibAnzahlInWarteschlange() : int','+ gesamtspielzeit() : int'];
+const DIA_K3=svgWrap('0 0 860 420',
+ box(10,10,345,'Player',[],K3M)+
  box(510,40,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
- box(300,310,450,'Song',['- interpret : String'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getInterpret() : String'])+
- box(640,120,200,'Medium {abstract}',['- titel : String','- dauer : int'],['+ getTitel() : String','+ getDauer() : int'])+
- `<polyline points="700,310 700,236" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/>`+
+ box(395,250,455,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getTitel() : String','+ getInterpret() : String','+ getDauer() : int'])+
  arrow('355,60 510,60',[['- warteschlange',362,52],['1',496,78]])+
- arrow('175,192 175,360 300,360',[['- aktuell',182,280],['0..1',262,352]]),
+ arrow('175,226 175,300 395,300',[['- aktuell',182,268],['0..1',357,292]]),
+ 'Implementationsdiagramm nach K3: Player kennt über warteschlange genau eine Queue mit ContentType Song und über aktuell höchstens einen Song. Song hat kein Attribut nachfolger mehr.');
+const DIA1=svgWrap('0 0 860 440',
+ box(10,10,345,'Player',[],K3M)+
+ box(510,40,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
+ box(300,320,450,'Song',['- interpret : String'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getInterpret() : String'])+
+ box(640,120,200,'Medium {abstract}',['- titel : String','- dauer : int'],['+ getTitel() : String','+ getDauer() : int'])+
+ `<polyline points="700,320 700,236" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/>`+
+ arrow('355,60 510,60',[['- warteschlange',362,52],['1',496,78]])+
+ arrow('175,226 175,360 300,360',[['- aktuell',182,290],['0..1',262,352]]),
  'Implementationsdiagramm: Player kennt über warteschlange genau eine Queue mit ContentType Song und über aktuell höchstens einen Song. Song erbt von der abstrakten Klasse Medium.');
 
-const DIA2=svgWrap('0 0 980 600',
- box(10,10,445,'Player',[],['+ abspielen(pSong : Song) : void','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ zurueck() : Song','+ warteschlangeUmdrehen() : void','+ playlistHinzufuegen(pPlaylist : Playlist) : void','+ playlistUmgedrehtEinreihen(pPlaylist : Playlist) : void'])+
+const DIA2=svgWrap('0 0 980 720',
+ box(10,10,445,'Player',[],[...K3M,'+ zurueck() : Song','+ warteschlangeUmdrehen() : void','+ playlistHinzufuegen(pPlaylist : Playlist) : void','+ playlistUmgedrehtEinreihen(pPlaylist : Playlist) : void'])+
  box(520,10,450,'Playlist',['- name : String'],['+ Playlist(pName : String)','+ getSongs() : List<Song>','+ songHinzufuegen(pSong : Song) : void','+ gesamtdauer() : int','+ songsVonAusgeben(pInterpret : String) : void','+ einfuegenAn(pSong : Song, pPosition : int) : void','+ alleLoeschenVon(pInterpret : String) : void','+ umdrehen() : void'])+
- box(90,310,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
- box(370,310,110,'Stack',[],[],{tmpl:'ContentType : Song'})+
- box(700,310,110,'List',[],[],{tmpl:'ContentType : Song'})+
- box(10,460,450,'Song',['- interpret : String'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getInterpret() : String'])+
- `<text x="235" y="585" text-anchor="middle" font-size="11" font-style="italic">Song erbt titel, dauer, getTitel() und getDauer() von Medium</text>`+
- arrow('145,175 145,310',[['- warteschlange',153,250],['1',153,302]])+
- arrow('420,175 420,310',[['- verlauf',428,250],['1',428,302]])+
- arrow('40,175 40,460',[['- aktuell',48,400],['0..1',48,452]])+
- arrow('755,226 755,310',[['- songs',763,270],['1',763,302]]),
+ box(90,380,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
+ box(370,380,110,'Stack',[],[],{tmpl:'ContentType : Song'})+
+ box(700,380,110,'List',[],[],{tmpl:'ContentType : Song'})+
+ box(10,540,450,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getTitel() : String','+ getInterpret() : String','+ getDauer() : int'])+
+ arrow('145,296 145,380',[['- warteschlange',153,340],['1',153,372]])+
+ arrow('420,296 420,380',[['- verlauf',428,340],['1',428,372]])+
+ arrow('40,296 40,540',[['- aktuell',48,470],['0..1',48,532]])+
+ arrow('755,226 755,380',[['- songs',763,300],['1',763,372]]),
  'Implementationsdiagramm der ganzen App: Player kennt eine Queue und einen Stack mit ContentType Song und höchstens einen aktuellen Song. Playlist kennt eine List mit ContentType Song.');
 
 const dbox=(x,y,w,h,t,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x+w/2}" y="${y+19}" text-anchor="middle" font-weight="700" font-family="Sora,sans-serif" font-size="14">${esc(t)}</text>${sub?`<text x="${x+w/2}" y="${y+35}" text-anchor="middle" font-style="italic" font-size="11">${esc(sub)}</text>`:''}`;
@@ -628,13 +638,13 @@ const F_BIND=svgWrap('0 0 960 250',
  T('nur Songs',100,242,'text-anchor="middle" font-size="12"')+T('Songs und Podcasts gemischt',380,242,'text-anchor="middle" font-size="12"')+T('nur Podcastfolgen',690,242,'text-anchor="middle" font-size="12"'),
  'Aus der einen generischen Klasse Schlange mit Typparameter ContentType entstehen drei Schlangen: ContentType Song, Medium und Podcastfolge.');
 
-const DIA_ST=svgWrap('0 0 850 330',
- box(10,10,445,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ abspielen(pSong : Song) : void','+ zurueck() : Song','+ warteschlangeUmdrehen() : void'])+
- box(90,260,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
- box(330,260,110,'Stack',[],[],{tmpl:'ContentType : Song'})+
- box(600,230,230,'Song',['- interpret : String'],['+ getInterpret() : String'])+
- arrow('145,160 145,260',[['- warteschlange',153,215],['1',153,252]])+
- arrow('385,160 385,260',[['- verlauf',393,215],['1',393,252]])+
+const DIA_ST=svgWrap('0 0 850 420',
+ box(10,10,445,'Player',[],[...K3M,'+ zurueck() : Song','+ warteschlangeUmdrehen() : void'])+
+ box(90,340,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
+ box(330,340,110,'Stack',[],[],{tmpl:'ContentType : Song'})+
+ box(600,230,230,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ getTitel() : String','+ getInterpret() : String','+ getDauer() : int'])+
+ arrow('145,262 145,340',[['- warteschlange',153,305],['1',153,332]])+
+ arrow('385,262 385,340',[['- verlauf',393,305],['1',393,332]])+
  arrow('455,100 700,100 700,230',[['- aktuell',463,92],['0..1',708,222]]),
  'Implementationsdiagramm mit Verlauf: Player kennt genau eine Queue und genau einen Stack, beide mit ContentType Song, und höchstens einen aktuellen Song.');
 
@@ -749,15 +759,15 @@ S.push({id:'modell-impl',std:'K2 Konzeption · Std. 2–3',phase:'Zyklus 1',titl
  <li><b>Parameter und Rückgabe:</b> Methoden stehen als <code>+ name(pName : Typ) : Rückgabetyp</code>. Ohne Rückgabe schreibt ihr <code>: void</code>.</li></ul></details>
  %EDITOR:k2%
  <details class="niv"><summary><b>Hilfe</b> · Lückendiagramm, wenn ihr nicht weiterkommt</summary><p>Übertragt das Diagramm und füllt die Lücken (____).</p><div class="fig">${F_NIV1}</div></details>`,
- review:{h:2796511849,title:'Checkliste: Habt ihr alles überführt?',dod:['Jede Klasse hat einen Konstruktor, der wie die Klasse heißt.','Jedes Attribut hat einen Datentyp und ist private (-).','Attribute, die auf Objekte zeigen (aktuell, erster, nachfolger), sind als Pfeil mit Namen und Multiplizität eingetragen und stehen nicht mehr im Kasten.','Jede Methode ist public (+), Parameter stehen als „pName : Typ“, und es gibt einen Rückgabetyp oder „: void“.','Für Attribute, die eine andere Klasse lesen oder ändern muss, gibt es get- und set-Methoden (z. B. getNachfolger und setNachfolger).','Zu jeder User Story aus K1 gibt es eine passende Methode.'],sol:`<div class="fig">${F_SCHL}</div>
+ review:{h:2796511849,title:'Checkliste: Habt ihr alles überführt?',wait:'Während ihr auf das Review wartet, dürft ihr schon mit F1 anfangen. Erst K3 braucht die Freigabe.',dod:['Jede Klasse hat einen Konstruktor, der wie die Klasse heißt.','Jedes Attribut hat einen Datentyp und ist private (-).','Attribute, die auf Objekte zeigen (aktuell, erster, nachfolger), sind als Pfeil mit Namen und Multiplizität eingetragen und stehen nicht mehr im Kasten.','Jede Methode ist public (+), Parameter stehen als „pName : Typ“, und es gibt einen Rückgabetyp oder „: void“.','Für Attribute, die eine andere Klasse lesen oder ändern muss, gibt es get- und set-Methoden (z. B. getNachfolger und setNachfolger).','Zu jeder User Story aus K1 gibt es eine passende Methode.'],sol:`<div class="fig">${F_SCHL}</div>
  <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen vom Player auf Songs (erster und aktuell) und eine Referenz von Song zu Song (nachfolger).</p>`},
  merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
- bluej:{proj:'Noch kein Code',steps:['K2 ist Planung: Euer Implementationsdiagramm ist die Vorlage für Stufe 1 in F1.'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['K2 ist Planung: Euer Implementationsdiagramm ist die Vorlage für Stufe 1. Die öffnet ihr in F1.'],code:''},
  ex:[]});
 
 S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1',title:'Generische Klassen verstehen',
  short:'Generische Klassen',
- lead:'Euer selbst verketteter Player funktioniert. Aber SoundQ soll auch Podcastfolgen und später Hörbücher einreihen. Brauchen wir dafür jedes Mal neuen Code?',
+ lead:'Euer Plan aus K2 steht: Der Player kennt den ersten Song, und jeder Song kennt seinen Nachfolger. Aber SoundQ soll auch Podcastfolgen und später Hörbücher einreihen. Brauchen wir dafür jedes Mal neuen Code?',
  html:`<p>So arbeitet der Player aus K2: Er kennt nur den ersten Song, und jeder Song kennt seinen Nachfolger.</p>
  <pre><code>${hl('public void songHinzufuegen(Song pSong) {\n    if (erster == null) {\n        erster = pSong;\n    } else {\n        Song s = erster;\n        while (s.getNachfolger() != null) {\n            s = s.getNachfolger();\n        }\n        s.setNachfolger(pSong);\n    }\n}')}</code></pre>
  <h3>Neue Anforderung: Podcastfolgen</h3>
@@ -796,20 +806,26 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  </tbody></table>
  <h3>Von der generischen Schlange zur Abiturklasse Queue</h3>
  <p>Die Abiturklasse <code>Queue&lt;ContentType&gt;</code> ist genau so eine generische Schlange. Ihr müsst sie nicht selbst schreiben. Der Player ist dann nur noch mit der Queue verbunden, so wie im Diagramm „Nachher“ oben.</p>
- <p>Nur die Methoden heißen anders als in eurer Schlange aus BlueJ Stufe 2. Ordnet zu:</p>
+ <p>Ihre Methoden haben englische Namen. <b>Was tut welche Methode?</b> Ordnet zuerst selbst zu. Danach könnt ihr in der Dokumentation nachlesen.</p>
  %EX:g8%
+ <details class="niv"><summary><b>Dokumentation</b> · Queue zum Nachlesen</summary>
+ <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
+ <tr><td><code>Queue()</code></td><td>erzeugt eine leere Schlange</td></tr>
+ <tr><td><code>isEmpty(): boolean</code></td><td>liefert true, wenn die Schlange leer ist</td></tr>
+ <tr><td><code>enqueue(pContent)</code></td><td>stellt pContent hinten an (bei null passiert nichts)</td></tr>
+ <tr><td><code>dequeue()</code></td><td>entfernt das vordere Objekt, <b>liefert aber nichts zurück</b> (bei leerer Schlange passiert nichts)</td></tr>
+ <tr><td><code>front(): ContentType</code></td><td>liefert das vordere Objekt, ohne es zu entfernen (bei leerer Schlange: null)</td></tr>
+ </tbody></table>
+ </details>
  ${DSOV('queue')}`,
  merk:[
   ['Nachteile ohne Generizität','<b>Wiederverwendbarkeit:</b> Kennt Song selbst seinen Nachfolger, ist Song auf die Schlange zugeschnitten. In anderen Zusammenhängen (Mediathek, Suche) ist das Attribut nachfolger überflüssig. <b>Kohäsion:</b> Song kümmert sich um zwei Aufgaben, um die eigenen Daten und um die Verkettung. Der Player auch: ums Abspielen und ums Verketten. <b>Kopieren:</b> Für jeden Inhaltstyp braucht der Player eigenen, fast gleichen Code.'],
   ['Generische Klasse','Eine generische Klasse hat einen <b>Typparameter</b>, z. B. <code>&lt;ContentType&gt;</code>. Er ist ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird: <code>new Schlange&lt;Song&gt;()</code>. Die Klasse wird nur einmal geschrieben und funktioniert für jeden Inhaltstyp. Ein Knoten übernimmt die Verkettung. Der Inhalt muss nichts über die Schlange wissen und bleibt dadurch in anderen Zusammenhängen <b>wiederverwendbar</b>.'],
   ['Nur Klassen als Typ','Als Inhaltstyp gehen nur Klassen. Statt <code>int</code> nimmst du <code>Integer</code>, statt <code>char</code> nimmst du <code>Character</code>.']
  ],
- bluej:{proj:'Stufe 1 „Selbst verkettet“ und Stufe 2 „Generische Schlange“',steps:[
-  'Stufe 1: <code>Player</code> und <code>Song</code> mit Nachfolger sind fertig, so wie in K2 geplant. Aufgabe 1: <code>Podcastfolge</code> um den Nachfolger ergänzen und im Player <code>ersterPodcast</code>, <code>podcastHinzufuegen</code> und <code>naechstePodcastfolge</code> durch Kopieren anlegen. Zählt, wie viele Stellen ihr ändern musstet.',
-  'Stufe 1, Aufgabe 2: <code>doppeltTesten()</code> ausführen. Derselbe Song wird zweimal eingereiht, danach werden sechs Songs abgespielt. Welche Titel erscheinen in der Konsole, und warum?',
-  'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> schreiben. Aufgabe 3: <code>doppeltTesten()</code> noch einmal ausführen. Jetzt klappt es.',
-  'Zusatz: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
-  code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
+ bluej:{proj:'Stufe 1 „Selbst verkettet“',steps:[
+  'Stufe 1: <code>Player</code> und <code>Song</code> mit Nachfolger sind fertig, so wie in K2 geplant. Führt <code>doppeltTesten()</code> aus: Derselbe Song wird zweimal eingereiht, danach werden sechs Songs abgespielt. Welche Titel erscheinen in der Konsole, und warum? Passt das zum Punkt Kohäsion oben?',
+  'Die übrigen Aufgaben zu Stufe 1 und 2 bearbeitet ihr in Ü1.'],code:''},
  ex:[
   {id:'f1a',type:'mc',title:'Womit ist der Player verbunden?',prompt:'Womit ist der Player im neuen Modell verbunden?',
    options:[['Über <code>- warteschlange</code> mit genau einer Queue.',true,'Richtig. Der Player kennt nur noch die Queue.'],['Über <code>- erster</code> mit dem ersten Song.',false,'So war es vorher. Im neuen Modell gibt es den Pfeil erster nicht mehr.'],['Mit der Queue und zusätzlich direkt mit jedem Song.',false,'Zwischen Player und Song gibt es keinen Pfeil mehr. Die Songs stehen in der Queue.']]},
@@ -828,23 +844,16 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
   {id:'f1d',type:'match',title:'Datenstrukturen einordnen',prompt:'Welche Datenstruktur passt zur Beschreibung? Nutzt die Tabelle oben.',
    choices:['Array','Queue','Stack','List'],
    items:[['Die Größe steht beim Erzeugen fest.',0,'Ein Array ist statisch. Seine Länge lässt sich nicht mehr ändern.'],['Wer zuerst kommt, ist zuerst wieder draußen.',1,'FIFO, das ist die Queue.'],['Was zuletzt hineinkommt, kommt zuerst wieder heraus.',2,'LIFO, das ist der Stack.'],['Man kann an jeder Stelle einfügen und entfernen.',3,'Die List erlaubt das über das aktuelle Element.']]},
-  {id:'g8',type:'match',title:'Eure Schlange und die Abiturklasse',prompt:'Welche Methode der Abiturklasse <code>Queue</code> macht dasselbe wie eure Methode?',
+  {id:'g8',type:'match',title:'Methoden der Queue',prompt:'Welche Methode der Abiturklasse <code>Queue</code> passt zur Beschreibung?',
    choices:['enqueue','dequeue','front','isEmpty'],
-   items:[['<code>hintenAnstellen(p)</code>',0,'enqueue stellt hinten an.'],['<code>vorneEntfernen()</code>',1,'dequeue entfernt vorne.'],['<code>gibVorderen()</code>',2,'front liefert den vorderen Inhalt.'],['<code>istLeer()</code>',3,'isEmpty prüft, ob die Schlange leer ist.']]}
+   items:[['stellt ein Objekt hinten an',0,'enqueue stellt hinten an. In einer eigenen Schlange hieße sie vielleicht hintenAnstellen.'],['entfernt das vordere Objekt und liefert nichts zurück',1,'dequeue entfernt vorne. Den Inhalt liest man vorher mit front.'],['liefert das vordere Objekt, ohne es zu entfernen',2,'front liest nur.'],['prüft, ob die Schlange leer ist',3,'isEmpty liefert true oder false.']]}
  ]});
 
 S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit generischen Klassen und der Queue üben',k:'queue',
  short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
  lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
- html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1, also Wiederverwendbarkeit, Kohäsion, kopierte Schlangen und den Typparameter. Danach geht es um die Queue.</p>
- <p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
- <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
- <tr><td><code>Queue()</code></td><td>erzeugt eine leere Schlange</td></tr>
- <tr><td><code>isEmpty(): boolean</code></td><td>liefert true, wenn die Schlange leer ist</td></tr>
- <tr><td><code>enqueue(pContent)</code></td><td>stellt pContent hinten an (bei null passiert nichts)</td></tr>
- <tr><td><code>dequeue()</code></td><td>entfernt das vordere Objekt, <b>liefert aber nichts zurück</b> (bei leerer Schlange passiert nichts)</td></tr>
- <tr><td><code>front(): ContentType</code></td><td>liefert das vordere Objekt, ohne es zu entfernen (bei leerer Schlange: null)</td></tr>
- </tbody></table>
+ html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1, also Wiederverwendbarkeit, Kohäsion, kopierten Code und den Typparameter. Danach geht es um die Queue und zum Schluss um das Hilfsschlangen-Muster.</p>
+ <p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Ihr braucht die Methoden der <code>Queue&lt;ContentType&gt;</code> aus F1: <code>enqueue</code> stellt hinten an, <code>dequeue</code> entfernt vorne und liefert nichts zurück, <code>front</code> liefert das vordere Objekt, <code>isEmpty</code> prüft, ob die Schlange leer ist.</p>
  <h3>Die Abiturklassen in BlueJ einbinden</h3>
  <ol>
  <li>Öffne das Projekt <b>SoundQ_Stufe3_Warteschlange</b>. Es lässt sich noch nicht übersetzen, weil die Klasse Queue fehlt. Das ist Absicht.</li>
@@ -855,13 +864,22 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
  <p>Stack (Stufe 4) und List (Stufe 5) fügst du später genauso hinzu.</p>
  <p><b>So nutzt du Queue in deinem Code:</b> Ein <code>import</code> brauchst du nicht, weil Queue jetzt im selben Projekt liegt. Du schreibst einfach:</p>
  <pre><code>${hl('private Queue<Song> warteschlange;          // Attribut\nwarteschlange = new Queue<Song>();          // im Konstruktor')}</code></pre>
- <p><b>Achtung:</b> Java hat eigene Klassen namens <code>List</code> und <code>Stack</code>. Steht oben in deiner Klasse <code>import java.util.List;</code> oder <code>import java.util.Stack;</code>, nimmt Java diese statt der Abiturklasse, und es gibt seltsame Fehler. Lösch solche Zeilen.</p>`,
+ <p><b>Achtung:</b> Java hat eigene Klassen namens <code>List</code> und <code>Stack</code>. Steht oben in deiner Klasse <code>import java.util.List;</code> oder <code>import java.util.Stack;</code>, nimmt Java diese statt der Abiturklasse, und es gibt seltsame Fehler. Lösch solche Zeilen.</p>
+ <h3>Das Hilfsschlangen-Muster</h3>
+ <p>Bei einer Queue kommt man nur an den vorderen Song heran. Um alle Songs anzusehen, nimmt man jeden vorne heraus und stellt ihn in eine Hilfsschlange. Am Ende wird die Hilfsschlange zur neuen Warteschlange:</p>
+ <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!warteschlange.isEmpty()) {\n    Song s = warteschlange.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    warteschlange.dequeue();\n}\nwarteschlange = hilfsschlange;')}</code></pre>`,
  merk:[
+  ['Hilfsschlange','Um alle Songs anzusehen, ohne sie zu verlieren: vorne lesen, in eine Hilfsschlange stellen, vorne entfernen. Am Ende wird die Hilfsschlange zur neuen Warteschlange.'],
   ['FIFO','Bei einer Schlange (Queue) wird hinten angestellt und vorne entfernt. Was zuerst hineinkommt, kommt zuerst wieder heraus. Du kommst immer nur an das vordere Objekt heran.'],
   ['front und dequeue','<code>front()</code> liest nur, <code>dequeue()</code> entfernt nur. Willst du den vorderen Song haben <i>und</i> entfernen, brauchst du beide: erst <code>front()</code>, dann <code>dequeue()</code>.']
  ],
- bluej:{proj:'Stufe 3 „Warteschlange“',steps:[
-  'Schritt 0: <code>Queue.java</code> aus dem Ordner Abiturklassen einbinden (Anleitung links) und übersetzen.',
+ bluej:{proj:'Stufe 1 und 2, dann Stufe 3 „Warteschlange“',steps:[
+
+  'Stufe 1, Aufgabe 1: <code>Podcastfolge</code> um den Nachfolger ergänzen und im Player <code>ersterPodcast</code>, <code>podcastHinzufuegen</code> und <code>naechstePodcastfolge</code> durch Kopieren anlegen. Zählt, wie viele Stellen ihr ändern musstet.',
+  'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 3: <code>doppeltTesten()</code> noch einmal ausführen. Jetzt klappt es. Der Player in Stufe 2 verwaltet Medien in einer <code>Schlange&lt;Medium&gt;</code>, deshalb heißen seine Methoden <code>mediumHinzufuegen</code> und <code>naechstes</code>.',
+  'Zusatz, Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> schreiben.',
+  'Zusatz: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?',
+  'Stufe 3, Schritt 0: <code>Queue.java</code> aus dem Ordner Abiturklassen einbinden (Anleitung links) und übersetzen.',
   'Die Dokumentation von Queue lesen und Queue im Direkteingabe-Fenster (Codepad) ausprobieren. In I1 programmiert ihr damit im <code>Player</code>.'],
   code:'Queue<Song> q = new Queue<Song>();\nq.enqueue(new Song("Neonlicht", "Die Kassetten", 215));\nq.enqueue(new Song("Otto", "Rentner Rockband", 182));\nq.front().getTitel()   // liefert "Neonlicht"'},
  ex:[
@@ -918,7 +936,20 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
   {id:'q6',type:'mc',title:'Queue einbinden',prompt:'Du hast <code>Queue.java</code> über „Klasse aus Datei hinzufügen“ ins Projekt geholt und übersetzt. Was musst du oben in der Klasse Player ergänzen, damit du Queue nutzen kannst?',
    options:[['<code>import java.util.Queue;</code>',false,'Das wäre die Queue von Java, nicht die Abiturklasse. Die hat andere Methoden.'],['Nichts. Queue liegt im selben Projekt und kann direkt benutzt werden.',true,'Richtig. Du schreibst einfach <code>private Queue&lt;Song&gt; warteschlange;</code>'],['<code>import Queue;</code>',false,'So etwas gibt es in Java nicht. Ein import ist hier gar nicht nötig.']]},
   {id:'q5',type:'mc',title:'Passt das?',prompt:'Ein Schüler schreibt: <code>Song s = warteschlange.dequeue();</code> Was passiert?',
-   options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = warteschlange.front();</code>, dann <code>warteschlange.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]}
+   options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = warteschlange.front();</code>, dann <code>warteschlange.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]},
+  {id:'qa9',type:'order',title:'gibAnzahlInWarteschlange',prompt:'Bringe die Zeilen in die richtige Reihenfolge. Benutze das Hilfsschlangen-Muster.',
+   head:'public int gibAnzahlInWarteschlange() {',tail:'}',
+   lines:[['int anzahl = 0;',1],['Queue<Song> hilfsschlange = new Queue<Song>();',1],['while (!warteschlange.isEmpty()) {',1],['anzahl++;',2],['hilfsschlange.enqueue(warteschlange.front());',2],['warteschlange.dequeue();',2],['}',1],['warteschlange = hilfsschlange;',1],['return anzahl;',1]],
+   explain:'Erst die Hilfsschlange anlegen, dann jeden Song zählen, umstellen und entfernen. Zum Schluss wird die Hilfsschlange zur neuen Warteschlange.'},
+  {id:'qa5',type:'bug',title:'Fehler finden: gesamtspielzeit',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
+   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        Song s = warteschlange.front();','        summe = summe + s.getDauer();','        hilfsschlange.enqueue(s);','        hilfsschlange.dequeue();','    }','    warteschlange = hilfsschlange;','    return summe;','}'],
+   bug:7,explain:'Hier muss <code>warteschlange.dequeue()</code> stehen. So wird warteschlange nie leer, und die Schleife läuft endlos.'},
+  {id:'qa6',type:'bug',title:'Fehler finden: Summe',prompt:'Diese Methode liefert immer nur die Dauer des letzten Songs. Klicke die fehlerhafte Zeile an.',
+   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        Song s = warteschlange.front();','        summe = s.getDauer();','        hilfsschlange.enqueue(s);','        warteschlange.dequeue();','    }','    warteschlange = hilfsschlange;','    return summe;','}'],
+   bug:5,explain:'Hier wird die Summe jedes Mal überschrieben. Richtig: <code>summe = summe + s.getDauer();</code>'},
+  {id:'qa10',type:'bug',title:'Fehler finden: Songs weg',prompt:'Nach dieser Methode ist die Warteschlange leer. Klicke die Zeile an, die fehlt bzw. falsch ist.',
+   code:['public int gibAnzahlInWarteschlange() {','    int anzahl = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        anzahl++;','        hilfsschlange.enqueue(warteschlange.front());','        warteschlange.dequeue();','    }','    hilfsschlange = warteschlange;','    return anzahl;','}'],
+   bug:8,explain:'Die Zuweisung ist verkehrt herum. Richtig: <code>warteschlange = hilfsschlange;</code> So wird die volle Hilfsschlange wieder zur Warteschlange.'}
  ]});
 
 S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'Plan auf die Queue umstellen',
@@ -928,19 +959,25 @@ S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'
  <ol>
  <li><b>Streichen.</b> Was übernimmt jetzt die Queue? Der Pfeil <code>- erster</code> vom Player und der Pfeil <code>- nachfolger</code> mit getNachfolger und setNachfolger fallen weg.</li>
  <li><b>Ergänzen.</b> Nehmt die Klasse <code>Queue</code> dazu. Ein neuer Pfeil <code>- warteschlange</code> mit Multiplizität 1 führt vom Player zur Queue. Daran kommt der gestrichelte Kasten <code>ContentType : Song</code>.</li>
+ <li><b>Neue Stories.</b> Plant für die neuen User Stories 7 bis 10 unten je eine Methode im Player. Story 3 aus K1 (welcher Song läuft gerade?) bekommt jetzt auch eine Methode, die den aktuellen Song liefert.</li>
  <li><b>Umbenennen.</b> Schreibt neben eure Player-Methoden, welche Queue-Methode sie jetzt benutzen.</li>
  <li><b>Prüfen.</b> Geht die Checkliste unten durch. Was bleibt gleich?</li>
  </ol></div>
+ ${STORIES('Mit der Queue wird der Player einfacher. Deshalb kann er jetzt mehr. Diese Wünsche kommen dazu:',[
+  ['Als Hörer will ich einen Song sofort abspielen, ohne dass sich „Als Nächstes“ ändert.','Der Song wird zum aktuellen Song. Die Warteschlange bleibt, wie sie ist.'],
+  ['Als Hörer will ich alle wartenden Songs der Reihe nach sehen.','Die Songs werden von vorne nach hinten ausgegeben. Danach steht die Warteschlange unverändert da.'],
+  ['Als Hörer will ich wissen, wie viele Songs noch warten.','Die Anzahl wird geliefert, eine leere Warteschlange liefert 0. Die Warteschlange bleibt unverändert.'],
+  ['Als Hörer will ich wissen, wie lange die Warteschlange noch dauert.','Die Summe der Dauern in Sekunden wird geliefert. Die Warteschlange bleibt unverändert.']],7)}
  <p>Vorher, selbst verkettet (K2):</p><div class="fig">${F_SCHL}</div>
  %EDITOR:k3%`,
- review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, der Pfeil erster vom Player ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K2.','Ihr nennt zwei Vorteile gegenüber K2 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
- <p class="small">Der Pfeil erster ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
+ review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, der Pfeil erster vom Player ist entfernt.','Die vier Methoden aus K2 haben dieselben Signaturen wie vorher.','Neu für Story 3 und die Stories 7 bis 10: abspielen(pSong : Song) : void, gibAktuellenSong() : Song, warteschlangeAusgeben() : void, gibAnzahlInWarteschlange() : int und gesamtspielzeit() : int.','Ihr nennt zwei Vorteile gegenüber K2 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA_K3}</div>
+ <p class="small">Der Pfeil erster ist weg, und Song hat kein Attribut nachfolger mehr. Neu sind die Methoden für Story 3 und die Stories 7 bis 10. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
  merk:[['Generische Klasse im Diagramm','Eine Abiturklasse wie Queue zeichnet man als Kasten mit leeren Fächern. Der gestrichelte Kasten oben rechts sagt, welcher Typ eingesetzt ist, z. B. „ContentType : Song“. Zum Inhaltstyp wird kein Pfeil gezeichnet.']],
  bluej:{proj:'Noch kein neuer Code',steps:['K3 ist Planung: Euer umgebautes Diagramm ist die Vorlage für I1.','In I1 öffnet ihr Stufe 3 „Warteschlange“ und programmiert den Player mit <code>Queue&lt;Song&gt;</code>.'],code:''},
  ex:[
-    {id:'qa1',after:1,type:'mc',fig:'dia1',title:'Diagramm lesen: Attribut',prompt:'Wie heißt das Attribut von Player, in dem die Warteschlange gespeichert ist?',
+    {id:'qa1',after:1,type:'mc',fig:'diak3',title:'Diagramm lesen: Attribut',prompt:'Wie heißt das Attribut von Player, in dem die Warteschlange gespeichert ist?',
    options:[['Queue',false,'Queue ist die Klasse, nicht der Attributname.'],['warteschlange',true,'Richtig. Der Name steht am Pfeil.'],['naechsterSong',false,'Das ist eine Methode.']]},
-    {id:'qa2',after:1,type:'mc',fig:'dia1',title:'Diagramm lesen: gestrichelter Kasten',prompt:'Was bedeutet der gestrichelte Kasten <code>ContentType : Song</code> an der Queue?',
+    {id:'qa2',after:1,type:'mc',fig:'diak3',title:'Diagramm lesen: gestrichelter Kasten',prompt:'Was bedeutet der gestrichelte Kasten <code>ContentType : Song</code> an der Queue?',
    options:[['Die Queue hat ein Attribut ContentType.',false,'ContentType ist kein Attribut, sondern der Typparameter der generischen Klasse.'],['In dieser Queue ist für ContentType der Typ Song eingesetzt. Sie speichert also Songs.',true,'Richtig. Im Code steht dafür <code>Queue&lt;Song&gt;</code>.'],['Song erbt von Queue.',false,'Vererbung wird mit einem Pfeil mit leerem Dreieck gezeichnet.']]},
   {id:'m1',type:'match',title:'Was passiert beim Umbau?',prompt:'Ordnet die Teile aus eurem K2-Diagramm zu.',
    choices:['fällt weg','bleibt','wird ersetzt'],
@@ -958,8 +995,8 @@ S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'
     ['naechsterSong(): vorderen Song entfernen',1,'dequeue entfernt vorne und liefert nichts. Vorher liest front den Song.'],
     ['gibVorderenSong()',2,'front liefert den vorderen Inhalt, ohne ihn zu entfernen.'],
     ['warteschlangeLeer()',3,'isEmpty prüft, ob die Schlange leer ist.']]},
-  {id:'m4',after:1,type:'mc',fig:'dia1',title:'Kein Pfeil zum Song?',prompt:'Warum zeigt im neuen Diagramm kein Pfeil von Queue zu Song?',
-   options:[['Weil die Queue gar keine Songs speichert.',false,'Doch, sie speichert Songs. Das sagt der gestrichelte Kasten.'],['Weil der Inhaltstyp über den gestrichelten Kasten ContentType : Song angegeben wird. So zeichnet man generische Klassen.',true,'Richtig. Der Kasten ersetzt den Pfeil.'],['Weil Song von Queue erbt.',false,'Song erbt von Medium, nicht von Queue.']]},
+  {id:'m4',after:1,type:'mc',fig:'diak3',title:'Kein Pfeil zum Song?',prompt:'Warum zeigt im neuen Diagramm kein Pfeil von Queue zu Song?',
+   options:[['Weil die Queue gar keine Songs speichert.',false,'Doch, sie speichert Songs. Das sagt der gestrichelte Kasten.'],['Weil der Inhaltstyp über den gestrichelten Kasten ContentType : Song angegeben wird. So zeichnet man generische Klassen.',true,'Richtig. Der Kasten ersetzt den Pfeil.'],['Weil Song von Queue erbt.',false,'Song erbt von niemandem, und Queue ist auch keine Oberklasse von Song.']]},
   {id:'m5',type:'mc',title:'Was ändert sich am Player?',prompt:'Ändert sich die Methode <code>+ naechsterSong() : Song</code> im Player-Kasten?',
    options:[['Ja, sie heißt jetzt dequeue.',false,'dequeue ist eine Methode der Queue, nicht des Players.'],['Nein. Kopf und Rückgabetyp bleiben gleich. Nur innen benutzt sie jetzt front und dequeue.',true,'Richtig. Von außen merkt niemand, dass die Schlange ausgetauscht wurde.'],['Ja, sie liefert jetzt Queue&lt;Song&gt;.',false,'Sie liefert weiter einen Song.']]},
   {id:'m6',type:'reflect',title:'Vergleich in der Gruppe',prompt:'Legt euer altes und euer neues Diagramm nebeneinander. Was ist mit der Queue einfacher geworden? Was müsst ihr jetzt nicht mehr selbst programmieren?',
@@ -968,19 +1005,17 @@ S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'
 
 S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',title:'Warteschlange in BlueJ programmieren',k:'queue',
  short:'Player programmieren, Spielzeit der Warteschlange berechnen',
- lead:'Jetzt bekommt SoundQ eine Klasse Player. Sie speichert die Songs für „Als Nächstes“ in einer Queue<Song>.',
+ lead:'Jetzt programmiert ihr euren Plan aus K3: Der Player speichert die Songs für „Als Nächstes“ in einer Queue<Song>.',
  html:`${devHTML('queue-app')}<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA1}</div>
- <p>Der Pfeil von Player zu Queue bedeutet: Player hat ein Attribut <code>warteschlange</code>, das auf <b>eine</b> Schlange zeigt. Der gestrichelte Kasten <code>ContentType : Song</code> an der Queue sagt, welcher Inhaltstyp eingesetzt ist: In dieser Schlange stehen Songs. Zum Inhaltstyp selbst wird kein Pfeil gezeichnet. Über <code>aktuell</code> kennt Player höchstens einen Song, der gerade läuft (<code>0..1</code>). Das Minus vor dem Namen heißt private, das Plus public. Song erbt Titel und Dauer von der abstrakten Klasse Medium.</p>
- <p>So sieht das Hilfsschlangen-Muster in <code>warteschlangeAusgeben()</code> aus. Am Ende wird einfach die Hilfsschlange zur neuen Warteschlange:</p>
- <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!warteschlange.isEmpty()) {\n    Song s = warteschlange.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    warteschlange.dequeue();\n}\nwarteschlange = hilfsschlange;')}</code></pre>`,
- merk:[
-  ['Hilfsschlange','Um alle Songs anzusehen, ohne sie zu verlieren: vorne lesen, in eine Hilfsschlange stellen, vorne entfernen. Am Ende wird die Hilfsschlange zur neuen Warteschlange.']
- ],
+ <p>Der Pfeil von Player zu Queue bedeutet: Player hat ein Attribut <code>warteschlange</code>, das auf <b>eine</b> Schlange zeigt. Der gestrichelte Kasten <code>ContentType : Song</code> an der Queue sagt, welcher Inhaltstyp eingesetzt ist: In dieser Schlange stehen Songs. Zum Inhaltstyp selbst wird kein Pfeil gezeichnet. Über <code>aktuell</code> kennt Player höchstens einen Song, der gerade läuft (<code>0..1</code>). Das Minus vor dem Namen heißt private, das Plus public.</p>
+ <p>Im Projekt erbt Song Titel und Dauer von der abstrakten Klasse Medium (siehe F1). Deshalb steht Medium hier mit im Diagramm. In euren Plänen K3 bis K5 reicht Song mit titel, interpret und dauer.</p>
+ <p>Für <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code> braucht ihr das Hilfsschlangen-Muster aus Ü1. <code>warteschlangeAusgeben()</code> ist im Projekt fertig und zeigt es noch einmal.</p>`,
+ merk:[],
  bluej:{proj:'Stufe 3 „Warteschlange“',steps:[
   'Aufgabe 1 und 2: <code>songHinzufuegen(Song pSong)</code> und <code>naechsterSong(): Song</code> im <code>Player</code>. Auch mit leerer Warteschlange testen.',
   'Aufgabe 3: <code>warteschlangeAusgeben()</code> lesen und nach demselben Muster <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code> schreiben.',
   'Hausaufgabe (Aufgabe 4): Party-Modus mit <code>anzahlWuenscheVon(String)</code> und <code>wunschAnnehmen(String, Song)</code>. Jeder Gast darf höchstens zwei Wünsche in der Schlange haben.',
-  'Aufgabe 5: Implementationsdiagramm von Player, Queue&lt;Song&gt; und Song zeichnen (Vorlage links).'],
+  'Zum Schluss: Vergleicht euren Code mit eurem Diagramm aus K3. <code>abspielen</code>, <code>gibAktuellenSong</code>, <code>gibVorderenSong</code>, <code>warteschlangeLeer</code> und <code>warteschlangeAusgeben</code> sind schon fertig.'],
   code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n\n    public void songHinzufuegen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 2 */ }\n    public int gibAnzahlInWarteschlange() { /* Aufgabe 3 */ }\n    public int gesamtspielzeit() { /* Aufgabe 3 */ }\n}'},
  ex:[
   {id:'qa3',type:'build',title:'songHinzufuegen bauen',prompt:'Baue den Rumpf von <code>songHinzufuegen(Song pSong)</code>.',
@@ -993,19 +1028,6 @@ S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',tit
    explain:'<code>front()</code> liefert den vorderen Song. <code>dequeue()</code> entfernt ihn, liefert aber nichts.'},
   {id:'qa8',type:'mc',title:'Leere Warteschlange',prompt:'<code>naechsterSong()</code> besteht aus <code>aktuell = warteschlange.front(); warteschlange.dequeue(); return aktuell;</code>. Was passiert, wenn die Warteschlange leer ist?',
    options:[['Es gibt eine Fehlermeldung, weil dequeue() auf einer leeren Schlange verboten ist.',false,'Laut Dokumentation passiert bei dequeue() auf einer leeren Schlange einfach nichts.'],['aktuell wird null, und die Methode liefert null.',true,'Richtig. front() liefert bei leerer Schlange null, dequeue() tut nichts.'],['aktuell bleibt der alte Song.',false,'aktuell wird mit dem Ergebnis von front() überschrieben, also mit null.']]},
-  {id:'qa9',type:'order',title:'gibAnzahlInWarteschlange',prompt:'Bringe die Zeilen in die richtige Reihenfolge. Benutze das Hilfsschlangen-Muster.',
-   head:'public int gibAnzahlInWarteschlange() {',tail:'}',
-   lines:[['int anzahl = 0;',1],['Queue<Song> hilfsschlange = new Queue<Song>();',1],['while (!warteschlange.isEmpty()) {',1],['anzahl++;',2],['hilfsschlange.enqueue(warteschlange.front());',2],['warteschlange.dequeue();',2],['}',1],['warteschlange = hilfsschlange;',1],['return anzahl;',1]],
-   explain:'Erst die Hilfsschlange anlegen, dann jeden Song zählen, umstellen und entfernen. Zum Schluss wird die Hilfsschlange zur neuen Warteschlange.'},
-  {id:'qa5',type:'bug',title:'Fehler finden: gesamtspielzeit',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
-   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        Song s = warteschlange.front();','        summe = summe + s.getDauer();','        hilfsschlange.enqueue(s);','        hilfsschlange.dequeue();','    }','    warteschlange = hilfsschlange;','    return summe;','}'],
-   bug:7,explain:'Hier muss <code>warteschlange.dequeue()</code> stehen. So wird warteschlange nie leer, und die Schleife läuft endlos.'},
-  {id:'qa6',type:'bug',title:'Fehler finden: Summe',prompt:'Diese Methode liefert immer nur die Dauer des letzten Songs. Klicke die fehlerhafte Zeile an.',
-   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        Song s = warteschlange.front();','        summe = s.getDauer();','        hilfsschlange.enqueue(s);','        warteschlange.dequeue();','    }','    warteschlange = hilfsschlange;','    return summe;','}'],
-   bug:5,explain:'Hier wird die Summe jedes Mal überschrieben. Richtig: <code>summe = summe + s.getDauer();</code>'},
-  {id:'qa10',type:'bug',title:'Fehler finden: Songs weg',prompt:'Nach dieser Methode ist die Warteschlange leer. Klicke die Zeile an, die fehlt bzw. falsch ist.',
-   code:['public int gibAnzahlInWarteschlange() {','    int anzahl = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        anzahl++;','        hilfsschlange.enqueue(warteschlange.front());','        warteschlange.dequeue();','    }','    hilfsschlange = warteschlange;','    return anzahl;','}'],
-   bug:8,explain:'Die Zuweisung ist verkehrt herum. Richtig: <code>warteschlange = hilfsschlange;</code> So wird die volle Hilfsschlange wieder zur Warteschlange.'},
   {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>warteschlange</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'}
  ]});
 
@@ -1047,9 +1069,12 @@ S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klas
 
 S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit der Klasse Stack üben',k:'stack',
  short:'Stapel vorhersagen und LIFO von FIFO unterscheiden',
- lead:'Jetzt übt ihr mit dem Stapel aus F2. Sagt vorher, wie der Verlauf nach jedem Schritt aussieht.',
- html:`<p>Ihr braucht die Methoden aus F2: <code>push</code> legt oben auf, <code>pop</code> entfernt oben und liefert nichts zurück, <code>top</code> liefert das oberste Objekt. Der Player hilft euch beim Vorhersagen.</p>`,
- merk:[],
+ lead:'Jetzt übt ihr mit dem Stapel aus F2. Sagt vorher, wie der Verlauf nach jedem Schritt aussieht. Zum Schluss dreht ihr mit einem Stapel eine Schlange um.',
+ html:`<p>Ihr braucht die Methoden aus F2: <code>push</code> legt oben auf, <code>pop</code> entfernt oben und liefert nichts zurück, <code>top</code> liefert das oberste Objekt. Der Player hilft euch beim Vorhersagen.</p>
+ <h3>Das Umdrehen-Muster</h3>
+ <p>Was zuerst auf einen Stapel kommt, kommt zuletzt wieder herunter. Damit kann man eine Schlange umdrehen: erst alle Songs aus der Schlange auf den Stapel legen, dann alle vom Stapel zurück in die Schlange.</p>
+ <pre><code>${hl('Stack<Song> stapel = new Stack<Song>();\nwhile (!warteschlange.isEmpty()) {\n    stapel.push(warteschlange.front());\n    warteschlange.dequeue();\n}\nwhile (!stapel.isEmpty()) {\n    warteschlange.enqueue(stapel.top());\n    stapel.pop();\n}')}</code></pre>`,
+ merk:[['Umdrehen-Muster','Schlange → Stapel → Schlange. Was zuerst auf den Stapel kommt, kommt zuletzt wieder herunter. So wird die Reihenfolge umgedreht.']],
  bluej:{proj:'Stufe 4 „Verlauf“',steps:['Probiert eure Vorhersagen im Codepad mit einem <code>Stack&lt;Song&gt;</code> aus.'],code:''},
  ex:[
   {id:'s1',type:'predict',kind:'stack',title:'Zustand vorhersagen 1',prompt:'Der Stapel <code>verlauf</code> ist am Anfang leer. Wie sieht er danach aus? Baue ihn von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','push otto','push morgenrot','pop','push bahnsteig']},
@@ -1057,7 +1082,13 @@ S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit d
   {id:'s3',type:'mc',title:'FIFO oder LIFO?',prompt:'neonlicht, otto und morgenrot werden in dieser Reihenfolge eingefügt. Danach wird einmal entfernt. Welcher Song ist dann weg?',
    options:[['Bei der Queue neonlicht, beim Stack morgenrot.',true,'Richtig. Die Queue entfernt vorne (zuerst gekommen), der Stack oben (zuletzt gekommen).'],['Bei beiden neonlicht.',false,'Beim Stack wird oben entfernt, also der zuletzt eingefügte.'],['Bei der Queue morgenrot, beim Stack neonlicht.',false,'Genau umgekehrt.']]},
   {id:'s4',type:'mc',title:'Leerer Stapel',prompt:'Was passiert bei <code>verlauf.pop()</code>, wenn der Stapel leer ist?',
-   options:[['Es passiert nichts.',true,'Richtig, laut Dokumentation bleibt der Stapel einfach leer.'],['Es gibt eine Fehlermeldung.',false,'Nein, es passiert einfach nichts.'],['pop() liefert null.',false,'pop() liefert nie etwas zurück, es ist void.']]}
+   options:[['Es passiert nichts.',true,'Richtig, laut Dokumentation bleibt der Stapel einfach leer.'],['Es gibt eine Fehlermeldung.',false,'Nein, es passiert einfach nichts.'],['pop() liefert null.',false,'pop() liefert nie etwas zurück, es ist void.']]},
+  {id:'v4',type:'predict',kind:'queue',title:'Umdrehen vorhersagen',prompt:'In der Schlange stehen neonlicht, otto, morgenrot, bahnsteig (neonlicht vorne). Dann wird <code>warteschlangeUmdrehen()</code> aufgerufen und danach noch ein Song angestellt.',
+   init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},
+   ops:[{label:'warteschlangeUmdrehen();',fn:s=>s.items.reverse()},'enqueue rekorder']},
+  {id:'v5',type:'bug',title:'Fehler finden: Umdrehen',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
+   code:['public void warteschlangeUmdrehen() {','    Stack<Song> stapel = new Stack<Song>();','    while (!warteschlange.isEmpty()) {','        stapel.push(warteschlange.front());','        warteschlange.dequeue();','    }','    while (!stapel.isEmpty()) {','        warteschlange.enqueue(stapel.top());','        warteschlange.dequeue();','    }','}'],
+   bug:8,explain:'Kopierfehler: In der zweiten Schleife muss <code>stapel.pop()</code> stehen. So wird stapel nie leer, und die Schleife läuft endlos.'}
  ]});
 S.push({id:'modell-stack',std:'K4 Konzeption · Std. 9',phase:'Zyklus 2',title:'Verlauf mit dem Stack planen',
  short:'Implementationsdiagramm um einen Stack erweitern',
@@ -1066,13 +1097,16 @@ S.push({id:'modell-stack',std:'K4 Konzeption · Std. 9',phase:'Zyklus 2',title:'
  <ol>
  <li><b>Datenstruktur wählen.</b> Welcher Song soll bei „Zurück“ wiederkommen? Der zuletzt gespielte. Welche Abiturklasse passt dazu?</li>
  <li><b>Attribut eintragen.</b> Zeichnet einen neuen Pfeil vom Player zum Verlauf, mit Namen und Multiplizität, und den gestrichelten Kasten für den Inhaltstyp.</li>
- <li><b>Methoden planen.</b> Der Player bekommt <code>abspielen(pSong : Song)</code> und <code>zurueck() : Song</code>. Notiert für jede Player-Methode, welche Datenstruktur sie benutzt.</li>
+ <li><b>Methoden planen.</b> Plant für die Stories 11 und 12 unten die Methoden <code>zurueck() : Song</code> und <code>warteschlangeUmdrehen() : void</code> (Umdrehen-Muster aus Ü2). Notiert für jede Player-Methode, welche Datenstruktur sie benutzt. Auch <code>naechsterSong</code> und <code>abspielen</code> ändern sich: Der bisherige Song kommt auf den Verlauf.</li>
  <li><b>Ablauf skizzieren.</b> Was passiert bei „Zurück“ mit dem Song, der gerade läuft? Probiert es am Player aus.</li>
  </ol></div>
+ ${STORIES('Diese Wünsche kommen für den Verlauf dazu:',[
+  ['Als Hörer will ich zum Song zurückspringen, der vorher lief.','Der zuletzt gelaufene Song wird wieder aktuell. Der Song, der gerade lief, steht danach vorne in „Als Nächstes“. Ist der Verlauf leer, ändert sich nichts.'],
+  ['Als Hörer will ich die Reihenfolge von „Als Nächstes“ umdrehen.','Der hinterste Song steht danach vorne, der vorderste hinten. Es fehlt kein Song.']],11)}
  <p><button class="nmopen" data-a="nmopen">♪ Player öffnen</button></p>
  %EDITOR:k4%`,
- review:{h:3940493681,dod:['Player zeigt mit „- verlauf“ und Multiplizität 1 auf Stack (ContentType : Song).','Neue Methoden: abspielen(pSong : Song) : void, zurueck() : Song, warteschlangeUmdrehen() : void.','Ihr begründet, warum der Verlauf ein Stapel ist und keine Schlange (LIFO).','Ihr sagt, in welchen Methoden push, top und pop vorkommen.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA_ST}</div>
- <p class="small">Neu ist der Pfeil <code>- verlauf</code> mit Multiplizität 1 zur Klasse <code>Stack</code> mit <code>ContentType : Song</code>. Die Methode <code>warteschlangeUmdrehen()</code> kommt in I2 als Zusatz dazu.</p>`},
+ review:{h:3940493681,dod:['Player zeigt mit „- verlauf“ und Multiplizität 1 auf Stack (ContentType : Song).','Neue Methoden für die Stories 11 und 12: zurueck() : Song und warteschlangeUmdrehen() : void. Alle Methoden aus K3 sind noch da.','Ihr begründet, warum der Verlauf ein Stapel ist und keine Schlange (LIFO).','Ihr sagt, in welchen Methoden push, top und pop vorkommen.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA_ST}</div>
+ <p class="small">Neu ist der Pfeil <code>- verlauf</code> mit Multiplizität 1 zur Klasse <code>Stack</code> mit <code>ContentType : Song</code>. Neu im Player sind <code>zurueck()</code> und <code>warteschlangeUmdrehen()</code>.</p>`},
  merk:[],
  bluej:{proj:'Noch kein neuer Code',steps:['K4 ist Planung: Euer erweitertes Diagramm ist die Vorlage für I2.','In I2 öffnet ihr Stufe 4 „Verlauf“ und programmiert den Player mit <code>Stack&lt;Song&gt;</code>.'],code:''},
  ex:[
@@ -1093,22 +1127,21 @@ S.push({id:'modell-stack',std:'K4 Konzeption · Std. 9',phase:'Zyklus 2',title:'
    hints:['Erst prüfen, ob der Verlauf leer ist.','Den aktuellen Song vorne in die Warteschlange bringen.','Den obersten Song vom Verlauf lesen, er wird der aktuelle, dann vom Verlauf entfernen.']}
  ]});
 
-S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'Verlauf in BlueJ programmieren',k:'stack',
+S.push({id:'verlauf',std:'I2 Implementation · Std. 9–10',phase:'Phase C',title:'Verlauf in BlueJ programmieren',k:'stack',
  short:'Player mit Warteschlange und Stapel',
  lead:'Der Player bekommt einen Verlauf. Beim Abspielen wandert der alte Song in den Verlauf, mit „Zurück“ kommt er wieder heraus.',
  html:`${devHTML('verlauf')}<p>Der Player kennt jetzt drei Dinge: die Schlange <code>warteschlange</code>, den Stapel <code>verlauf</code> und den Song <code>aktuell</code>, der gerade läuft.</p>
  <ul><li><b>naechsterSong()</b> und <b>abspielen(Song pSong):</b> Der bisherige aktuelle Song wird auf den Verlauf gelegt. Dann läuft der neue Song.</li>
  <li><b>zurueck():</b> Der oberste Song aus dem Verlauf wird wieder der aktuelle Song. Der Song, der gerade lief, kommt vorne in die Warteschlange, damit er danach wieder dran ist.</li>
- <li><b>warteschlangeUmdrehen():</b> Alle Songs aus der Schlange kommen auf einen Stapel und dann zurück. Danach steht die Reihenfolge auf dem Kopf.</li>
- <li><b>Werkzeuge.istPalindrom(String pText):</b> Jedes Zeichen kommt in eine Queue und auf einen Stack. Die Queue liefert die Zeichen vorwärts, der Stack rückwärts. Stimmen alle Paare überein, ist der Text ein Palindrom, zum Beispiel „Otto“ oder „Reliefpfeiler“.</li></ul>`,
- merk:[
-  ['Umdrehen-Muster','Schlange → Stapel → Schlange. Was zuerst auf den Stapel kommt, kommt zuletzt wieder herunter. So wird die Reihenfolge umgedreht.']
- ],
+ <li><b>warteschlangeUmdrehen():</b> Das Umdrehen-Muster aus Ü2: Alle Songs aus der Schlange kommen auf einen Stapel und dann zurück.</li>
+ <li><b>Zusatz, Werkzeuge.istPalindrom(String pText):</b> Jedes Zeichen kommt in eine Queue und auf einen Stack. Die Queue liefert die Zeichen vorwärts, der Stack rückwärts. Stimmen alle Paare überein, ist der Text ein Palindrom, zum Beispiel „Otto“ oder „Reliefpfeiler“.</li></ul>`,
+ merk:[],
  bluej:{proj:'Stufe 4 „Verlauf“',steps:[
   'Aufgabe 1: <code>abspielen(Song)</code> und <code>naechsterSong()</code> so ändern, dass der bisherige Song auf den Verlauf kommt.',
   'Aufgabe 2: <code>zurueck()</code>. Zusatz: Der bisherige Song steht danach vorne in der Warteschlange.',
-  'Aufgabe 3 und 4: <code>warteschlangeUmdrehen()</code> mit einem Stapel und <code>Werkzeuge.istPalindrom(String)</code>. Testet mit „Otto“, „Reliefpfeiler“ und „Neonlicht“.',
-  'Aufgabe 5: Das Implementationsdiagramm um <code>Stack&lt;Song&gt;</code> erweitern.'],
+  'Aufgabe 3: <code>warteschlangeUmdrehen()</code> mit dem Umdrehen-Muster aus Ü2.',
+  'Zusatz, Aufgabe 4: <code>Werkzeuge.istPalindrom(String)</code>. Testet mit „Otto“, „Reliefpfeiler“ und „Neonlicht“.',
+  'Zum Schluss: Vergleicht euren Code mit eurem Diagramm aus K4.'],
   code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n    private Stack<Song> verlauf;\n\n    public void abspielen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 1 */ }\n    public Song zurueck() { /* Aufgabe 2 */ }\n    public void warteschlangeUmdrehen() { /* Aufgabe 3 */ }\n}'},
  ex:[
   {id:'v1',type:'order',title:'naechsterSong mit Verlauf',prompt:'Bringe die Zeilen der neuen Fassung von <code>naechsterSong()</code> in die richtige Reihenfolge.',
@@ -1123,13 +1156,7 @@ S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'V
    options:[['Neonlicht',false,'Neonlicht liegt ganz unten, also kommt es zuletzt.'],['Morgenrot',true,'Richtig, Morgenrot liegt oben.'],['Bahnsteig 7',false,'Bahnsteig 7 lief gerade. Er kommt vorne in die Warteschlange.']]},
   {id:'v7',type:'predict',kind:'queue',title:'zurueck() und die Warteschlange',prompt:'Gerade läuft bahnsteig. In <code>warteschlange</code> stehen rekorder und relief. Der Verlauf ist nicht leer. Wie sieht die Warteschlange nach <code>zurueck()</code> aus?',
    init:{items:['rekorder','relief'],cur:-1},ops:[{label:'zurueck();   // aktuell war bahnsteig',fn:s=>s.items.unshift('bahnsteig')}]},
-  {id:'v4',type:'predict',kind:'queue',title:'Umdrehen vorhersagen',prompt:'In der Schlange stehen neonlicht, otto, morgenrot, bahnsteig (neonlicht vorne). Dann wird <code>warteschlangeUmdrehen()</code> aufgerufen und danach noch ein Song angestellt.',
-   init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},
-   ops:[{label:'warteschlangeUmdrehen();',fn:s=>s.items.reverse()},'enqueue rekorder']},
-  {id:'v5',type:'bug',title:'Fehler finden: Umdrehen',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
-   code:['public void warteschlangeUmdrehen() {','    Stack<Song> stapel = new Stack<Song>();','    while (!warteschlange.isEmpty()) {','        stapel.push(warteschlange.front());','        warteschlange.dequeue();','    }','    while (!stapel.isEmpty()) {','        warteschlange.enqueue(stapel.top());','        warteschlange.dequeue();','    }','}'],
-   bug:8,explain:'Kopierfehler: In der zweiten Schleife muss <code>stapel.pop()</code> stehen. So wird stapel nie leer, und die Schleife läuft endlos.'},
-  {id:'v6',type:'mc',title:'Palindrom',prompt:'<code>Werkzeuge.istPalindrom("Otto")</code> legt jedes Zeichen (klein geschrieben) in eine <code>Queue&lt;Character&gt;</code> und auf einen <code>Stack&lt;Character&gt;</code>. Dann vergleicht es immer <code>front()</code> mit <code>top()</code>. Warum funktioniert das?',
+  {id:'v6',type:'mc',title:'Zusatz: Palindrom',prompt:'<code>Werkzeuge.istPalindrom("Otto")</code> legt jedes Zeichen (klein geschrieben) in eine <code>Queue&lt;Character&gt;</code> und auf einen <code>Stack&lt;Character&gt;</code>. Dann vergleicht es immer <code>front()</code> mit <code>top()</code>. Warum funktioniert das?',
    options:[['Die Queue liefert die Zeichen vorwärts, der Stack rückwärts.',true,'Richtig. Bei o-t-t-o kommen aus beiden dieselben Zeichen in derselben Reihenfolge, also ist es ein Palindrom.'],['Queue und Stack liefern beide die Zeichen rückwärts.',false,'Die Queue behält die Reihenfolge bei (FIFO).'],['Man könnte genauso gut Queue&lt;char&gt; nehmen.',false,'char ist ein einfacher Datentyp. Als Typparameter muss es die Hüllklasse Character sein.']]}
  ]});
 
@@ -1195,9 +1222,16 @@ S.push({id:'gesamt',std:'K5 Konzeption · Std. 13',phase:'Phase D',title:'Playli
  short:'Implementationsdiagramm der ganzen App planen',
  lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App. Eure Gruppe erweitert dafür das Diagramm aus K4.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K4 im Editor unten. Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
- <p>Plant außerdem die Methoden der Playlist aus F3 und Ü3: <code>gesamtdauer()</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und <code>umdrehen()</code>.</p></div>
+ <p>Plant außerdem für die Stories 13 bis 18 unten die Methoden der Playlist: <code>getSongs() : List&lt;Song&gt;</code> (für playlistHinzufuegen), <code>gesamtdauer()</code>, <code>songsVonAusgeben(pInterpret : String)</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und als Zusatz <code>umdrehen()</code>.</p></div>
+ ${STORIES('Diese Wünsche kommen für die Playlist dazu:',[
+  ['Als Hörer will ich wissen, wie lange meine Playlist dauert.','Die Summe der Dauern aller Songs in Sekunden wird geliefert. Eine leere Playlist liefert 0.'],
+  ['Als Hörer will ich alle Songs eines Interpreten aus meiner Playlist sehen.','Nur die Songs dieses Interpreten werden ausgegeben, in Playlist-Reihenfolge.'],
+  ['Als Hörer will ich einen Song an eine bestimmte Stelle der Playlist setzen.','Position 1 ist vorne. Ist die Position größer als die Anzahl der Songs, kommt der Song ans Ende.'],
+  ['Als Hörer will ich alle Songs eines Interpreten aus der Playlist löschen.','Danach steht kein Song dieses Interpreten mehr in der Playlist. Die anderen behalten ihre Reihenfolge.'],
+  ['Als Hörer will ich eine ganze Playlist zu „Als Nächstes“ hinzufügen.','Alle Songs stehen in Playlist-Reihenfolge hinten in der Warteschlange. Die Playlist bleibt unverändert.'],
+  ['Zusatz: Als Hörer will ich meine Playlist umdrehen.','Der letzte Song steht danach vorne. Es fehlt kein Song.']],13)}
  %EDITOR:k5%`,
- review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void, alleLoeschenVon(pInterpret : String) : void und umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K3 und K4.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
+ review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat getSongs() : List<Song>, gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void und alleLoeschenVon(pInterpret : String) : void, als Zusatz umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K3 und K4.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
  merk:[],
  bluej:{proj:'Noch kein neuer Code',steps:['K5 ist Planung: Zeichnet das Implementationsdiagramm der ganzen App. Es ist die Vorlage für I3.'],code:''},
  ex:[
@@ -1211,9 +1245,9 @@ S.push({id:'gesamt',std:'K5 Konzeption · Std. 13',phase:'Phase D',title:'Playli
    options:[['Ein Song kennt seine Playlist.',false,'Die Pfeile zeigen zu Song hin, nicht von Song weg.'],['Player hat ein Attribut vom Typ Playlist.',false,'Es gibt keinen Pfeil von Player zu Playlist. Playlist kommt nur als Parameter vor.'],['Player und Playlist nutzen beide Song, aber in verschiedenen Datenstrukturen.',true,'Richtig: Queue und Stack im Player, List in der Playlist.']]},
  ]});
 
-S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',title:'Playlist in BlueJ programmieren',
+S.push({id:'playlist-impl',std:'I3 Implementation · Std. 13–14',phase:'Zyklus 3',title:'Playlist in BlueJ programmieren',
  short:'Playlist mit List&lt;Song&gt; durchlaufen, einfügen, löschen und umdrehen',
- lead:'Euer Plan aus K4 steht. Jetzt programmiert eure Gruppe die Playlist und verbindet sie mit dem Player.',
+ lead:'Euer Plan aus K5 steht. Jetzt programmiert eure Gruppe die Playlist und verbindet sie mit dem Player.',
  html:`${devHTML('playlist-impl')}
  <ul><li><code>gesamtdauer()</code> und <code>songsVonAusgeben(String pInterpret)</code> benutzen das Durchlauf-Muster.</li>
  <li><code>einfuegenAn(Song pSong, int pPosition)</code> läuft bis zur Position. Steht die Markierung dann auf einem Song, fügt <code>insert</code> davor ein, sonst hängt <code>append</code> hinten an.</li>
@@ -1226,8 +1260,8 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',t
   'Aufgabe 1: <code>ausgeben()</code> lesen (Durchlauf-Muster), dann <code>gesamtdauer(): int</code> und <code>songsVonAusgeben(String pInterpret)</code> schreiben.',
   'Aufgabe 2: <code>einfuegenAn(Song pSong, int pPosition)</code>. Position 1 ist der erste Song. Ist die Position größer als die Anzahl der Songs, wird hinten angehängt.',
   'Aufgabe 3: <code>alleLoeschenVon(String pInterpret)</code>. Testet mit „Die Kassetten“: Dort stehen Songs direkt hintereinander.',
-  'Aufgabe 4: <code>Playlist.umdrehen()</code>.',
-  'Aufgabe 5: <code>Player.playlistHinzufuegen(Playlist)</code>. Vergleicht danach euren Code mit eurem Diagramm aus K4.',
+  'Zusatz, Aufgabe 4: <code>Playlist.umdrehen()</code>.',
+  'Aufgabe 5: <code>Player.playlistHinzufuegen(Playlist)</code>. Vergleicht danach euren Code mit eurem Diagramm aus K5.',
   'Zusatz, Aufgabe 6: <code>Player.playlistUmgedrehtEinreihen(Playlist)</code> mit einem Stapel. Die Playlist bleibt dabei unverändert.'],
   code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n    public void einfuegenAn(Song pSong, int pPosition) { /* Aufgabe 2 */ }\n    public void alleLoeschenVon(String pInterpret) { /* Aufgabe 3 */ }\n    public void umdrehen() { /* Aufgabe 4 */ }\n}'},
  ex:[
@@ -1254,11 +1288,11 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',t
    explain:'Erst bis zur Position laufen. Steht die Markierung dann auf einem Song, fügt insert davor ein. Ist man hinter dem Ende angekommen, gibt es kein aktuelles Element, und append hängt hinten an.'},
   {id:'d5',type:'predict',kind:'queue',title:'Playlist einreihen',prompt:'In <code>warteschlange</code> steht schon bahnsteig. Die Playlist p enthält neonlicht, otto, morgenrot (in dieser Reihenfolge). Wie sieht die Schlange nach <code>playlistHinzufuegen(p)</code> aus?',
    init:{items:['bahnsteig'],cur:-1},ops:[{label:'playlistHinzufuegen(p);',fn:s=>s.items.push('neonlicht','otto','morgenrot')}]},
-  {id:'d7',type:'order',title:'Playlist.umdrehen',prompt:'Bringe die Zeilen von <code>umdrehen()</code> in die richtige Reihenfolge.',
+  {id:'d7',type:'order',title:'Zusatz: Playlist.umdrehen',prompt:'Bringe die Zeilen von <code>umdrehen()</code> in die richtige Reihenfolge.',
    head:'public void umdrehen() {',tail:'}',
    lines:[['List<Song> neu = new List<Song>();',1],['songs.toFirst();',1],['while (songs.hasAccess()) {',1],['neu.toFirst();',2],['neu.insert(songs.getContent());',2],['songs.next();',2],['}',1],['songs = neu;',1]],
    explain:'Jeder Song wird in der neuen Liste ganz vorne eingefügt. Am Ende ersetzt die neue Liste die alte.'},
-  {id:'d8',type:'mc',title:'Warum toFirst()?',prompt:'Warum steht in <code>umdrehen()</code> vor jedem <code>neu.insert(...)</code> ein <code>neu.toFirst()</code>?',
+  {id:'d8',type:'mc',title:'Zusatz: Warum toFirst()?',prompt:'Warum steht in <code>umdrehen()</code> vor jedem <code>neu.insert(...)</code> ein <code>neu.toFirst()</code>?',
    options:[['insert fügt vor dem aktuellen Element ein. Mit toFirst() landet jeder Song ganz vorne.',true,'Richtig. Beim ersten Song ist neu noch leer: Dann fügt insert auch ohne aktuelles Element ein.'],['Sonst wird die Liste songs gelöscht.',false,'toFirst() verändert keine Inhalte, nur die Markierung.'],['insert funktioniert nur am Anfang der Liste.',false,'insert fügt vor dem aktuellen Element ein, egal wo es steht.']]},
   {id:'d6',type:'order',title:'Zusatz: playlistUmgedrehtEinreihen',prompt:'Bringe die Zeilen nach den beiden ersten Zeilen in die richtige Reihenfolge.',
    head:'Stack<Song> stapel = new Stack<Song>();\nList<Song> liste = pPlaylist.getSongs();',tail:'',
@@ -1296,7 +1330,9 @@ S.push({id:'auswahl',std:'A Abschluss · Std. 15',phase:'Phase E',title:'Für je
   {id:'a2',type:'mc',title:'Warum nicht immer List?',prompt:'Die List kann alles, was die Queue kann. Warum ist für „Als Nächstes“ trotzdem die Queue besser?',
    options:[['Die Queue ist immer schneller.',false,'Darum geht es hier nicht.'],['Die Queue erlaubt nur die passenden Operationen. Man kann nicht aus Versehen in der Mitte ändern, und der Code ist kürzer.',true,'Richtig.'],['Die List kann keine Songs speichern.',false,'Doch, List&lt;Song&gt; geht.']]},
   {id:'a3',type:'reflect',title:'Denkfrage: Datenschutz',prompt:'SoundQ speichert den Verlauf jedes Nutzers dauerhaft, mit Uhrzeit. Was könnte ein Unternehmen aus deinem Hörverlauf über dich herausfinden? Notiere zwei Beispiele und eine Regel, die du dir als Nutzer wünschen würdest.',
-   hints:['Wann du schläfst und wann du wach bist','Stimmungen (z. B. viele traurige Songs in einer Woche)','Sprache, Herkunft, religiöse oder politische Inhalte in Podcasts','Was Werbung oder Empfehlungen daraus machen']}
+   hints:['Wann du schläfst und wann du wach bist','Stimmungen (z. B. viele traurige Songs in einer Woche)','Sprache, Herkunft, religiöse oder politische Inhalte in Podcasts','Was Werbung oder Empfehlungen daraus machen']},
+  {id:'a4',type:'reflect',title:'Retro in der Gruppe',prompt:'Schaut gemeinsam auf die drei Zyklen zurück. Was lief in eurer Gruppe gut? Was macht ihr in der nächsten Reihe anders? Welche Datenstruktur oder welches Muster fällt euch noch schwer?',
+   hints:['Denkt an die Reviews: Wo musstet ihr nacharbeiten, und warum?','Welche Testfälle haben einen Fehler gefunden?','Hilfsschlange, Umdrehen, Durchlauf und Löschen: Welches Muster könnt ihr sicher?','Was nehmt ihr für die Klausur mit ins Freie Training?']}
  ]});
 
 /* Spickzettel und Training */
@@ -1341,7 +1377,7 @@ const fb=(ok,msg,ex2='')=>`<div class="fb ${ok?'ok':'bad'}" role="status">${msg}
 
 function exHTML(e){
  const s=st(e),id=e.id;let b='';
- if(e.fig) b+=`<div class="fig">${({dia1:DIA1,dia2:DIA2,copy:F_COPY,bind:F_BIND,schl:F_SCHL,skette:F_SKETTE,dst:DIA_ST})[e.fig]}</div>`;
+ if(e.fig) b+=`<div class="fig">${({dia1:DIA1,diak3:DIA_K3,dia2:DIA2,copy:F_COPY,bind:F_BIND,schl:F_SCHL,skette:F_SKETTE,dst:DIA_ST})[e.fig]}</div>`;
  if(e.type==='predict'){
   const sol=run(e.kind,e.init,e.ops),fin=sol[sol.length-1];
   const used=new Set([...e.init.items]);e.ops.forEach(o=>{if(typeof o==='string'){const a=o.split(' ')[1];if(a)used.add(a)}else if(o.fn){const t={items:[],cur:-1};o.fn(t);t.items.forEach(x=>used.add(x))}});
@@ -1636,7 +1672,7 @@ function home(){
  <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (K1 Entwurfsdiagramm aus User Stories, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), A Abschluss. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
  <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist die Checkliste auf der Seite des Moduls. K1 (Entwurfsdiagramm) prüft sich selbst über die Bausteinübung und hat kein Review. Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
  <li>In E1 beobachten die Schülerinnen und Schüler den fertigen Player und ordnen Warteschlange, Stapel und Liste ihrem Zweck zu, bevor geplant wird. Der Player lässt sich auf jeder Seite über „♪ Player“ neben den Übungen öffnen.</li>
- <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 zu F1, Stufe 3 zu I1, Stufe 4 zu I2, Stufe 5 zu I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
+ <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 zu F1, Stufe 1 bis 3 zu Ü1, Stufe 3 zu I1, Stufe 4 zu I2, Stufe 5 zu I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
  <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in Ü1 (Queue), F2 (Stack) und F3 (List) über Bearbeiten → Klasse aus Datei hinzufügen eingebunden. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
  <li>Notation der Implementationsdiagramme wie im Lehrwerk: Attribut als Pfeil mit Name und Multiplizität, generische Klasse als „Queue“ mit gestricheltem Kasten „ContentType : Song“ und ohne Pfeil zum Inhaltstyp, Methoden in der Form „name(p : Typ) : Rückgabetyp“.</li>
  <li>Musterlösungen stehen nicht vollständig in der App. Die Schülerinnen und Schüler erarbeiten sie über Reihenfolge-, Baustein- und Fehlerübungen.</li>
@@ -1653,7 +1689,7 @@ function reviewHTML(s){
  const r=s.review,d=DODS[s.id]||[],n=r.dod.filter((_,i)=>d[i]).length;
  let h=!r.dod.length?'':`<div class="dod"><h3>${r.title||'Definition of Done: Ist euer Diagramm fertig?'}</h3><p class="cnt">${n} von ${r.dod.length} Punkten abgehakt</p>${r.dod.map((t,i)=>(r.dod.length>7&&i===r.dod.length-7?'<h4 style="margin:12px 0 4px">Notation (gilt für jedes Review)</h4>':'')+`<label><input type="checkbox" data-a="dod" data-id="${s.id}" data-v="${i}" ${d[i]?'checked':''}> <span>${t}</span></label>`).join('')}</div>`;
  if(REV[s.id]) h+=`<div class="rev"><h3>Sprint Review geschafft ✓</h3><p class="ok">Eure Lehrkraft hat euren Plan abgenommen. Ihr dürft weiter zum nächsten Modul.</p><details class="teach" open><summary>Musterlösung zum Vergleich</summary>${r.sol}</details></div>`;
- else h+=`<div class="rev"><h3>Sprint Review bei eurer Lehrkraft</h3><p>${r.dod.length?'Wenn alle Punkte abgehakt sind':'Wenn euer Diagramm fertig ist'}, meldet ihr am Board „Review bereit“. Eure Lehrkraft prüft euer Diagramm${r.dod.length?' mit dieser Checkliste':''}. Jedes Gruppenmitglied muss einen Punkt erklären können, die Lehrkraft wählt aus. Ergebnis ist „abgenommen“ oder „Nacharbeit“. Erst nach der Abnahme geht eure Gruppe weiter. Dann bekommt ihr einen Freigabecode. Er schaltet die Musterlösung und die Vergleichsübungen frei.</p>
+ else h+=`<div class="rev"><h3>Sprint Review bei eurer Lehrkraft</h3><p>${r.dod.length?'Wenn alle Punkte abgehakt sind':'Wenn euer Diagramm fertig ist'}, meldet ihr am Board „Review bereit“. Eure Lehrkraft prüft euer Diagramm${r.dod.length?' mit dieser Checkliste':''}. Jedes Gruppenmitglied muss einen Punkt erklären können, die Lehrkraft wählt aus. Ergebnis ist „abgenommen“ oder „Nacharbeit“. ${r.wait||'Erst nach der Abnahme geht eure Gruppe weiter.'} Nach der Abnahme bekommt ihr einen Freigabecode. Er schaltet die Musterlösung und die Vergleichsübungen frei.</p>
  <form data-rev="${s.id}"><input name="code" autocomplete="off" aria-label="Freigabecode" placeholder="Freigabecode"><button class="pri" type="submit">Freischalten</button></form><p class="small" id="revmsg-${s.id}" role="status"></p></div>`;
  return h;
 }
@@ -1675,8 +1711,8 @@ function roadHTML(){
 function devHTML(id){
 const TESTS={
  'queue-app':[['beispielLaden(), dann 1× naechsterSong()','Neonlicht läuft'],['beispielLaden(), dann 3× naechsterSong()','Morgenrot läuft, gibAnzahlInWarteschlange() liefert 1'],['beispielLaden(), dann gesamtspielzeit()','842, danach stehen noch 4 Songs in der Schlange'],['neuer Player, naechsterSong()','null, kein Absturz']],
- 'verlauf':[['beispielLaden(), 3× naechsterSong(), dann zurueck()','Otto läuft, vorne in der Warteschlange steht Morgenrot'],['danach noch einmal zurueck()','Neonlicht läuft'],['neuer Player, zurueck()','null, kein Absturz'],['beispielLaden(), warteschlangeUmdrehen(), naechsterSong()','Bahnsteig 7 läuft'],['istPalindrom("Otto"), ("Reliefpfeiler"), ("Neonlicht")','true, true, false']],
- 'playlist-impl':[['beispielLaden(), dann gesamtdauer()','1277'],['einfuegenAn(neuerSong, 2)','neuerSong ist der 2. Song'],['einfuegenAn(neuerSong, 99)','neuerSong ist der letzte Song'],['alleLoeschenVon("Die Kassetten")','3 Songs bleiben übrig'],['umdrehen()','Reliefpfeiler ist der erste Song'],['Player: playlistHinzufuegen(p)','6 Songs in der Warteschlange, zuerst Neonlicht']]};
+ 'verlauf':[['beispielLaden(), 3× naechsterSong(), dann zurueck()','Otto läuft, vorne in der Warteschlange steht Morgenrot'],['danach noch einmal zurueck()','Neonlicht läuft'],['neuer Player, zurueck()','null, kein Absturz'],['beispielLaden(), warteschlangeUmdrehen(), naechsterSong()','Bahnsteig 7 läuft'],['Zusatz: istPalindrom("Otto"), ("Reliefpfeiler"), ("Neonlicht")','true, true, false']],
+ 'playlist-impl':[['beispielLaden(), dann gesamtdauer()','1277'],['einfuegenAn(neuerSong, 2)','neuerSong ist der 2. Song'],['einfuegenAn(neuerSong, 99)','neuerSong ist der letzte Song'],['alleLoeschenVon("Die Kassetten")','3 Songs bleiben übrig'],['Zusatz: umdrehen()','Reliefpfeiler ist der erste Song'],['Player: playlistHinzufuegen(p)','6 Songs in der Warteschlange, zuerst Neonlicht']]};
 const DOCEX={'queue-app':'/**\n * Der Song pSong wird hinten an die Warteschlange angehängt.\n * Falls pSong gleich null ist, bleibt die Warteschlange unverändert.\n *\n * @param pSong der Song, der später laufen soll\n */',
  'verlauf':'/**\n * Der oberste Song des Verlaufs wird wieder zum aktuellen Song und vom\n * Verlauf entfernt. Der bisher aktuelle Song kommt vorne in die Warteschlange.\n * Falls der Verlauf leer ist, bleibt alles unverändert.\n *\n * @return der neue aktuelle Song\n */',
  'playlist-impl':'/**\n * Alle Songs von pInterpret werden aus der Playlist gelöscht.\n * Falls kein Song von pInterpret enthalten ist, bleibt die Playlist unverändert.\n *\n * @param pInterpret der Interpret, dessen Songs entfernt werden\n */'};
@@ -1703,15 +1739,15 @@ function myStoriesHTML(){
 }
 const EDA=(n,t)=>({k:'a',v:'-',n,t,p:''}),EDC=p=>({k:'c',v:'+',n:'',t:'',p}),EDM=(n,p,t)=>({k:'m',v:'+',n,t,p});
 const ED_SONG=()=>[EDA('titel','String'),EDA('interpret','String'),EDA('dauer','int'),EDC('pTitel : String, pInterpret : String, pDauer : int'),EDM('getTitel','','String'),EDM('getInterpret','','String'),EDM('getDauer','','int')];
-const ED_K4P=()=>[EDC(''),EDM('songHinzufuegen','pSong : Song','void'),EDM('naechsterSong','','Song')];
+const ED_K4P=()=>[EDC(''),EDM('songHinzufuegen','pSong : Song','void'),EDM('naechsterSong','','Song'),EDM('gibVorderenSong','','Song'),EDM('warteschlangeLeer','','boolean'),EDM('abspielen','pSong : Song','void'),EDM('gibAktuellenSong','','Song'),EDM('warteschlangeAusgeben','','void'),EDM('gibAnzahlInWarteschlange','','int'),EDM('gesamtspielzeit','','int')];
 const EDCFG={
  k2:{key:'soundq-impl-v2',cls:['Player','Song'],gens:[],start:()=>({cls:{Player:[],Song:[]},gen:{},rel:[]})},
  k3:{key:'soundq-impl-k3-v2',cls:['Player','Song'],gens:['Queue','Stack','List'],pre:'Die Musterlösung aus K2 ist schon eingetragen. Stellt sie auf die Abiturklasse Queue um.',
   start:()=>({cls:{Player:[EDC(''),EDM('songHinzufuegen','pSong : Song','void'),EDM('naechsterSong','','Song'),EDM('gibVorderenSong','','Song'),EDM('warteschlangeLeer','','boolean')],Song:[...ED_SONG(),EDM('getNachfolger','','Song'),EDM('setNachfolger','pNachfolger : Song','void')]},gen:{},rel:[{f:'Player',z:'Song',n:'- erster',m:'0..1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'},{f:'Song',z:'Song',n:'- nachfolger',m:'0..1'}]})},
- k4:{key:'soundq-impl-k4-v1',cls:['Player','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K3 ist schon eingetragen. Ergänzt, was für den Verlauf neu dazukommt.',
+ k4:{key:'soundq-impl-k4-v2',cls:['Player','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K3 ist schon eingetragen. Ergänzt, was für den Verlauf neu dazukommt.',
   start:()=>({cls:{Player:ED_K4P(),Song:ED_SONG()},gen:{Queue:'Song'},rel:[{f:'Player',z:'Queue',n:'- warteschlange',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'}]})},
- k5:{key:'soundq-impl-k5-v1',cls:['Player','Playlist','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K4 ist schon eingetragen, dazu eine leere Klasse Playlist. Ergänzt die Playlist und alles, was sie braucht.',
-  start:()=>({cls:{Player:[...ED_K4P(),EDM('abspielen','pSong : Song','void'),EDM('zurueck','','Song')],Playlist:[],Song:ED_SONG()},gen:{Queue:'Song',Stack:'Song'},rel:[{f:'Player',z:'Queue',n:'- warteschlange',m:'1'},{f:'Player',z:'Stack',n:'- verlauf',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'}]})}};
+ k5:{key:'soundq-impl-k5-v2',cls:['Player','Playlist','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K4 ist schon eingetragen, dazu eine leere Klasse Playlist. Ergänzt die Playlist und alles, was sie braucht.',
+  start:()=>({cls:{Player:[...ED_K4P(),EDM('zurueck','','Song'),EDM('warteschlangeUmdrehen','','void')],Playlist:[],Song:ED_SONG()},gen:{Queue:'Song',Stack:'Song'},rel:[{f:'Player',z:'Queue',n:'- warteschlange',m:'1'},{f:'Player',z:'Stack',n:'- verlauf',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'}]})}};
 const EDS={};
 const edGet=e=>{if(!EDS[e]){let d=null;try{d=JSON.parse(localStorage.getItem(EDCFG[e].key)||'null')}catch(_){}d=d||EDCFG[e].start();d.gen=d.gen||{};d.rel=d.rel||[];EDS[e]=d}return EDS[e]};
 const edSave=e=>localStorage.setItem(EDCFG[e].key,JSON.stringify(EDS[e]));
