@@ -439,7 +439,7 @@ const SONGS={
  rekorder:['Kassettenrekorder','Die Kassetten',231,'#d9480f'],
  relief:['Reliefpfeiler','Lina Vogt',204,'#5c7c0a']
 };
-const VAR={queue:'alsNaechstes',stack:'verlauf',list:'songs'};
+const VAR={queue:'warteschlange',stack:'verlauf',list:'songs'};
 const KIND={queue:'Queue<Song>',stack:'Stack<Song>',list:'List<Song>'};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -510,9 +510,9 @@ const DIA1=svgWrap('0 0 860 420',
  box(300,310,450,'Song',['- interpret : String'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getInterpret() : String'])+
  box(640,120,200,'Medium {abstract}',['- titel : String','- dauer : int'],['+ getTitel() : String','+ getDauer() : int'])+
  `<polyline points="700,310 700,236" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/>`+
- arrow('355,60 510,60',[['- alsNaechstes',362,52],['1',496,78]])+
+ arrow('355,60 510,60',[['- warteschlange',362,52],['1',496,78]])+
  arrow('175,192 175,360 300,360',[['- aktuell',182,280],['0..1',262,352]]),
- 'Implementationsdiagramm: Player kennt über alsNaechstes genau eine Queue mit ContentType Song und über aktuell höchstens einen Song. Song erbt von der abstrakten Klasse Medium.');
+ 'Implementationsdiagramm: Player kennt über warteschlange genau eine Queue mit ContentType Song und über aktuell höchstens einen Song. Song erbt von der abstrakten Klasse Medium.');
 
 const DIA2=svgWrap('0 0 980 600',
  box(10,10,445,'Player',[],['+ abspielen(pSong : Song) : void','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ zurueck() : Song','+ warteschlangeUmdrehen() : void','+ playlistHinzufuegen(pPlaylist : Playlist) : void','+ playlistUmgedrehtEinreihen(pPlaylist : Playlist) : void'])+
@@ -522,7 +522,7 @@ const DIA2=svgWrap('0 0 980 600',
  box(700,310,110,'List',[],[],{tmpl:'ContentType : Song'})+
  box(10,460,450,'Song',['- interpret : String'],['+ Song(pTitel : String, pInterpret : String, pDauer : int)','+ getInterpret() : String'])+
  `<text x="235" y="585" text-anchor="middle" font-size="11" font-style="italic">Song erbt titel, dauer, getTitel() und getDauer() von Medium</text>`+
- arrow('145,175 145,310',[['- alsNaechstes',153,250],['1',153,302]])+
+ arrow('145,175 145,310',[['- warteschlange',153,250],['1',153,302]])+
  arrow('420,175 420,310',[['- verlauf',428,250],['1',428,302]])+
  arrow('40,175 40,460',[['- aktuell',48,400],['0..1',48,452]])+
  arrow('755,226 755,310',[['- songs',763,270],['1',763,302]]),
@@ -538,12 +538,12 @@ const F_SCHL=svgWrap('0 0 850 470',
  box(10,10,300,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song'])+
  box(440,10,330,'SongSchlange',[],['+ SongSchlange()','+ istLeer() : boolean','+ hintenAnstellen(pSong : Song) : void','+ vorneEntfernen() : void','+ gibVorderen() : Song'])+
  box(440,250,400,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ getInterpret() : String','+ getNachfolger() : Song','+ setNachfolger(pNachfolger : Song) : void'])+
- arrow('310,50 440,50',[['- alsNaechstes',318,42],['1',426,68]])+
+ arrow('310,50 440,50',[['- warteschlange',318,42],['1',426,68]])+
  arrow('520,143 520,250',[['- erster',528,190],['0..1',528,242]])+
  arrow('690,143 690,250',[['- letzter',698,190],['0..1',698,242]])+
  arrow('60,109 60,300 440,300',[['- aktuell',68,200],['0..1',404,292]])+
  arrow('790,396 790,436 610,436 610,396',[['- nachfolger',690,454],['0..1',616,416]]),
- 'Implementationsdiagramm mit eigener Schlange: Player kennt genau eine SongSchlange (alsNaechstes) und höchstens einen Song (aktuell). SongSchlange kennt den ersten und den letzten Song. Jeder Song kennt selbst höchstens einen Nachfolger.');
+ 'Implementationsdiagramm mit eigener Schlange: Player kennt genau eine SongSchlange (warteschlange) und höchstens einen Song (aktuell). SongSchlange kennt den ersten und den letzten Song. Jeder Song kennt selbst höchstens einen Nachfolger.');
 
 const F_NIV1=svgWrap('0 0 850 470',
  box(10,10,300,'Player',[],['+ Player()','+ songHinzufuegen(pSong : ____) : void','+ naechsterSong() : ____'])+
@@ -564,14 +564,14 @@ const F_NIV2=svgWrap('0 0 850 370',
  'Niveau 2: drei leere Klassenkästen Player, SongSchlange und Song mit leeren Fächern für Attribute und Methoden.');
 
 const F_SKETTE=svgWrap('0 0 860 100',
- obj(10,30,140,'alsNaechstes','SongSchlange')+
+ obj(10,30,140,'warteschlange','SongSchlange')+
  song(210,37,130,'bahnsteig')+song(430,37,130,'rekorder')+song(650,37,130,'neonlicht')+
  line('150,53 210,53')+T('erster',156,45,'font-size="11"')+
  line('340,53 430,53')+T('nachfolger',350,45,'font-size="11"')+
  line('560,53 650,53')+T('nachfolger',570,45,'font-size="11"')+
  line('780,53 810,53')+T('null',814,57,'font-weight="700"')+
  line('80,30 80,14 715,14 715,37')+T('letzter',380,10,'font-size="11"'),
- 'Objektdiagramm: Die SongSchlange alsNaechstes zeigt mit erster auf den Song Bahnsteig 7 und mit letzter auf Neonlicht. Bahnsteig 7 kennt als Nachfolger Kassettenrekorder, dieser kennt Neonlicht. Neonlicht hat keinen Nachfolger (null).');
+ 'Objektdiagramm: Die SongSchlange warteschlange zeigt mit erster auf den Song Bahnsteig 7 und mit letzter auf Neonlicht. Bahnsteig 7 kennt als Nachfolger Kassettenrekorder, dieser kennt Neonlicht. Neonlicht hat keinen Nachfolger (null).');
 
 const col=(x,a,b,op)=>`<g opacity="${op}">`+box(x,20,210,a,[],[],{compact:1})+box(x,130,210,b,[],[],{compact:1})+arrow(`${x+105},48 ${x+105},130`,[['- erster',x+112,94]])+arrow(`${x+170},158 ${x+170},188 ${x+60},188 ${x+60},158`,[['- nachfolger',x+66,206]])+`</g>`;
 const F_COPY=svgWrap('0 0 760 260',
@@ -614,7 +614,7 @@ const DIA_ST=svgWrap('0 0 850 330',
  box(90,260,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
  box(330,260,110,'Stack',[],[],{tmpl:'ContentType : Song'})+
  box(600,230,230,'Song',['- interpret : String'],['+ getInterpret() : String'])+
- arrow('145,160 145,260',[['- alsNaechstes',153,215],['1',153,252]])+
+ arrow('145,160 145,260',[['- warteschlange',153,215],['1',153,252]])+
  arrow('385,160 385,260',[['- verlauf',393,215],['1',393,252]])+
  arrow('455,100 700,100 700,230',[['- aktuell',463,92],['0..1',708,222]]),
  'Implementationsdiagramm mit Verlauf: Player kennt genau eine Queue und genau einen Stack, beide mit ContentType Song, und höchstens einen aktuellen Song.');
@@ -734,7 +734,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
  short:'Generische Klassen',
  lead:'Eure SongSchlange funktioniert. Aber SoundQ soll auch Podcastfolgen und später Hörbücher einreihen. Brauchen wir jetzt für alles eine eigene Schlange?',
  html:`<p>So benutzt der Player eure SongSchlange aus K1:</p>
- <pre><code>${hl('SongSchlange alsNaechstes = new SongSchlange();\nalsNaechstes.hintenAnstellen(new Song("Bahnsteig 7", "Die Kassetten", 198));\nalsNaechstes.hintenAnstellen(new Song("Kassettenrekorder", "Die Kassetten", 231));\nSong s = alsNaechstes.gibVorderen();   // liefert Bahnsteig 7')}</code></pre>
+ <pre><code>${hl('SongSchlange warteschlange = new SongSchlange();\nwarteschlange.hintenAnstellen(new Song("Bahnsteig 7", "Die Kassetten", 198));\nwarteschlange.hintenAnstellen(new Song("Kassettenrekorder", "Die Kassetten", 231));\nSong s = warteschlange.gibVorderen();   // liefert Bahnsteig 7')}</code></pre>
  <h3>Neue Anforderung: Podcastfolgen</h3>
  <p>SoundQ soll auch Podcastfolgen in „Als Nächstes“ einreihen, später Hörbücher. Song und Podcastfolge erben beide von der abstrakten Klasse <code>Medium</code> (Titel und Dauer). Eine Podcastfolge hat aber keinen Interpreten. In die SongSchlange passen nur Songs.</p>
  <h3>Versuch 1: Kopieren</h3>
@@ -744,13 +744,13 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
  <p>Ihr baut eine ObjektSchlange, die <code>Object</code> speichert. Weil jede Klasse von Object erbt, passt alles hinein. Aber: In die Klasse Object könnt ihr kein Attribut <code>nachfolger</code> einbauen. Deshalb braucht ihr eine Hilfsklasse <code>ObjektKnoten</code>. Ein Knoten verpackt den Inhalt und kennt den nächsten Knoten. Der Inhalt selbst muss dann gar nichts über die Schlange wissen:</p>
  <div class="fig">${F_OBJECT}</div>
  <p>Beim Herausholen liefert <code>gibVorderen()</code> aber nur ein Object. Ihr müsst es mit einem Cast umwandeln, zum Beispiel wenn der Player den Interpreten anzeigen soll:</p>
- <div class="castflow"><div>alsNaechstes.gibVorderen()<br><span class="small">liefert Object</span></div><div>(Song)<br><span class="small">Cast</span></div><div class="okc">Song drin?<br>✓ klappt</div><div class="badc">Podcastfolge drin?<br>✗ ClassCastException</div></div>
+ <div class="castflow"><div>warteschlange.gibVorderen()<br><span class="small">liefert Object</span></div><div>(Song)<br><span class="small">Cast</span></div><div class="okc">Song drin?<br>✓ klappt</div><div class="badc">Podcastfolge drin?<br>✗ ClassCastException</div></div>
  <h3>Die Lösung: eine generische Schlange</h3>
  <p>Die Schlange wird nur einmal geschrieben. Wie bei der ObjektSchlange verpackt ein Knoten den Inhalt, also müssen Song und Podcastfolge keinen Nachfolger mehr kennen. Statt eines festen Typs wie Song steht aber ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse:</p>
  <div class="fig">${F_GEN}</div>
  <p>Erst beim Erzeugen legt ihr fest, wofür der Platzhalter steht. Im Diagramm schreibt man dann zum Beispiel <code>ContentType : Song</code> in den gestrichelten Kasten:</p>
  <div class="fig">${F_BIND}</div>
- <pre><code>${hl('Schlange<Song> nurSongs = new Schlange<Song>();\nSchlange<Medium> alsNaechstes = new Schlange<Medium>();   // Songs und Podcasts\n\nSong s = nurSongs.gibVorderen();              // kein Cast nötig\nint d = alsNaechstes.gibVorderen().getDauer(); // jedes Medium hat eine Dauer')}</code></pre>
+ <pre><code>${hl('Schlange<Song> nurSongs = new Schlange<Song>();\nSchlange<Medium> warteschlange = new Schlange<Medium>();   // Songs und Podcasts\n\nSong s = nurSongs.gibVorderen();              // kein Cast nötig\nint d = warteschlange.gibVorderen().getDauer(); // jedes Medium hat eine Dauer')}</code></pre>
  <h3>Was hat sich gelohnt?</h3>
  ${BARS}
  ${WHEN}
@@ -793,7 +793,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
     ['<code>ObjektSchlange q = new ObjektSchlange();<br>q.hintenAnstellen(new Podcastfolge("Datenschutz im Alltag", "Bits und Baeume", 13, 2140));<br>Song s = (Song) q.gibVorderen();</code>',1,'Der Compiler lässt den Cast zu. Erst beim Ausführen merkt Java, dass eine Podcastfolge kein Song ist: ClassCastException.'],
     ['<code>ObjektSchlange q = new ObjektSchlange();<br>q.hintenAnstellen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = q.gibVorderen();</code>',0,'gibVorderen() liefert Object. Ohne Cast darf man das nicht in einer Song-Variablen speichern.']
    ]},
-  {id:'k6',type:'mc',title:'Den Player testen',prompt:'In der <code>ObjektSchlange alsNaechstes</code> stehen Songs und Podcastfolgen gemischt. <code>gesamtspielzeit()</code> castet jedes Element zu <code>(Medium)</code> und funktioniert. <code>interpretAnzeigen()</code> castet zu <code>(Song)</code> und stürzt ab. Warum?',
+  {id:'k6',type:'mc',title:'Den Player testen',prompt:'In der <code>ObjektSchlange warteschlange</code> stehen Songs und Podcastfolgen gemischt. <code>gesamtspielzeit()</code> castet jedes Element zu <code>(Medium)</code> und funktioniert. <code>interpretAnzeigen()</code> castet zu <code>(Song)</code> und stürzt ab. Warum?',
    options:[['Jede Podcastfolge ist ein Medium, aber kein Song.',true,'Genau. Der Cast zu Medium passt immer, der Cast zu Song nur bei Songs. Der Compiler kann das nicht prüfen.'],['Der Cast zu Song ist verboten, der zu Medium erlaubt.',false,'Beide Casts lassen sich übersetzen. Erst beim Ausführen merkt Java, dass er nicht passt.'],['Die ObjektSchlange ist leer.',false,'Dann würde gar nichts gecastet und nichts abstürzen.']]},
   {id:'g1',type:'match',title:'Was meldet der Compiler?',prompt:'Jetzt mit der generischen <code>Schlange</code>. Wann fällt der Fehler auf?',
    choices:['Compiler meldet Fehler','Fehler beim Ausführen','Kein Fehler'],
@@ -807,8 +807,8 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3',phase:'Zyklus 1',ti
    options:[['Die Schlange kann jetzt mehr Elemente speichern.',false,'Die Anzahl war nie das Problem.'],['Falsche Typen meldet schon der Compiler, und Casts sind nicht mehr nötig.',true,'Richtig. Dazu kommt: Die Klasse wird trotzdem nur einmal geschrieben.'],['Die Schlange ist jetzt schneller.',false,'Die Geschwindigkeit ändert sich nicht.']]},
   {id:'g6',type:'mc',fig:'bind',title:'Platzhalter einsetzen',prompt:'Welchen Rückgabetyp hat <code>gibVorderen()</code> bei einer <code>Schlange&lt;Podcastfolge&gt;</code>?',
    options:[['ContentType',false,'ContentType ist nur der Platzhalter in der Klasse. Beim Erzeugen wird er ersetzt.'],['Podcastfolge',true,'Richtig. Überall, wo ContentType steht, gilt jetzt Podcastfolge.'],['Object',false,'Das war bei der ObjektSchlange so. Hier ist kein Cast nötig.']]},
-  {id:'g7',type:'mc',fig:'bind',title:'Eine Schlange für alles',prompt:'Der Player hat jetzt <code>Schlange&lt;Medium&gt; alsNaechstes</code>. Was geht damit?',
-   options:[['<code>alsNaechstes.gibVorderen().getDauer()</code> ohne Cast, weil jedes Medium eine Dauer hat.',true,'Richtig. Songs und Podcastfolgen passen beide hinein, weil sie von Medium erben.'],['<code>alsNaechstes.gibVorderen().getInterpret()</code> ohne Cast.',false,'Nicht jedes Medium hat einen Interpreten. Der Compiler meldet einen Fehler.'],['Es passen nur Objekte hinein, die genau den Typ Medium haben.',false,'Auch Objekte von Unterklassen passen hinein, also Songs und Podcastfolgen.']]},
+  {id:'g7',type:'mc',fig:'bind',title:'Eine Schlange für alles',prompt:'Der Player hat jetzt <code>Schlange&lt;Medium&gt; warteschlange</code>. Was geht damit?',
+   options:[['<code>warteschlange.gibVorderen().getDauer()</code> ohne Cast, weil jedes Medium eine Dauer hat.',true,'Richtig. Songs und Podcastfolgen passen beide hinein, weil sie von Medium erben.'],['<code>warteschlange.gibVorderen().getInterpret()</code> ohne Cast.',false,'Nicht jedes Medium hat einen Interpreten. Der Compiler meldet einen Fehler.'],['Es passen nur Objekte hinein, die genau den Typ Medium haben.',false,'Auch Objekte von Unterklassen passen hinein, also Songs und Podcastfolgen.']]},
   {id:'g3',type:'build',title:'Schlange für Podcastfolgen erzeugen',prompt:'Baue die Anweisung, die eine generische Schlange <code>folgen</code> für Podcastfolgen erzeugt.',
    tokens:['Schlange','<Podcastfolge>','folgen','=','new','Schlange','<Podcastfolge>','();','<ContentType>','Object'],
    answers:[['Schlange','<Podcastfolge>','folgen','=','new','Schlange','<Podcastfolge>','();']],
@@ -847,7 +847,7 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Kla
  </ol>
  <p>Stack (Stufe 4) und List (Stufe 5) fügst du später genauso hinzu.</p>
  <p><b>So nutzt du Queue in deinem Code:</b> Ein <code>import</code> brauchst du nicht, weil Queue jetzt im selben Projekt liegt. Du schreibst einfach:</p>
- <pre><code>${hl('private Queue<Song> alsNaechstes;          // Attribut\nalsNaechstes = new Queue<Song>();          // im Konstruktor')}</code></pre>
+ <pre><code>${hl('private Queue<Song> warteschlange;          // Attribut\nwarteschlange = new Queue<Song>();          // im Konstruktor')}</code></pre>
  <p><b>Achtung:</b> Java hat eigene Klassen namens <code>List</code> und <code>Stack</code>. Steht oben in deiner Klasse <code>import java.util.List;</code> oder <code>import java.util.Stack;</code>, nimmt Java diese statt der Abiturklasse, und es gibt seltsame Fehler. Lösch solche Zeilen.</p>`,
  merk:[
   ['FIFO','Bei einer Schlange (Queue) wird hinten angestellt und vorne entfernt. Was zuerst hineinkommt, kommt zuerst wieder heraus. Du kommst immer nur an das vordere Objekt heran.'],
@@ -858,16 +858,16 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Kla
   'Die Dokumentation von Queue lesen und Queue im Direkteingabe-Fenster (Codepad) ausprobieren. In I1 programmiert ihr damit im <code>Player</code>.'],
   code:'Queue<Song> q = new Queue<Song>();\nq.enqueue(new Song("Neonlicht", "Die Kassetten", 215));\nq.enqueue(new Song("Otto", "Rentner Rockband", 182));\nq.front().getTitel()   // liefert "Neonlicht"'},
  ex:[
-  {id:'q1',type:'predict',kind:'queue',title:'Zustand vorhersagen 1',prompt:'Die Schlange <code>alsNaechstes</code> ist am Anfang leer. Wie sieht sie nach diesen Aufrufen aus?',init:{items:[],cur:-1},ops:['enqueue neonlicht','enqueue otto','enqueue morgenrot','dequeue','enqueue bahnsteig']},
+  {id:'q1',type:'predict',kind:'queue',title:'Zustand vorhersagen 1',prompt:'Die Schlange <code>warteschlange</code> ist am Anfang leer. Wie sieht sie nach diesen Aufrufen aus?',init:{items:[],cur:-1},ops:['enqueue neonlicht','enqueue otto','enqueue morgenrot','dequeue','enqueue bahnsteig']},
   {id:'q2',type:'predict',kind:'queue',title:'Zustand vorhersagen 2',prompt:'Achtung, hier wird auch eine leere Schlange bearbeitet.',init:{items:[],cur:-1},ops:['enqueue neonlicht','dequeue','dequeue','enqueue otto','enqueue rekorder','dequeue','enqueue relief','enqueue neonlicht']},
-  {id:'q3',type:'mc',title:'Was liefert front()?',prompt:'<code>alsNaechstes</code> ist leer. Dann: <code>enqueue(neonlicht); enqueue(otto); dequeue();</code><br>Was liefert jetzt <code>alsNaechstes.front()</code>?',
+  {id:'q3',type:'mc',title:'Was liefert front()?',prompt:'<code>warteschlange</code> ist leer. Dann: <code>enqueue(neonlicht); enqueue(otto); dequeue();</code><br>Was liefert jetzt <code>warteschlange.front()</code>?',
    options:[['neonlicht',false,'neonlicht wurde mit dequeue() entfernt.'],['otto',true,'Richtig, otto steht jetzt vorne.'],['null',false,'Die Schlange ist nicht leer, otto ist noch drin.']]},
   {id:'q4',type:'mc',title:'Leere Schlange',prompt:'Was liefert <code>front()</code>, wenn die Schlange leer ist?',
    options:[['Das Programm stürzt mit einem Fehler ab.',false,'Nein, laut Dokumentation gibt es keinen Fehler.'],['null',true,'Richtig. Darum vorher mit isEmpty() prüfen, sonst gibt es später beim Zugriff auf null eine NullPointerException.'],['Das zuletzt entfernte Objekt.',false,'Nein, entfernte Objekte sind weg.']]},
   {id:'q6',type:'mc',title:'Queue einbinden',prompt:'Du hast <code>Queue.java</code> über „Klasse aus Datei hinzufügen“ ins Projekt geholt und übersetzt. Was musst du oben in der Klasse Player ergänzen, damit du Queue nutzen kannst?',
-   options:[['<code>import java.util.Queue;</code>',false,'Das wäre die Queue von Java, nicht die Abiturklasse. Die hat andere Methoden.'],['Nichts. Queue liegt im selben Projekt und kann direkt benutzt werden.',true,'Richtig. Du schreibst einfach <code>private Queue&lt;Song&gt; alsNaechstes;</code>'],['<code>import Queue;</code>',false,'So etwas gibt es in Java nicht. Ein import ist hier gar nicht nötig.']]},
-  {id:'q5',type:'mc',title:'Passt das?',prompt:'Ein Schüler schreibt: <code>Song s = alsNaechstes.dequeue();</code> Was passiert?',
-   options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = alsNaechstes.front();</code>, dann <code>alsNaechstes.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]}
+   options:[['<code>import java.util.Queue;</code>',false,'Das wäre die Queue von Java, nicht die Abiturklasse. Die hat andere Methoden.'],['Nichts. Queue liegt im selben Projekt und kann direkt benutzt werden.',true,'Richtig. Du schreibst einfach <code>private Queue&lt;Song&gt; warteschlange;</code>'],['<code>import Queue;</code>',false,'So etwas gibt es in Java nicht. Ein import ist hier gar nicht nötig.']]},
+  {id:'q5',type:'mc',title:'Passt das?',prompt:'Ein Schüler schreibt: <code>Song s = warteschlange.dequeue();</code> Was passiert?',
+   options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = warteschlange.front();</code>, dann <code>warteschlange.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]}
  ]});
 
 S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'Plan auf die Queue umstellen',
@@ -876,18 +876,18 @@ S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Nehmt euer Implementationsdiagramm aus K1 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
  <ol>
  <li><b>Streichen.</b> Welche Klassen hat die Abiturklasse schon eingebaut? Sie fallen aus eurem Diagramm heraus.</li>
- <li><b>Ersetzen.</b> Der Pfeil <code>- alsNaechstes</code> zeigt jetzt auf die Klasse <code>Queue</code>. Daran kommt der gestrichelte Kasten <code>ContentType : Song</code>.</li>
+ <li><b>Ersetzen.</b> Der Pfeil <code>- warteschlange</code> zeigt jetzt auf die Klasse <code>Queue</code>. Daran kommt der gestrichelte Kasten <code>ContentType : Song</code>.</li>
  <li><b>Umbenennen.</b> Schreibt neben eure Player-Methoden, welche Queue-Methode sie jetzt benutzen.</li>
  <li><b>Prüfen.</b> Geht die Checkliste unten durch. Was bleibt gleich?</li>
  </ol></div>
  <p>Vorher, mit eigener Schlange (K1):</p><div class="fig">${F_SCHL}</div>`,
- review:{h:2933662723,dod:['Player zeigt mit „- alsNaechstes“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K1.','Ihr nennt zwei Vorteile gegenüber K1 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
+ review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K1.','Ihr nennt zwei Vorteile gegenüber K1 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
  <p class="small">SongSchlange ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
  merk:[['Generische Klasse im Diagramm','Eine Abiturklasse wie Queue zeichnet man als Kasten mit leeren Fächern. Der gestrichelte Kasten oben rechts sagt, welcher Typ eingesetzt ist, z. B. „ContentType : Song“. Zum Inhaltstyp wird kein Pfeil gezeichnet.']],
  bluej:{proj:'Noch kein neuer Code',steps:['K2 ist Planung: Euer umgebautes Diagramm ist die Vorlage für I1.','In I1 öffnet ihr Stufe 3 „Warteschlange“ und programmiert den Player mit <code>Queue&lt;Song&gt;</code>.'],code:''},
  ex:[
     {id:'qa1',after:1,type:'mc',fig:'dia1',title:'Diagramm lesen: Attribut',prompt:'Wie heißt das Attribut von Player, in dem die Warteschlange gespeichert ist?',
-   options:[['Queue',false,'Queue ist die Klasse, nicht der Attributname.'],['alsNaechstes',true,'Richtig. Der Name steht am Pfeil.'],['naechsterSong',false,'Das ist eine Methode.']]},
+   options:[['Queue',false,'Queue ist die Klasse, nicht der Attributname.'],['warteschlange',true,'Richtig. Der Name steht am Pfeil.'],['naechsterSong',false,'Das ist eine Methode.']]},
     {id:'qa2',after:1,type:'mc',fig:'dia1',title:'Diagramm lesen: gestrichelter Kasten',prompt:'Was bedeutet der gestrichelte Kasten <code>ContentType : Song</code> an der Queue?',
    options:[['Die Queue hat ein Attribut ContentType.',false,'ContentType ist kein Attribut, sondern der Typparameter der generischen Klasse.'],['In dieser Queue ist für ContentType der Typ Song eingesetzt. Sie speichert also Songs.',true,'Richtig. Im Code steht dafür <code>Queue&lt;Song&gt;</code>.'],['Song erbt von Queue.',false,'Vererbung wird mit einem Pfeil mit leerem Dreieck gezeichnet.']]},
   {id:'m1',type:'match',title:'Was passiert beim Umbau?',prompt:'Ordnet die Teile aus eurem K1-Diagramm zu.',
@@ -895,7 +895,7 @@ S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'
    items:[
     ['Pfeil - nachfolger an Song',0,'Die Verkettung übernimmt die Queue. Song muss seinen Nachfolger nicht mehr kennen.'],
     ['SongSchlange',2,'An ihre Stelle tritt die Abiturklasse Queue mit ContentType Song.'],
-    ['Player',1,'Der Player bleibt. Er bekommt nur einen anderen Typ für alsNaechstes.'],
+    ['Player',1,'Der Player bleibt. Er bekommt nur einen anderen Typ für warteschlange.'],
     ['Song',1,'Die Klasse Song bleibt, nur ohne nachfolger.'],
     ['Pfeil - aktuell',1,'Der Player merkt sich weiter den Song, der gerade läuft.'],
     ['Pfeile - erster und - letzter',0,'Diese Attribute stecken jetzt in der Queue.']]},
@@ -918,9 +918,9 @@ S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',tit
  short:'Player programmieren, Spielzeit der Warteschlange berechnen',
  lead:'Jetzt bekommt SoundQ eine Klasse Player. Sie speichert die Songs für „Als Nächstes“ in einer Queue<Song>.',
  html:`${devHTML('queue-app')}<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA1}</div>
- <p>Der Pfeil von Player zu Queue bedeutet: Player hat ein Attribut <code>alsNaechstes</code>, das auf <b>eine</b> Schlange zeigt. Der gestrichelte Kasten <code>ContentType : Song</code> an der Queue sagt, welcher Inhaltstyp eingesetzt ist: In dieser Schlange stehen Songs. Zum Inhaltstyp selbst wird kein Pfeil gezeichnet. Über <code>aktuell</code> kennt Player höchstens einen Song, der gerade läuft (<code>0..1</code>). Das Minus vor dem Namen heißt private, das Plus public. Song erbt Titel und Dauer von der abstrakten Klasse Medium.</p>
+ <p>Der Pfeil von Player zu Queue bedeutet: Player hat ein Attribut <code>warteschlange</code>, das auf <b>eine</b> Schlange zeigt. Der gestrichelte Kasten <code>ContentType : Song</code> an der Queue sagt, welcher Inhaltstyp eingesetzt ist: In dieser Schlange stehen Songs. Zum Inhaltstyp selbst wird kein Pfeil gezeichnet. Über <code>aktuell</code> kennt Player höchstens einen Song, der gerade läuft (<code>0..1</code>). Das Minus vor dem Namen heißt private, das Plus public. Song erbt Titel und Dauer von der abstrakten Klasse Medium.</p>
  <p>So sieht das Hilfsschlangen-Muster in <code>warteschlangeAusgeben()</code> aus. Am Ende wird einfach die Hilfsschlange zur neuen Warteschlange:</p>
- <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!alsNaechstes.isEmpty()) {\n    Song s = alsNaechstes.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    alsNaechstes.dequeue();\n}\nalsNaechstes = hilfsschlange;')}</code></pre>`,
+ <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!warteschlange.isEmpty()) {\n    Song s = warteschlange.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    warteschlange.dequeue();\n}\nwarteschlange = hilfsschlange;')}</code></pre>`,
  merk:[
   ['Hilfsschlange','Um alle Songs anzusehen, ohne sie zu verlieren: vorne lesen, in eine Hilfsschlange stellen, vorne entfernen. Am Ende wird die Hilfsschlange zur neuen Warteschlange.']
  ],
@@ -929,32 +929,32 @@ S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',tit
   'Aufgabe 3: <code>warteschlangeAusgeben()</code> lesen und nach demselben Muster <code>gibAnzahlInWarteschlange()</code> und <code>gesamtspielzeit()</code> schreiben.',
   'Hausaufgabe (Aufgabe 4): Party-Modus mit <code>anzahlWuenscheVon(String)</code> und <code>wunschAnnehmen(String, Song)</code>. Jeder Gast darf höchstens zwei Wünsche in der Schlange haben.',
   'Aufgabe 5: Implementationsdiagramm von Player, Queue&lt;Song&gt; und Song zeichnen (Vorlage links).'],
-  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> alsNaechstes;\n\n    public void songHinzufuegen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 2 */ }\n    public int gibAnzahlInWarteschlange() { /* Aufgabe 3 */ }\n    public int gesamtspielzeit() { /* Aufgabe 3 */ }\n}'},
+  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n\n    public void songHinzufuegen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 2 */ }\n    public int gibAnzahlInWarteschlange() { /* Aufgabe 3 */ }\n    public int gesamtspielzeit() { /* Aufgabe 3 */ }\n}'},
  ex:[
   {id:'qa3',type:'build',title:'songHinzufuegen bauen',prompt:'Baue den Rumpf von <code>songHinzufuegen(Song pSong)</code>.',
-   tokens:['alsNaechstes','.enqueue(','.push(','.add(','pSong','Song',');'],
-   answers:[['alsNaechstes','.enqueue(','pSong',');']],
+   tokens:['warteschlange','.enqueue(','.push(','.add(','pSong','Song',');'],
+   answers:[['warteschlange','.enqueue(','pSong',');']],
    explain:'Bei der Queue heißt Hinzufügen <code>enqueue</code>. In die Klammer kommt der Parameter <code>pSong</code>, nicht der Typ.'},
-  {id:'qa4',type:'build',title:'naechsterSong bauen',prompt:'<code>naechsterSong()</code> soll den vorderen Song zum aktuellen Song machen. Baue die erste Anweisung (danach folgen <code>alsNaechstes.dequeue();</code> und <code>return aktuell;</code>).',
-   tokens:['aktuell','=','alsNaechstes','.front()','.dequeue()','.top()',';','Song'],
-   answers:[['aktuell','=','alsNaechstes','.front()',';']],
+  {id:'qa4',type:'build',title:'naechsterSong bauen',prompt:'<code>naechsterSong()</code> soll den vorderen Song zum aktuellen Song machen. Baue die erste Anweisung (danach folgen <code>warteschlange.dequeue();</code> und <code>return aktuell;</code>).',
+   tokens:['aktuell','=','warteschlange','.front()','.dequeue()','.top()',';','Song'],
+   answers:[['aktuell','=','warteschlange','.front()',';']],
    explain:'<code>front()</code> liefert den vorderen Song. <code>dequeue()</code> entfernt ihn, liefert aber nichts.'},
-  {id:'qa8',type:'mc',title:'Leere Warteschlange',prompt:'<code>naechsterSong()</code> besteht aus <code>aktuell = alsNaechstes.front(); alsNaechstes.dequeue(); return aktuell;</code>. Was passiert, wenn die Warteschlange leer ist?',
+  {id:'qa8',type:'mc',title:'Leere Warteschlange',prompt:'<code>naechsterSong()</code> besteht aus <code>aktuell = warteschlange.front(); warteschlange.dequeue(); return aktuell;</code>. Was passiert, wenn die Warteschlange leer ist?',
    options:[['Es gibt eine Fehlermeldung, weil dequeue() auf einer leeren Schlange verboten ist.',false,'Laut Dokumentation passiert bei dequeue() auf einer leeren Schlange einfach nichts.'],['aktuell wird null, und die Methode liefert null.',true,'Richtig. front() liefert bei leerer Schlange null, dequeue() tut nichts.'],['aktuell bleibt der alte Song.',false,'aktuell wird mit dem Ergebnis von front() überschrieben, also mit null.']]},
   {id:'qa9',type:'order',title:'gibAnzahlInWarteschlange',prompt:'Bringe die Zeilen in die richtige Reihenfolge. Benutze das Hilfsschlangen-Muster.',
    head:'public int gibAnzahlInWarteschlange() {',tail:'}',
-   lines:[['int anzahl = 0;',1],['Queue<Song> hilfsschlange = new Queue<Song>();',1],['while (!alsNaechstes.isEmpty()) {',1],['anzahl++;',2],['hilfsschlange.enqueue(alsNaechstes.front());',2],['alsNaechstes.dequeue();',2],['}',1],['alsNaechstes = hilfsschlange;',1],['return anzahl;',1]],
+   lines:[['int anzahl = 0;',1],['Queue<Song> hilfsschlange = new Queue<Song>();',1],['while (!warteschlange.isEmpty()) {',1],['anzahl++;',2],['hilfsschlange.enqueue(warteschlange.front());',2],['warteschlange.dequeue();',2],['}',1],['warteschlange = hilfsschlange;',1],['return anzahl;',1]],
    explain:'Erst die Hilfsschlange anlegen, dann jeden Song zählen, umstellen und entfernen. Zum Schluss wird die Hilfsschlange zur neuen Warteschlange.'},
   {id:'qa5',type:'bug',title:'Fehler finden: gesamtspielzeit',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
-   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!alsNaechstes.isEmpty()) {','        Song s = alsNaechstes.front();','        summe = summe + s.getDauer();','        hilfsschlange.enqueue(s);','        hilfsschlange.dequeue();','    }','    alsNaechstes = hilfsschlange;','    return summe;','}'],
-   bug:7,explain:'Hier muss <code>alsNaechstes.dequeue()</code> stehen. So wird alsNaechstes nie leer, und die Schleife läuft endlos.'},
+   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        Song s = warteschlange.front();','        summe = summe + s.getDauer();','        hilfsschlange.enqueue(s);','        hilfsschlange.dequeue();','    }','    warteschlange = hilfsschlange;','    return summe;','}'],
+   bug:7,explain:'Hier muss <code>warteschlange.dequeue()</code> stehen. So wird warteschlange nie leer, und die Schleife läuft endlos.'},
   {id:'qa6',type:'bug',title:'Fehler finden: Summe',prompt:'Diese Methode liefert immer nur die Dauer des letzten Songs. Klicke die fehlerhafte Zeile an.',
-   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!alsNaechstes.isEmpty()) {','        Song s = alsNaechstes.front();','        summe = s.getDauer();','        hilfsschlange.enqueue(s);','        alsNaechstes.dequeue();','    }','    alsNaechstes = hilfsschlange;','    return summe;','}'],
+   code:['public int gesamtspielzeit() {','    int summe = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        Song s = warteschlange.front();','        summe = s.getDauer();','        hilfsschlange.enqueue(s);','        warteschlange.dequeue();','    }','    warteschlange = hilfsschlange;','    return summe;','}'],
    bug:5,explain:'Hier wird die Summe jedes Mal überschrieben. Richtig: <code>summe = summe + s.getDauer();</code>'},
   {id:'qa10',type:'bug',title:'Fehler finden: Songs weg',prompt:'Nach dieser Methode ist die Warteschlange leer. Klicke die Zeile an, die fehlt bzw. falsch ist.',
-   code:['public int gibAnzahlInWarteschlange() {','    int anzahl = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!alsNaechstes.isEmpty()) {','        anzahl++;','        hilfsschlange.enqueue(alsNaechstes.front());','        alsNaechstes.dequeue();','    }','    hilfsschlange = alsNaechstes;','    return anzahl;','}'],
-   bug:8,explain:'Die Zuweisung ist verkehrt herum. Richtig: <code>alsNaechstes = hilfsschlange;</code> So wird die volle Hilfsschlange wieder zur Warteschlange.'},
-  {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>alsNaechstes</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'}
+   code:['public int gibAnzahlInWarteschlange() {','    int anzahl = 0;','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        anzahl++;','        hilfsschlange.enqueue(warteschlange.front());','        warteschlange.dequeue();','    }','    hilfsschlange = warteschlange;','    return anzahl;','}'],
+   bug:8,explain:'Die Zuweisung ist verkehrt herum. Richtig: <code>warteschlange = hilfsschlange;</code> So wird die volle Hilfsschlange wieder zur Warteschlange.'},
+  {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>warteschlange</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'}
  ]});
 
 S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C',title:'Die Klasse Stack kennenlernen und üben',k:'stack',
@@ -1026,7 +1026,7 @@ S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'
 S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'Verlauf in BlueJ programmieren',k:'stack',
  short:'Player mit Warteschlange und Stapel',
  lead:'Der Player bekommt einen Verlauf. Beim Abspielen wandert der alte Song in den Verlauf, mit „Zurück“ kommt er wieder heraus.',
- html:`${devHTML('verlauf')}<p>Der Player kennt jetzt drei Dinge: die Schlange <code>alsNaechstes</code>, den Stapel <code>verlauf</code> und den Song <code>aktuell</code>, der gerade läuft.</p>
+ html:`${devHTML('verlauf')}<p>Der Player kennt jetzt drei Dinge: die Schlange <code>warteschlange</code>, den Stapel <code>verlauf</code> und den Song <code>aktuell</code>, der gerade läuft.</p>
  <ul><li><b>naechsterSong()</b> und <b>abspielen(Song pSong):</b> Der bisherige aktuelle Song wird auf den Verlauf gelegt. Dann läuft der neue Song.</li>
  <li><b>zurueck():</b> Der oberste Song aus dem Verlauf wird wieder der aktuelle Song. Der Song, der gerade lief, kommt vorne in die Warteschlange, damit er danach wieder dran ist.</li>
  <li><b>warteschlangeUmdrehen():</b> Alle Songs aus der Schlange kommen auf einen Stapel und dann zurück. Danach steht die Reihenfolge auf dem Kopf.</li>
@@ -1039,25 +1039,25 @@ S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'V
   'Aufgabe 2: <code>zurueck()</code>. Zusatz: Der bisherige Song steht danach vorne in der Warteschlange.',
   'Aufgabe 3 und 4: <code>warteschlangeUmdrehen()</code> mit einem Stapel und <code>Werkzeuge.istPalindrom(String)</code>. Testet mit „Otto“, „Reliefpfeiler“ und „Neonlicht“.',
   'Aufgabe 5: Das Implementationsdiagramm um <code>Stack&lt;Song&gt;</code> erweitern.'],
-  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> alsNaechstes;\n    private Stack<Song> verlauf;\n\n    public void abspielen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 1 */ }\n    public Song zurueck() { /* Aufgabe 2 */ }\n    public void warteschlangeUmdrehen() { /* Aufgabe 3 */ }\n}'},
+  code:'public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n    private Stack<Song> verlauf;\n\n    public void abspielen(Song pSong) { /* Aufgabe 1 */ }\n    public Song naechsterSong() { /* Aufgabe 1 */ }\n    public Song zurueck() { /* Aufgabe 2 */ }\n    public void warteschlangeUmdrehen() { /* Aufgabe 3 */ }\n}'},
  ex:[
   {id:'v1',type:'order',title:'naechsterSong mit Verlauf',prompt:'Bringe die Zeilen der neuen Fassung von <code>naechsterSong()</code> in die richtige Reihenfolge.',
    head:'public Song naechsterSong() {',tail:'}',
-   lines:[['if (aktuell != null) {',1],['verlauf.push(aktuell);',2],['}',1],['aktuell = alsNaechstes.front();',1],['alsNaechstes.dequeue();',1],['return aktuell;',1]],
+   lines:[['if (aktuell != null) {',1],['verlauf.push(aktuell);',2],['}',1],['aktuell = warteschlange.front();',1],['warteschlange.dequeue();',1],['return aktuell;',1]],
    explain:'Zuerst kommt der alte Song in den Verlauf, sonst wäre er überschrieben. Dann wird der vordere Song gelesen und aus der Schlange entfernt.'},
   {id:'v2',type:'build',title:'zurueck bauen',prompt:'In <code>zurueck()</code> soll der oberste Song des Verlaufs der aktuelle Song werden. Baue die erste Anweisung (danach folgt <code>verlauf.pop();</code>).',
-   tokens:['aktuell','=','verlauf','.top()','.pop()','.front()',';','alsNaechstes'],
+   tokens:['aktuell','=','verlauf','.top()','.pop()','.front()',';','warteschlange'],
    answers:[['aktuell','=','verlauf','.top()',';']],
    explain:'<code>top()</code> liefert den obersten Song. <code>pop()</code> liefert nichts zurück und kommt erst danach.'},
   {id:'v3',type:'mc',title:'Was läuft nach zurueck()?',prompt:'Der Verlauf ist (von oben nach unten): Morgenrot, Otto, Neonlicht. Gerade läuft Bahnsteig 7. Was läuft nach <code>zurueck()</code>?',
    options:[['Neonlicht',false,'Neonlicht liegt ganz unten, also kommt es zuletzt.'],['Morgenrot',true,'Richtig, Morgenrot liegt oben.'],['Bahnsteig 7',false,'Bahnsteig 7 lief gerade. Er kommt vorne in die Warteschlange.']]},
-  {id:'v7',type:'predict',kind:'queue',title:'zurueck() und die Warteschlange',prompt:'Gerade läuft bahnsteig. In <code>alsNaechstes</code> stehen rekorder und relief. Der Verlauf ist nicht leer. Wie sieht die Warteschlange nach <code>zurueck()</code> aus?',
+  {id:'v7',type:'predict',kind:'queue',title:'zurueck() und die Warteschlange',prompt:'Gerade läuft bahnsteig. In <code>warteschlange</code> stehen rekorder und relief. Der Verlauf ist nicht leer. Wie sieht die Warteschlange nach <code>zurueck()</code> aus?',
    init:{items:['rekorder','relief'],cur:-1},ops:[{label:'zurueck();   // aktuell war bahnsteig',fn:s=>s.items.unshift('bahnsteig')}]},
   {id:'v4',type:'predict',kind:'queue',title:'Umdrehen vorhersagen',prompt:'In der Schlange stehen neonlicht, otto, morgenrot, bahnsteig (neonlicht vorne). Dann wird <code>warteschlangeUmdrehen()</code> aufgerufen und danach noch ein Song angestellt.',
    init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},
    ops:[{label:'warteschlangeUmdrehen();',fn:s=>s.items.reverse()},'enqueue rekorder']},
   {id:'v5',type:'bug',title:'Fehler finden: Umdrehen',prompt:'Diese Methode hängt sich auf. Klicke die fehlerhafte Zeile an.',
-   code:['public void warteschlangeUmdrehen() {','    Stack<Song> stapel = new Stack<Song>();','    while (!alsNaechstes.isEmpty()) {','        stapel.push(alsNaechstes.front());','        alsNaechstes.dequeue();','    }','    while (!stapel.isEmpty()) {','        alsNaechstes.enqueue(stapel.top());','        alsNaechstes.dequeue();','    }','}'],
+   code:['public void warteschlangeUmdrehen() {','    Stack<Song> stapel = new Stack<Song>();','    while (!warteschlange.isEmpty()) {','        stapel.push(warteschlange.front());','        warteschlange.dequeue();','    }','    while (!stapel.isEmpty()) {','        warteschlange.enqueue(stapel.top());','        warteschlange.dequeue();','    }','}'],
    bug:8,explain:'Kopierfehler: In der zweiten Schleife muss <code>stapel.pop()</code> stehen. So wird stapel nie leer, und die Schleife läuft endlos.'},
   {id:'v6',type:'mc',title:'Palindrom',prompt:'<code>Werkzeuge.istPalindrom("Otto")</code> legt jedes Zeichen (klein geschrieben) in eine <code>Queue&lt;Character&gt;</code> und auf einen <code>Stack&lt;Character&gt;</code>. Dann vergleicht es immer <code>front()</code> mit <code>top()</code>. Warum funktioniert das?',
    options:[['Die Queue liefert die Zeichen vorwärts, der Stack rückwärts.',true,'Richtig. Bei o-t-t-o kommen aus beiden dieselben Zeichen in derselben Reihenfolge, also ist es ein Palindrom.'],['Queue und Stack liefern beide die Zeichen rückwärts.',false,'Die Queue behält die Reihenfolge bei (FIFO).'],['Man könnte genauso gut Queue&lt;char&gt; nehmen.',false,'char ist ein einfacher Datentyp. Als Typparameter muss es die Hüllklasse Character sein.']]}
@@ -1173,7 +1173,7 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',t
    head:'public void einfuegenAn(Song pSong, int pPosition) {',tail:'}',
    lines:[['songs.toFirst();',1],['int platz = 1;',1],['while (songs.hasAccess() && platz < pPosition) {',1],['songs.next();',2],['platz++;',2],['}',1],['if (songs.hasAccess()) {',1],['songs.insert(pSong);',2],['} else {',1],['songs.append(pSong);',2],['}',1]],
    explain:'Erst bis zur Position laufen. Steht die Markierung dann auf einem Song, fügt insert davor ein. Ist man hinter dem Ende angekommen, gibt es kein aktuelles Element, und append hängt hinten an.'},
-  {id:'d5',type:'predict',kind:'queue',title:'Playlist einreihen',prompt:'In <code>alsNaechstes</code> steht schon bahnsteig. Die Playlist p enthält neonlicht, otto, morgenrot (in dieser Reihenfolge). Wie sieht die Schlange nach <code>playlistHinzufuegen(p)</code> aus?',
+  {id:'d5',type:'predict',kind:'queue',title:'Playlist einreihen',prompt:'In <code>warteschlange</code> steht schon bahnsteig. Die Playlist p enthält neonlicht, otto, morgenrot (in dieser Reihenfolge). Wie sieht die Schlange nach <code>playlistHinzufuegen(p)</code> aus?',
    init:{items:['bahnsteig'],cur:-1},ops:[{label:'playlistHinzufuegen(p);',fn:s=>s.items.push('neonlicht','otto','morgenrot')}]},
   {id:'d7',type:'order',title:'Playlist.umdrehen',prompt:'Bringe die Zeilen von <code>umdrehen()</code> in die richtige Reihenfolge.',
    head:'public void umdrehen() {',tail:'}',
@@ -1183,7 +1183,7 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',t
    options:[['insert fügt vor dem aktuellen Element ein. Mit toFirst() landet jeder Song ganz vorne.',true,'Richtig. Beim ersten Song ist neu noch leer: Dann fügt insert auch ohne aktuelles Element ein.'],['Sonst wird die Liste songs gelöscht.',false,'toFirst() verändert keine Inhalte, nur die Markierung.'],['insert funktioniert nur am Anfang der Liste.',false,'insert fügt vor dem aktuellen Element ein, egal wo es steht.']]},
   {id:'d6',type:'order',title:'Zusatz: playlistUmgedrehtEinreihen',prompt:'Bringe die Zeilen nach den beiden ersten Zeilen in die richtige Reihenfolge.',
    head:'Stack<Song> stapel = new Stack<Song>();\nList<Song> liste = pPlaylist.getSongs();',tail:'',
-   lines:[['liste.toFirst();',0],['while (liste.hasAccess()) {',0],['stapel.push(liste.getContent());',1],['liste.next();',1],['}',0],['while (!stapel.isEmpty()) {',0],['alsNaechstes.enqueue(stapel.top());',1],['stapel.pop();',1],['}',0]],
+   lines:[['liste.toFirst();',0],['while (liste.hasAccess()) {',0],['stapel.push(liste.getContent());',1],['liste.next();',1],['}',0],['while (!stapel.isEmpty()) {',0],['warteschlange.enqueue(stapel.top());',1],['stapel.pop();',1],['}',0]],
    explain:'Erst die Liste durchlaufen und alles auf den Stapel legen, dann den Stapel abbauen. So kommt der letzte Song der Playlist zuerst in die Schlange.'}
  ]});
 
@@ -1450,13 +1450,13 @@ function nmDo(op){
   if(n.akt){n.st.push(n.akt);ch.st=1;code.push(['if (aktuell != null) {','aktuell ist '+NT(n.akt)],['    verlauf.push(aktuell);',NT(n.akt)+' kommt oben auf den Stapel'],['}',''])}
   else code.push(['if (aktuell != null) { … }','aktuell ist null, also nichts in den Verlauf']);
   const f=n.q.length?n.q[0]:null;
-  code.push(['aktuell = alsNaechstes.front();',f?'front() liefert '+NT(f):'front() liefert null, die Schlange ist leer']);
-  code.push(['alsNaechstes.dequeue();',f?NT(f)+' verlässt die Schlange vorne':'dequeue() auf leerer Schlange: nichts passiert']);
+  code.push(['aktuell = warteschlange.front();',f?'front() liefert '+NT(f):'front() liefert null, die Schlange ist leer']);
+  code.push(['warteschlange.dequeue();',f?NT(f)+' verlässt die Schlange vorne':'dequeue() auf leerer Schlange: nichts passiert']);
   if(f)n.q.shift();n.akt=f;ch.akt=1;}
  if(op==='zurueck'){m='player.zurueck()';
   if(!n.st.length){code.push(['if (verlauf.isEmpty()) { return aktuell; }','Der Verlauf ist leer, es passiert nichts.'])}
   else{code.push(['if (verlauf.isEmpty()) { … }','Der Verlauf ist nicht leer.']);
-   if(n.akt){n.q.unshift(n.akt);ch.q0=1;code.push(['Queue<Song> neu = new Queue<Song>();','Hilfsschlange'],['neu.enqueue(aktuell);',NT(n.akt)+' kommt zuerst hinein'],['while (!alsNaechstes.isEmpty()) { … }','alle anderen Songs dahinter umfüllen'],['alsNaechstes = neu;',NT(n.akt)+' steht jetzt vorne'])}
+   if(n.akt){n.q.unshift(n.akt);ch.q0=1;code.push(['Queue<Song> neu = new Queue<Song>();','Hilfsschlange'],['neu.enqueue(aktuell);',NT(n.akt)+' kommt zuerst hinein'],['while (!warteschlange.isEmpty()) { … }','alle anderen Songs dahinter umfüllen'],['warteschlange = neu;',NT(n.akt)+' steht jetzt vorne'])}
    const t=n.st.pop();n.akt=t;ch.akt=1;
    code.push(['aktuell = verlauf.top();','top() liefert '+NT(t)],['verlauf.pop();',NT(t)+' verlässt den Stapel oben'])}}
  if(op==='first'){m='songs.toFirst()';n.cur=n.pl.length?0:-1;ch.l=n.cur;code.push(['songs.toFirst();',n.pl.length?'Die Markierung springt auf den ersten Song.':'Liste leer: es gibt kein aktuelles Element.'])}
@@ -1465,7 +1465,7 @@ function nmDo(op){
   else{n.cur++;if(n.cur>=n.pl.length){n.cur=-1;code.push(['songs.next();','Das war der letzte Song. Jetzt gibt es kein aktuelles Element mehr.'])}else{ch.l=n.cur;code.push(['songs.next();','Die Markierung rückt eins weiter.'])}}}
  if(op==='vormerken'){const c=n.cur>=0?n.pl[n.cur]:null;m='player.songHinzufuegen(songs.getContent())';
   code.push(['songs.getContent()',c?'liefert '+NT(c):'liefert null, es gibt kein aktuelles Element']);
-  code.push(['alsNaechstes.enqueue(pSong);',c?NT(c)+' stellt sich hinten an':'enqueue(null): nichts passiert']);
+  code.push(['warteschlange.enqueue(pSong);',c?NT(c)+' stellt sich hinten an':'enqueue(null): nichts passiert']);
   if(c){n.q.push(c);ch.qlast=1}}
  if(op==='sofort'){const c=n.cur>=0?n.pl[n.cur]:null;m='player.abspielen(songs.getContent())';
   code.push(['songs.getContent()',c?'liefert '+NT(c):'liefert null, es gibt kein aktuelles Element']);
@@ -1515,7 +1515,7 @@ function nmPhone(){
   ${!L||L.g==='p'?LOG:''}
   ${card('Als Nächstes','Queue',`<div class="qrow"><span class="end">vorne</span>${q}<span class="end">hinten</span></div>${note('Vorne steht, was als Nächstes läuft. Neue Wünsche stellen sich hinten an.')}`)}
   ${card('Zurück-Verlauf','Stack',`<div class="srow"><div class="scol">${st}</div>${note('Oben liegt der Song, der zuletzt lief. „Zurück“ holt ihn wieder.')}</div>`)}
-  ${card('Playlist „Lernen“','List',`<div class="qrow">${pl}</div>${note(n.cur>=0?'Gelb umrandet ist das aktuelle Element.':'Gerade gibt es kein aktuelles Element.')}<div class="nmctl small">${TB('first','first','Anfang','songs.toFirst()')}${TB('next','fwd','Weiter','songs.next()')}${TB('vormerken','add','Als Nächstes','alsNaechstes.enqueue(songs.getContent())')}${TB('sofort','playc','Sofort','player.abspielen(songs.getContent())')}${TB('remove','del','Löschen','songs.remove()')}</div>${L&&L.g==='l'?LOG:''}`)}
+  ${card('Playlist „Lernen“','List',`<div class="qrow">${pl}</div>${note(n.cur>=0?'Gelb umrandet ist das aktuelle Element.':'Gerade gibt es kein aktuelles Element.')}<div class="nmctl small">${TB('first','first','Anfang','songs.toFirst()')}${TB('next','fwd','Weiter','songs.next()')}${TB('vormerken','add','Als Nächstes','warteschlange.enqueue(songs.getContent())')}${TB('sofort','playc','Sofort','player.abspielen(songs.getContent())')}${TB('remove','del','Löschen','songs.remove()')}</div>${L&&L.g==='l'?LOG:''}`)}
  </div>`;
 }
 
