@@ -256,6 +256,7 @@ details.cyc .mods{margin:6px 0 12px}
 .editor{border:2px solid var(--mK);border-radius:14px;padding:14px 16px;margin:0 0 22px}
 .edcls{display:grid;gap:12px}.edbox{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
 .edn{font-family:Sora,sans-serif;font-weight:700;text-align:center;padding:8px;border-bottom:1.5px solid var(--ink)}
+.edgen .edn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}.edct{font:400 13px 'JetBrains Mono',monospace;border:1.5px dashed var(--ink);padding:3px 6px;border-radius:2px}
 .edsec{padding:6px 8px;min-height:30px}.edsec+.edsec{border-top:1.5px solid var(--ink)}
 .edrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0;font-family:JetBrains Mono,monospace;font-size:14px}
 .edin{font:inherit;padding:4px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%;min-width:4ch}
@@ -760,7 +761,7 @@ S.push({id:'modell-impl',std:'K2 Konzeption · Std. 2–3',phase:'Zyklus 1',titl
  <li><b>Konstruktor:</b> Jede Klasse braucht einen Konstruktor. Er heißt wie die Klasse und bekommt die Werte als Parameter, die beim Erzeugen schon feststehen.</li>
  <li><b>get und set:</b> Wenn eine andere Klasse ein Attribut lesen oder ändern muss, braucht ihr <code>getX()</code> oder <code>setX(pX : Typ)</code>. Beispiel: Die Schlange muss beim Song den Nachfolger lesen und setzen.</li>
  <li><b>Parameter und Rückgabe:</b> Methoden stehen als <code>+ name(pName : Typ) : Rückgabetyp</code>. Ohne Rückgabe schreibt ihr <code>: void</code>.</li></ul></details>
- %EDITOR%
+ %EDITOR:k2%
  <details class="niv"><summary><b>Hilfe</b> · Lückendiagramm, wenn ihr nicht weiterkommt</summary><p>Übertragt das Diagramm und füllt die Lücken (____).</p><div class="fig">${F_NIV1}</div></details>`,
  review:{h:2796511849,title:'Checkliste: Habt ihr alles überführt?',dod:['Jede Klasse hat einen Konstruktor, der wie die Klasse heißt.','Jedes Attribut hat einen Datentyp und ist private (-).','Attribute, die auf Objekte zeigen (warteschlange, aktuell, erster, letzter, nachfolger), sind als Pfeil mit Namen und Multiplizität eingetragen und stehen nicht mehr im Kasten.','Jede Methode ist public (+), Parameter stehen als „pName : Typ“, und es gibt einen Rückgabetyp oder „: void“.','Für Attribute, die eine andere Klasse lesen oder ändern muss, gibt es get- und set-Methoden (z. B. getNachfolger und setNachfolger).','Zu jeder User Story aus K1 gibt es eine passende Methode.'],sol:`<div class="fig">${F_SCHL}</div>
  <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Songs (vorne und hinten) und eine Referenz von Song zu Song (nachfolger).</p>`},
@@ -919,7 +920,7 @@ S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'
  <li><b>Prüfen.</b> Geht die Checkliste unten durch. Was bleibt gleich?</li>
  </ol></div>
  <p>Vorher, mit eigener Schlange (K2):</p><div class="fig">${F_SCHL}</div>`,
- review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K2.','Ihr nennt zwei Vorteile gegenüber K1 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
+ review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K2.','Ihr nennt zwei Vorteile gegenüber K2 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
  <p class="small">SongSchlange ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
  merk:[['Generische Klasse im Diagramm','Eine Abiturklasse wie Queue zeichnet man als Kasten mit leeren Fächern. Der gestrichelte Kasten oben rechts sagt, welcher Typ eingesetzt ist, z. B. „ContentType : Song“. Zum Inhaltstyp wird kein Pfeil gezeichnet.']],
  bluej:{proj:'Noch kein neuer Code',steps:['K3 ist Planung: Euer umgebautes Diagramm ist die Vorlage für I1.','In I1 öffnet ihr Stufe 3 „Warteschlange“ und programmiert den Player mit <code>Queue&lt;Song&gt;</code>.'],code:''},
@@ -1038,15 +1039,16 @@ S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit d
  ]});
 S.push({id:'modell-stack',std:'K4 Konzeption · Std. 9',phase:'Zyklus 2',title:'Verlauf mit dem Stack planen',
  short:'Implementationsdiagramm um einen Stack erweitern',
- lead:'Der Player soll sich merken, welche Songs schon gelaufen sind, damit „Zurück“ funktioniert. Eure Gruppe erweitert dafür das Diagramm aus K2.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Erweitert euer Implementationsdiagramm aus K2 um den Verlauf.</p>
+ lead:'Der Player soll sich merken, welche Songs schon gelaufen sind, damit „Zurück“ funktioniert. Eure Gruppe erweitert dafür das Diagramm aus K3.',
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Erweitert euer Implementationsdiagramm aus K3 um den Verlauf. Arbeitet direkt im Editor unten.</p>
  <ol>
  <li><b>Datenstruktur wählen.</b> Welcher Song soll bei „Zurück“ wiederkommen? Der zuletzt gespielte. Welche Abiturklasse passt dazu?</li>
  <li><b>Attribut eintragen.</b> Zeichnet einen neuen Pfeil vom Player zum Verlauf, mit Namen und Multiplizität, und den gestrichelten Kasten für den Inhaltstyp.</li>
  <li><b>Methoden planen.</b> Der Player bekommt <code>abspielen(pSong : Song)</code> und <code>zurueck() : Song</code>. Notiert für jede Player-Methode, welche Datenstruktur sie benutzt.</li>
  <li><b>Ablauf skizzieren.</b> Was passiert bei „Zurück“ mit dem Song, der gerade läuft? Probiert es am Player aus.</li>
  </ol></div>
- <p><button class="nmopen" data-a="nmopen">♪ Player öffnen</button></p>`,
+ <p><button class="nmopen" data-a="nmopen">♪ Player öffnen</button></p>
+ %EDITOR:k4%`,
  review:{h:3940493681,dod:['Player zeigt mit „- verlauf“ und Multiplizität 1 auf Stack (ContentType : Song).','Neue Methoden: abspielen(pSong : Song) : void, zurueck() : Song, warteschlangeUmdrehen() : void.','Ihr begründet, warum der Verlauf ein Stapel ist und keine Schlange (LIFO).','Ihr sagt, in welchen Methoden push, top und pop vorkommen.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA_ST}</div>
  <p class="small">Neu ist der Pfeil <code>- verlauf</code> mit Multiplizität 1 zur Klasse <code>Stack</code> mit <code>ContentType : Song</code>. Die Methode <code>warteschlangeUmdrehen()</code> kommt in I2 als Zusatz dazu.</p>`},
  merk:[],
@@ -1160,9 +1162,10 @@ S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfü
 
 S.push({id:'gesamt',std:'K5 Konzeption · Std. 13',phase:'Phase D',title:'Playlist ins Gesamtmodell planen',k:'list',
  short:'Implementationsdiagramm der ganzen App planen',
- lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App. Eure Gruppe erweitert dafür das Diagramm aus K3.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K4: Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
- <p>Plant außerdem die Methoden der Playlist aus F3 und Ü3: <code>gesamtdauer()</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und <code>umdrehen()</code>.</p></div>`,
+ lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App. Eure Gruppe erweitert dafür das Diagramm aus K4.',
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K4 im Editor unten. Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
+ <p>Plant außerdem die Methoden der Playlist aus F3 und Ü3: <code>gesamtdauer()</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und <code>umdrehen()</code>.</p></div>
+ %EDITOR:k5%`,
  review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void, alleLoeschenVon(pInterpret : String) : void und umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K3 und K4.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
  merk:[],
  bluej:{proj:'Noch kein neuer Code',steps:['K5 ist Planung: Zeichnet das Implementationsdiagramm der ganzen App. Es ist die Vorlage für I3.'],code:''},
@@ -1665,25 +1668,39 @@ function myStoriesHTML(){
  <form class="stform" data-story="1"><label>Als <input name="r" value="Hörer" required></label><label>will ich <input name="w" required placeholder="die Gesamtdauer der Warteschlange sehen"></label><label>damit <input name="d" placeholder="ich weiß, wie lange die Musik noch läuft"></label><label>Akzeptanzkriterium <input name="a" placeholder="Die Summe der Dauern aller wartenden Songs wird angezeigt."></label><button class="pri" type="submit">Story ergänzen</button></form>
  <p class="small">Eure Stories werden nur in diesem Browser gespeichert.</p>`;
 }
-const EDCLS=['Player','SongSchlange','Song'];
-let EDI=JSON.parse(localStorage.getItem('soundq-impl-v1')||'null')||{cls:{Player:[],SongSchlange:[],Song:[]},rel:[]};
-const edSave=()=>localStorage.setItem('soundq-impl-v1',JSON.stringify(EDI));
-function editorHTML(){
- const inp=(key,val,ph,w)=>`<input class="edin" style="width:${w}ch" data-ed="${key}" value="${esc(val||'')}" placeholder="${ph}" aria-label="${ph}">`;
- const row=(c,m,i)=>{const k=`${c}:${i}`;const vis=`<button class="edvis" data-a="edvis" data-v="${k}" title="Klick wechselt private (-) und public (+)" aria-label="Sichtbarkeit ${m.v==='-'?'private':'public'}, wechseln">${m.v}</button>`;const del=`<button class="eddel" data-a="eddel" data-v="${k}" aria-label="Zeile löschen">✕</button>`;
-  if(m.k==='a') return `<div class="edrow">${vis}${inp(k+':n',m.n,'name',10)}<span>:</span>${inp(k+':t',m.t,'Typ',8)}${del}</div>`;
-  if(m.k==='c') return `<div class="edrow">${vis}<b>${c}</b><span>(</span>${inp(k+':p',m.p,'pName : Typ',16)}<span>)</span>${del}</div>`;
-  return `<div class="edrow">${vis}${inp(k+':n',m.n,'name',12)}<span>(</span>${inp(k+':p',m.p,'pName : Typ',14)}<span>) :</span>${inp(k+':t',m.t,'Typ / void',8)}${del}</div>`};
- return `<div class="editor"><h3>Euer Implementationsdiagramm</h3><p class="small">Fügt Zeilen hinzu und füllt sie aus. Ein Klick auf - oder + wechselt die Sichtbarkeit. Alles wird in diesem Browser gespeichert.</p><div class="edcls">${EDCLS.map(c=>{const L=EDI.cls[c]||[];const A=L.map((m,i)=>[m,i]).filter(([m])=>m.k==='a'),M=L.map((m,i)=>[m,i]).filter(([m])=>m.k!=='a');
+const EDA=(n,t)=>({k:'a',v:'-',n,t,p:''}),EDC=p=>({k:'c',v:'+',n:'',t:'',p}),EDM=(n,p,t)=>({k:'m',v:'+',n,t,p});
+const ED_SONG=()=>[EDA('titel','String'),EDA('interpret','String'),EDA('dauer','int'),EDC('pTitel : String, pInterpret : String, pDauer : int'),EDM('getTitel','','String'),EDM('getInterpret','','String'),EDM('getDauer','','int')];
+const ED_K4P=()=>[EDC(''),EDM('songHinzufuegen','pSong : Song','void'),EDM('naechsterSong','','Song')];
+const EDCFG={
+ k2:{key:'soundq-impl-v1',cls:['Player','SongSchlange','Song'],gens:[],start:()=>({cls:{Player:[],SongSchlange:[],Song:[]},gen:{},rel:[]})},
+ k4:{key:'soundq-impl-k4-v1',cls:['Player','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K3 ist schon eingetragen. Ergänzt, was für den Verlauf neu dazukommt.',
+  start:()=>({cls:{Player:ED_K4P(),Song:ED_SONG()},gen:{Queue:'Song'},rel:[{f:'Player',z:'Queue',n:'- warteschlange',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'}]})},
+ k5:{key:'soundq-impl-k5-v1',cls:['Player','Playlist','Song'],gens:['Queue','Stack','List'],pre:'Euer Diagramm aus K4 ist schon eingetragen, dazu eine leere Klasse Playlist. Ergänzt die Playlist und alles, was sie braucht.',
+  start:()=>({cls:{Player:[...ED_K4P(),EDM('abspielen','pSong : Song','void'),EDM('zurueck','','Song')],Playlist:[],Song:ED_SONG()},gen:{Queue:'Song',Stack:'Song'},rel:[{f:'Player',z:'Queue',n:'- warteschlange',m:'1'},{f:'Player',z:'Stack',n:'- verlauf',m:'1'},{f:'Player',z:'Song',n:'- aktuell',m:'0..1'}]})}};
+const EDS={};
+const edGet=e=>{if(!EDS[e]){let d=null;try{d=JSON.parse(localStorage.getItem(EDCFG[e].key)||'null')}catch(_){}d=d||EDCFG[e].start();d.gen=d.gen||{};d.rel=d.rel||[];EDCFG[e].cls.forEach(c=>{d.cls[c]=d.cls[c]||[]});EDS[e]=d}return EDS[e]};
+const edSave=e=>localStorage.setItem(EDCFG[e].key,JSON.stringify(EDS[e]));
+function editorHTML(e){
+ const C=EDCFG[e],D=edGet(e),G=C.gens.filter(g=>g in D.gen),ALL=[...C.cls,...G];
+ const inp=(key,val,ph,w)=>`<input class="edin" style="width:${Math.max(w,(val||'').length+2)}ch" data-ed="${e}|${key}" value="${esc(val||'')}" placeholder="${ph}" aria-label="${ph}">`;
+ const row=(c,m,i)=>{const k=`${c}|${i}`;const vis=`<button class="edvis" data-a="edvis" data-v="${e}|${k}" title="Klick wechselt private (-) und public (+)" aria-label="Sichtbarkeit ${m.v==='-'?'private':'public'}, wechseln">${m.v}</button>`;const del=`<button class="eddel" data-a="eddel" data-v="${e}|${k}" aria-label="Zeile löschen">✕</button>`;
+  if(m.k==='a') return `<div class="edrow">${vis}${inp(k+'|n',m.n,'name',10)}<span>:</span>${inp(k+'|t',m.t,'Typ',8)}${del}</div>`;
+  if(m.k==='c') return `<div class="edrow">${vis}<b>${c}</b><span>(</span>${inp(k+'|p',m.p,'pName : Typ',16)}<span>)</span>${del}</div>`;
+  return `<div class="edrow">${vis}${inp(k+'|n',m.n,'name',12)}<span>(</span>${inp(k+'|p',m.p,'pName : Typ',14)}<span>) :</span>${inp(k+'|t',m.t,'Typ / void',8)}${del}</div>`};
+ const box=c=>{const L=D.cls[c]||[];const A=L.map((m,i)=>[m,i]).filter(([m])=>m.k==='a'),M=L.map((m,i)=>[m,i]).filter(([m])=>m.k!=='a');
   return `<div class="edbox"><div class="edn">${c}</div><div class="edsec">${A.map(([m,i])=>row(c,m,i)).join('')||'<span class="edph">keine Attribute</span>'}</div><div class="edsec">${M.map(([m,i])=>row(c,m,i)).join('')||'<span class="edph">keine Methoden</span>'}</div>
-  <div class="edadd"><button data-a="edadd" data-v="${c}:a">+ Attribut</button><button data-a="edadd" data-v="${c}:c">+ Konstruktor</button><button data-a="edadd" data-v="${c}:m">+ Methode</button></div></div>`}).join('')}</div>
-  <h4>Pfeile (Referenzen auf Objekte)</h4>${EDI.rel.map((r,i)=>`<div class="edrow">${`<select data-ed="_rel:${i}:f" aria-label="von">${EDCLS.map(c=>`<option ${r.f===c?'selected':''}>${c}</option>`).join('')}</select>`}<span>→</span><select data-ed="_rel:${i}:z" aria-label="nach">${EDCLS.map(c=>`<option ${r.z===c?'selected':''}>${c}</option>`).join('')}</select>${inp('_rel:'+i+':n',r.n,'- name',12)}${inp('_rel:'+i+':m',r.m,'0..1',5)}<button class="eddel" data-a="eddel" data-v="_rel:${i}" aria-label="Pfeil löschen">✕</button></div>`).join('')||'<p class="edph">Noch keine Pfeile.</p>'}
-  <div class="edadd"><button data-a="edrel">+ Pfeil</button><button data-a="edreset">Alles leeren</button></div></div>`;
+  <div class="edadd"><button data-a="edadd" data-v="${e}|${c}|a">+ Attribut</button><button data-a="edadd" data-v="${e}|${c}|c">+ Konstruktor</button><button data-a="edadd" data-v="${e}|${c}|m">+ Methode</button></div></div>`};
+ const gbox=g=>`<div class="edbox edgen"><div class="edn">${g}<span class="edct">ContentType : ${inp('_gen|'+g+'|x',D.gen[g],'Typ',7)}</span></div><div class="edsec"><span class="edph">bleibt leer</span></div><div class="edsec"><span class="edph">bleibt leer</span></div><div class="edadd"><button class="eddel" data-a="edgdel" data-v="${e}|${g}">✕ ${g} entfernen</button></div></div>`;
+ const free=C.gens.filter(g=>!(g in D.gen));
+ return `<div class="editor"><h3>Euer Implementationsdiagramm</h3>${C.pre?`<p class="small"><b>${C.pre}</b></p>`:''}<p class="small">Fügt Zeilen hinzu und füllt sie aus. Ein Klick auf - oder + wechselt die Sichtbarkeit. Alles wird in diesem Browser gespeichert.</p><div class="edcls">${C.cls.map(box).join('')}${G.map(gbox).join('')}</div>
+ ${free.length?`<div class="edadd"><span class="small">Abiturklasse dazunehmen:</span>${free.map(g=>`<button data-a="edgadd" data-v="${e}|${g}">+ ${g}</button>`).join('')}</div>`:''}
+  <h4>Pfeile (Referenzen auf Objekte)</h4>${D.rel.map((r,i)=>`<div class="edrow"><select data-ed="${e}|_rel|${i}|f" aria-label="von">${ALL.map(c=>`<option ${r.f===c?'selected':''}>${c}</option>`).join('')}</select><span>→</span><select data-ed="${e}|_rel|${i}|z" aria-label="nach">${ALL.map(c=>`<option ${r.z===c?'selected':''}>${c}</option>`).join('')}</select>${inp('_rel|'+i+'|n',r.n,'- name',12)}${inp('_rel|'+i+'|m',r.m,'0..1',5)}<button class="eddel" data-a="eddel" data-v="${e}|_rel|${i}" aria-label="Pfeil löschen">✕</button></div>`).join('')||'<p class="edph">Noch keine Pfeile.</p>'}
+  <div class="edadd"><button data-a="edrel" data-v="${e}">+ Pfeil</button><button data-a="edreset" data-v="${e}">${C.pre?'Zurück zum Anfang':'Alles leeren'}</button></div></div>`;
 }
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
  return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short}${b?` · ${a} von ${b} Übungen geschafft`:''}</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
- <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%EDITOR%',s.html.includes('%EDITOR%')?editorHTML():'').replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
+ <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace(/%EDITOR:(\w+)%/g,(_,e)=>editorHTML(e)).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
  </div></div>
@@ -1745,11 +1762,15 @@ document.addEventListener('click',ev=>{
  if(a==='nmclose'){DOCK=false;dockSync();return}
  if(a==='dod'){const d=DODS[id]=DODS[id]||[];d[+v]=t.checked;localStorage.setItem('soundq-dod-v1',JSON.stringify(DODS));const c=t.closest('.dod').querySelector('.cnt');const sec=S.find(x=>x.id===id);c.textContent=`${sec.review.dod.filter((_,i)=>d[i]).length} von ${sec.review.dod.length} Punkten abgehakt`;return}
  if(a==='stmark'){STMARK=!STMARK;rerender();return}
- if(a==='edadd'){const [c,k]=v.split(':');EDI.cls[c].push({k,v:k==='a'?'-':'+',n:'',t:'',p:''});edSave();rerender();return}
- if(a==='edvis'){const [c,i]=v.split(':');const m=EDI.cls[c][+i];m.v=m.v==='-'?'+':'-';edSave();rerender();return}
- if(a==='eddel'){const [c,i]=v.split(':');(c==='_rel'?EDI.rel:EDI.cls[c]).splice(+i,1);edSave();rerender();return}
- if(a==='edrel'){EDI.rel.push({f:'Player',z:'Song',n:'',m:''});edSave();rerender();return}
- if(a==='edreset'){EDI={cls:{Player:[],SongSchlange:[],Song:[]},rel:[]};edSave();rerender();return}
+ if(a&&a.startsWith('ed')&&EDCFG[(v||'').split('|')[0]]){const P=v.split('|'),e=P[0],D=edGet(e);
+  if(a==='edadd'){const k=P[2];D.cls[P[1]].push({k,v:k==='a'?'-':'+',n:'',t:'',p:''})}
+  else if(a==='edvis'){const m=D.cls[P[1]][+P[2]];m.v=m.v==='-'?'+':'-'}
+  else if(a==='eddel'){(P[1]==='_rel'?D.rel:D.cls[P[1]]).splice(+P[2],1)}
+  else if(a==='edrel'){D.rel.push({f:'Player',z:EDCFG[e].cls[EDCFG[e].cls.length-1],n:'',m:''})}
+  else if(a==='edgadd'){D.gen[P[1]]=''}
+  else if(a==='edgdel'){delete D.gen[P[1]];D.rel=D.rel.filter(r=>r.f!==P[1]&&r.z!==P[1])}
+  else if(a==='edreset'){EDS[e]=EDCFG[e].start()}
+  edSave(e);rerender();return}
  if(a==='stdel'){MYST.splice(+v,1);localStorage.setItem('soundq-stories-v1',JSON.stringify(MYST));rerender();return}
  if(a==='abiview'){ABIVIEW=v;rerender();return}
  if(a==='reset'){done={};save();X={};rerender();return}
@@ -1805,7 +1826,7 @@ document.addEventListener('dragleave',ev=>{const z=ev.target.closest&&ev.target.
 document.addEventListener('drop',ev=>{const z=ev.target.closest&&ev.target.closest('[data-dropid]');if(!z||!DRAG)return;ev.preventDefault();const e=ALL[DRAG[0]],s=st(e);s.sel=DRAG[1];DRAG=null;z.click()});
 document.addEventListener('keydown',ev=>{const z=ev.target.closest&&ev.target.closest('.pslot');if(z&&ev.target===z&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();z.click()}});
 /* Editor K2 */
-document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ed)return;const [c,i,k]=t.dataset.ed.split(':');const L=c==='_rel'?EDI.rel:EDI.cls[c];L[+i][k]=t.value;edSave()});
+document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ed)return;const [e,c,i,k]=t.dataset.ed.split('|');const D=edGet(e);if(c==='_gen')D.gen[i]=t.value;else (c==='_rel'?D.rel:D.cls[c])[+i][k]=t.value;edSave(e)});
 addEventListener('hashchange',()=>render(false));
 render(false);
 }
