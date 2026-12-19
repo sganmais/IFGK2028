@@ -234,6 +234,15 @@ details.cyc .mods{margin:6px 0 12px}
 .hint{border-top:1px dashed var(--line);padding:6px 0}.hint>summary{cursor:pointer;font-weight:700;min-height:32px;padding-top:4px}
 .rvl li{margin:4px 0}
 .niv table{width:100%}
+.stories{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 22px;background:var(--panel)}
+.sthead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.sthead h3{margin:0}
+.stl{padding-left:24px;margin:8px 0}.stl li{margin:0 0 10px}.stl .st{margin:0;font-size:17px}.stl .ak{margin:2px 0 0;font-size:15px;color:var(--mut)}
+.stories .sn,.stories .vb{border-radius:4px;padding:0 2px}
+.stories.mark .stl .sn,.stories p.small .sn{background:color-mix(in srgb,var(--mK) 22%,transparent);box-shadow:inset 0 -2px var(--mK)}
+.stories.mark .stl .vb,.stories p.small .vb{background:color-mix(in srgb,var(--mI) 22%,transparent);box-shadow:inset 0 -2px var(--mI)}
+.stform{display:grid;gap:8px;margin:8px 0}.stform label{display:grid;gap:3px;font-weight:700;font-size:15px}
+.stform input{font:inherit;font-weight:400;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
+.stform button{justify-self:start}.stdel{font-size:13px;margin-top:4px}
 .dod{border:2px solid var(--q);border-radius:14px;padding:16px;margin:24px 0}
 .dod h3,.rev h3{margin:0 0 8px}
 .dod label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:17px;cursor:pointer}
@@ -682,7 +691,11 @@ S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Den Pla
 S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Warteschlange mit eigener Verkettung planen',
  short:'Implementationsdiagramm mit selbst verketteter Schlange',
  lead:'Ihr habt beobachtet, was der Player können muss. Jetzt plant eure Gruppe, wie er aufgebaut ist. Die Warteschlange baut ihr dabei selbst als verkettete Struktur, wie ihr es von eurer verketteten Liste kennt.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Die Warteschlange baut ihr selbst als verkettete Struktur: Jeder Song kennt seinen Nachfolger. <b>Wählt eines der drei Niveaus.</b> Ihr dürft jederzeit auf ein leichteres Niveau wechseln.</p></div>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Grundlage sind die User Stories unten. Die Warteschlange baut ihr selbst als verkettete Struktur: Jeder Song kennt seinen Nachfolger. <b>Wählt eines der drei Niveaus.</b> Auf Niveau 1 schaltet ihr die Markierungen in den Stories ein, auf Niveau 2 und 3 markiert ihr selbst auf eurem Blatt. Ihr dürft jederzeit auf ein leichteres Niveau wechseln.</p></div>
+ <div class="stories" id="stories"><div class="sthead"><h3>Die Anforderungen: User Stories</h3><button class="stmark" data-a="stmark" aria-pressed="%STMARK%">%STMARKLBL%</button></div>
+ <p class="small">Die Stories beschreiben, was ihr in E1 am Player beobachtet habt. Leitet daraus Klassen, Attribute und Methoden ab. Tipp: <span class="sn">Substantive</span> werden oft zu Klassen oder Attributen, <span class="vb">Verben</span> zu Methoden.</p>
+ <ol class="stl"><li><p class="st">Als Hörer will ich einen <span class="sn">Song</span> zur <span class="sn">Warteschlange</span> <span class="vb">hinzufügen</span>, damit er später läuft.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der neue Song steht hinten in der Warteschlange. Die anderen Songs behalten ihre Reihenfolge.</p></li><li><p class="st">Als Hörer will ich zum <span class="vb">nächsten Song</span> springen, damit Musik weiterläuft.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der vorderste Song wird zum aktuellen Song und verlässt die Warteschlange. Ist die Warteschlange leer, läuft danach kein Song.</p></li><li><p class="st">Als Hörer will ich sehen, welcher <span class="sn">Song</span> gerade <span class="sn">aktuell</span> läuft.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der Player kennt höchstens einen aktuellen Song. Am Anfang läuft keiner.</p></li><li><p class="st">Als Hörer will ich sehen, welcher Song <span class="vb">vorne</span> in der Warteschlange steht, ohne ihn zu starten.</p><p class="ak"><b>Akzeptanzkriterium:</b> Der vorderste Song wird angezeigt und bleibt in der Warteschlange.</p></li><li><p class="st">Als Hörer will ich wissen, ob die Warteschlange <span class="vb">leer</span> ist.</p><p class="ak"><b>Akzeptanzkriterium:</b> Die Antwort ist wahr oder falsch. Eine neue Warteschlange ist leer.</p></li><li><p class="st">Als Hörer will ich zu jedem Song <span class="sn">Titel</span>, <span class="sn">Interpret</span> und <span class="sn">Dauer</span> sehen.</p><p class="ak"><b>Akzeptanzkriterium:</b> Jeder Song hat einen Titel, einen Interpreten und eine Dauer in Sekunden.</p></li></ol>
+ %MYSTORIES%</div>
  <details class="niv"><summary><b>Niveau 1</b> · Klassen sind vorgegeben, füllt die Lücken</summary>
  <p>Übertragt das Diagramm auf euer Blatt und füllt alle Lücken (____). Achtet auf Typen, Methodennamen, Pfeilnamen und Multiplizitäten.</p><div class="fig">${F_NIV1}</div></details>
  <details class="niv"><summary><b>Niveau 2</b> · Leere Klassen, ihr füllt sie selbst</summary>
@@ -1604,10 +1617,16 @@ const DOCEX={'queue-app':'/**\n * Der Song pSong wird hinten an die Warteschlang
  <ul class="rvl"><li>Alle Testfälle sind geprüft und erfüllt.</li><li>Jede eigene Methode hat einen Kommentar wie oben.</li><li>Namen, Parameter und Rückgabetypen passen zu eurem Diagramm aus der Konzeption.</li><li>Sonderfälle (leer, null) sind behandelt.</li><li>Ihr könnt jede Zeile erklären.</li></ul>
  <p>Notiert einen Punkt, der gut ist, und einen, der besser werden kann.</p></details>`;
 }
+let STMARK=false,MYST=JSON.parse(localStorage.getItem('soundq-stories-v1')||'[]');
+function myStoriesHTML(){
+ return `<h3 style="margin-top:14px">Eure eigenen User Stories</h3>${MYST.length?`<ol class="stl own" start="7">${MYST.map((x,i)=>`<li><p class="st">Als ${esc(x.r)} will ich ${esc(x.w)}${x.d?`, damit ${esc(x.d)}`:''}.</p>${x.a?`<p class="ak"><b>Akzeptanzkriterium:</b> ${esc(x.a)}</p>`:''}<button class="stdel" data-a="stdel" data-v="${i}" aria-label="Story ${i+7} löschen">Löschen</button></li>`).join('')}</ol>`:'<p class="small">Noch keine. Was soll der Player noch können? Ergänzt eigene Stories, zum Beispiel zur Dauer der Warteschlange.</p>'}
+ <form class="stform" data-story="1"><label>Als <input name="r" value="Hörer" required></label><label>will ich <input name="w" required placeholder="die Gesamtdauer der Warteschlange sehen"></label><label>damit <input name="d" placeholder="ich weiß, wie lange die Musik noch läuft"></label><label>Akzeptanzkriterium <input name="a" placeholder="Die Summe der Dauern aller wartenden Songs wird angezeigt."></label><button class="pri" type="submit">Story ergänzen</button></form>
+ <p class="small">Eure Stories werden nur in diesem Browser gespeichert.</p>`;
+}
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
  return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short} · ${a} von ${b} Übungen geschafft</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
- <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html}</div><div class="side">
+ <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
  </div></div>
@@ -1667,6 +1686,8 @@ document.addEventListener('click',ev=>{
  if(a==='nmopen'){DOCK=true;dockSync();return}
  if(a==='nmclose'){DOCK=false;dockSync();return}
  if(a==='dod'){const d=DODS[id]=DODS[id]||[];d[+v]=t.checked;localStorage.setItem('soundq-dod-v1',JSON.stringify(DODS));const c=t.closest('.dod').querySelector('.cnt');const sec=S.find(x=>x.id===id);c.textContent=`${sec.review.dod.filter((_,i)=>d[i]).length} von ${sec.review.dod.length} Punkten abgehakt`;return}
+ if(a==='stmark'){STMARK=!STMARK;rerender();return}
+ if(a==='stdel'){MYST.splice(+v,1);localStorage.setItem('soundq-stories-v1',JSON.stringify(MYST));rerender();return}
  if(a==='abiview'){ABIVIEW=v;rerender();return}
  if(a==='reset'){done={};save();X={};rerender();return}
  if(a==='tkind'){TR.kind=v;ALL.train=randTask(v);delete X.train;rerender();return}
@@ -1697,6 +1718,8 @@ document.addEventListener('click',ev=>{
  }
 });
 document.addEventListener('submit',ev=>{
+ const sf=ev.target.closest('form[data-story]');
+ if(sf){ev.preventDefault();const g=n=>sf[n].value.trim();if(!g('w'))return;MYST.push({r:g('r')||'Hörer',w:g('w'),d:g('d'),a:g('a')});localStorage.setItem('soundq-stories-v1',JSON.stringify(MYST));rerender();return}
  const rf=ev.target.closest('form[data-rev]');
  if(rf){ev.preventDefault();const id=rf.dataset.rev,sec=S.find(x=>x.id===id),c=rf.code.value;
   if(revHash(c)===sec.review.h){REV[id]=1;localStorage.setItem('soundq-review-v1',JSON.stringify(REV));rerender()}
