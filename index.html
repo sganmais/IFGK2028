@@ -197,6 +197,14 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .sechead .mchip{background:var(--bg)}
 .mlegend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .cyc{margin:0 0 18px}.cyc h3{margin:0 0 8px;font-size:18px}
+details.cyc{border:1.5px solid var(--line);border-radius:14px;padding:4px 14px;margin:0 0 12px}
+details.cyc>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}
+details.cyc>summary::-webkit-details-marker{display:none}
+details.cyc>summary::before{content:"▸";font-size:18px;transition:transform .2s}
+details.cyc[open]>summary::before{transform:rotate(90deg)}
+details.cyc>summary h3{margin:0;flex:1}
+details.cyc .cn{font-size:13px;color:var(--mut);white-space:nowrap}
+details.cyc .mods{margin:6px 0 12px}
 .mods{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .mod{display:flex;flex-direction:column;gap:6px;height:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;border-left:6px solid var(--m)}
 .mod:hover{outline:2px solid var(--m)}
@@ -1565,9 +1573,11 @@ const MODS=[
  [null,[['auswahl','A','A','Für jeden Knopf die passende Datenstruktur wählen','15']]]];
 const mchip=(code,t)=>`<span class="mchip m-${MT[t][1]}">${code} ${MT[t][0]}</span>`;
 const secChips=s=>MODS.flatMap(g=>g[1]).filter(m=>m[0]===s.id).map(m=>mchip(m[1],m[2])).join(' ');
+const CYC={1:true};
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d.classList&&d.classList.contains('cyc')&&d.dataset.c)CYC[d.dataset.c]=d.open},true);
 function roadHTML(){
  return `<div class="mlegend">${Object.entries(MT).map(([k,[n,c]])=>`<span class="mchip m-${c}">${k} ${n}</span>`).join('')}</div>`+
- MODS.map(([h,ms])=>`<div class="cyc">${h?`<h3>${h}</h3>`:''}<ol class="mods">${ms.map(([id,code,t,name,std])=>`<li><a class="mod m-${MT[t][1]}" href="#${id}"><span class="mh"><b class="mcode">${code}</b><span class="mt">${MT[t][0]}</span><span class="ms">Std. ${std}</span></span><span class="mn">${name}</span></a></li>`).join('')}</ol></div>`).join('');
+ MODS.map(([h,ms],gi)=>`${h?`<details class="cyc" data-c="${gi}" ${CYC[gi]?'open':''}><summary><h3>${h}</h3><span class="cn">${ms.length} Module</span></summary>`:'<div class="cyc">'}<ol class="mods">${ms.map(([id,code,t,name,std])=>`<li><a class="mod m-${MT[t][1]}" href="#${id}"><span class="mh"><b class="mcode">${code}</b><span class="mt">${MT[t][0]}</span><span class="ms">Std. ${std}</span></span><span class="mn">${name}</span></a></li>`).join('')}</ol>${h?'</details>':'</div>'}`).join('');
 }
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
