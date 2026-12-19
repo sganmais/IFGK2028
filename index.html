@@ -232,6 +232,8 @@ details.cyc .mods{margin:6px 0 12px}
 .niv>summary{cursor:pointer;font-size:18px;padding:6px 0;min-height:32px}
 .niv[open]{border-color:var(--brand)}
 .hint{border-top:1px dashed var(--line);padding:6px 0}.hint>summary{cursor:pointer;font-weight:700;min-height:32px;padding-top:4px}
+.rvl li{margin:4px 0}
+.niv table{width:100%}
 .dod{border:2px solid var(--q);border-radius:14px;padding:16px;margin:24px 0}
 .dod h3,.rev h3{margin:0 0 8px}
 .dod label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:17px;cursor:pointer}
@@ -915,7 +917,7 @@ S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'
 S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',title:'Warteschlange in BlueJ programmieren',k:'queue',
  short:'Player programmieren, Spielzeit der Warteschlange berechnen',
  lead:'Jetzt bekommt SoundQ eine Klasse Player. Sie speichert die Songs für „Als Nächstes“ in einer Queue<Song>.',
- html:`<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA1}</div>
+ html:`${devHTML('queue-app')}<p>Im Implementationsdiagramm siehst du, welche Klassen es gibt und wer wen kennt:</p><div class="fig">${DIA1}</div>
  <p>Der Pfeil von Player zu Queue bedeutet: Player hat ein Attribut <code>alsNaechstes</code>, das auf <b>eine</b> Schlange zeigt. Der gestrichelte Kasten <code>ContentType : Song</code> an der Queue sagt, welcher Inhaltstyp eingesetzt ist: In dieser Schlange stehen Songs. Zum Inhaltstyp selbst wird kein Pfeil gezeichnet. Über <code>aktuell</code> kennt Player höchstens einen Song, der gerade läuft (<code>0..1</code>). Das Minus vor dem Namen heißt private, das Plus public. Song erbt Titel und Dauer von der abstrakten Klasse Medium.</p>
  <p>So sieht das Hilfsschlangen-Muster in <code>warteschlangeAusgeben()</code> aus. Am Ende wird einfach die Hilfsschlange zur neuen Warteschlange:</p>
  <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!alsNaechstes.isEmpty()) {\n    Song s = alsNaechstes.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    alsNaechstes.dequeue();\n}\nalsNaechstes = hilfsschlange;')}</code></pre>`,
@@ -1024,7 +1026,7 @@ S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'
 S.push({id:'verlauf',std:'I2 Implementation · Std. 10',phase:'Phase C',title:'Verlauf in BlueJ programmieren',k:'stack',
  short:'Player mit Warteschlange und Stapel',
  lead:'Der Player bekommt einen Verlauf. Beim Abspielen wandert der alte Song in den Verlauf, mit „Zurück“ kommt er wieder heraus.',
- html:`<p>Der Player kennt jetzt drei Dinge: die Schlange <code>alsNaechstes</code>, den Stapel <code>verlauf</code> und den Song <code>aktuell</code>, der gerade läuft.</p>
+ html:`${devHTML('verlauf')}<p>Der Player kennt jetzt drei Dinge: die Schlange <code>alsNaechstes</code>, den Stapel <code>verlauf</code> und den Song <code>aktuell</code>, der gerade läuft.</p>
  <ul><li><b>naechsterSong()</b> und <b>abspielen(Song pSong):</b> Der bisherige aktuelle Song wird auf den Verlauf gelegt. Dann läuft der neue Song.</li>
  <li><b>zurueck():</b> Der oberste Song aus dem Verlauf wird wieder der aktuelle Song. Der Song, der gerade lief, kommt vorne in die Warteschlange, damit er danach wieder dran ist.</li>
  <li><b>warteschlangeUmdrehen():</b> Alle Songs aus der Schlange kommen auf einen Stapel und dann zurück. Danach steht die Reihenfolge auf dem Kopf.</li>
@@ -1133,7 +1135,7 @@ S.push({id:'gesamt',std:'K4 Konzeption · Std. 13',phase:'Phase D',title:'Playli
 S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',title:'Playlist in BlueJ programmieren',
  short:'Playlist mit List&lt;Song&gt; durchlaufen, einfügen, löschen und umdrehen',
  lead:'Euer Plan aus K4 steht. Jetzt programmiert eure Gruppe die Playlist und verbindet sie mit dem Player.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Programmiert in BlueJ Stufe 5 „Playlist“ die Aufgaben aus dem Kasten „Im BlueJ-Projekt SoundQ“. Teilt die Aufgaben in der Gruppe auf, testet aber jede Methode gemeinsam mit <code>beispielLaden()</code>.</p></div>
+ html:`${devHTML('playlist-impl')}
  <ul><li><code>gesamtdauer()</code> und <code>songsVonAusgeben(String pInterpret)</code> benutzen das Durchlauf-Muster.</li>
  <li><code>einfuegenAn(Song pSong, int pPosition)</code> läuft bis zur Position. Steht die Markierung dann auf einem Song, fügt <code>insert</code> davor ein, sonst hängt <code>append</code> hinten an.</li>
  <li><code>alleLoeschenVon(String pInterpret)</code> benutzt das Löschen-Muster: entweder <code>remove()</code> oder <code>next()</code>, nie beides.</li>
@@ -1578,6 +1580,29 @@ document.addEventListener('toggle',ev=>{const d=ev.target;if(d.classList&&d.clas
 function roadHTML(){
  return `<div class="mlegend">${Object.entries(MT).map(([k,[n,c]])=>`<span class="mchip m-${c}">${k} ${n}</span>`).join('')}</div>`+
  MODS.map(([h,ms],gi)=>`${h?`<details class="cyc" data-c="${gi}" ${CYC[gi]?'open':''}><summary><h3>${h}</h3><span class="cn">${ms.length} Module</span></summary>`:'<div class="cyc">'}<ol class="mods">${ms.map(([id,code,t,name,std])=>`<li><a class="mod m-${MT[t][1]}" href="#${id}"><span class="mh"><b class="mcode">${code}</b><span class="mt">${MT[t][0]}</span><span class="ms">Std. ${std}</span></span><span class="mn">${name}</span></a></li>`).join('')}</ol>${h?'</details>':'</div>'}`).join('');
+}
+function devHTML(id){
+const TESTS={
+ 'queue-app':[['beispielLaden(), dann 1× naechsterSong()','Neonlicht läuft'],['beispielLaden(), dann 3× naechsterSong()','Morgenrot läuft, gibAnzahlInWarteschlange() liefert 1'],['beispielLaden(), dann gesamtspielzeit()','842, danach stehen noch 4 Songs in der Schlange'],['neuer Player, naechsterSong()','null, kein Absturz']],
+ 'verlauf':[['beispielLaden(), 3× naechsterSong(), dann zurueck()','Otto läuft, vorne in der Warteschlange steht Morgenrot'],['danach noch einmal zurueck()','Neonlicht läuft'],['neuer Player, zurueck()','null, kein Absturz'],['beispielLaden(), warteschlangeUmdrehen(), naechsterSong()','Bahnsteig 7 läuft'],['istPalindrom("Otto"), ("Reliefpfeiler"), ("Neonlicht")','true, true, false']],
+ 'playlist-impl':[['beispielLaden(), dann gesamtdauer()','1277'],['einfuegenAn(neuerSong, 2)','neuerSong ist der 2. Song'],['einfuegenAn(neuerSong, 99)','neuerSong ist der letzte Song'],['alleLoeschenVon("Die Kassetten")','3 Songs bleiben übrig'],['umdrehen()','Reliefpfeiler ist der erste Song'],['Player: playlistHinzufuegen(p)','6 Songs in der Warteschlange, zuerst Neonlicht']]};
+const DOCEX={'queue-app':'/**\n * Der Song pSong wird hinten an die Warteschlange angehängt.\n * Falls pSong gleich null ist, bleibt die Warteschlange unverändert.\n *\n * @param pSong der Song, der später laufen soll\n */',
+ 'verlauf':'/**\n * Der oberste Song des Verlaufs wird wieder zum aktuellen Song und vom\n * Verlauf entfernt. Der bisher aktuelle Song kommt vorne in die Warteschlange.\n * Falls der Verlauf leer ist, bleibt alles unverändert.\n *\n * @return der neue aktuelle Song\n */',
+ 'playlist-impl':'/**\n * Alle Songs von pInterpret werden aus der Playlist gelöscht.\n * Falls kein Song von pInterpret enthalten ist, bleibt die Playlist unverändert.\n *\n * @param pInterpret der Interpret, dessen Songs entfernt werden\n */'};
+ return `<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Programmiert die Aufgaben aus dem Kasten „Im BlueJ-Projekt SoundQ“ in drei Schritten:</p>
+ <ol><li><b>Testfälle festlegen, bevor ihr programmiert.</b> Übertragt die Tabelle unten und ergänzt mindestens zwei eigene Testfälle.</li>
+ <li><b>Programmieren und dokumentieren.</b> Über jeder eurer Methoden steht „TODO Aufgabe D“. Schreibt dort einen Kommentar im Stil der Abiturklassen.</li>
+ <li><b>Testen und Code-Review.</b> Prüft jeden Testfall in BlueJ und hakt ihn ab. Danach prüft eine andere Gruppe euren Code mit der Checkliste.</li></ol></div>
+ <details class="niv" open><summary><b>1 · Testfälle</b> · vorher aufschreiben, nachher in BlueJ prüfen</summary>
+ <table><thead><tr><th>Aufruf</th><th>Erwartetes Ergebnis</th><th>✓</th></tr></thead><tbody>${TESTS[id].map(([a,b])=>`<tr><td><code>${a}</code></td><td>${b}</td><td></td></tr>`).join('')}<tr><td><i>eigener Testfall</i></td><td></td><td></td></tr><tr><td><i>eigener Testfall</i></td><td></td><td></td></tr></tbody></table>
+ <p class="small">So testet ihr in BlueJ: Rechtsklick auf die Klasse, Objekt erzeugen, dann auf dem Objekt beispielLaden() und die Methoden aufrufen. Mit „Inspizieren“ seht ihr die Attribute.</p></details>
+ <details class="niv"><summary><b>2 · Dokumentieren</b> · wie bei den Abiturklassen</summary>
+ <ul><li><b>1. Satz:</b> Was passiert (Auftrag) oder was wird geliefert (Anfrage)?</li><li><b>2. Satz:</b> Was passiert im Sonderfall, zum Beispiel bei leerer Schlange oder null?</li><li><b>@param</b> für jeden Parameter, <b>@return</b> für den Rückgabewert.</li></ul>
+ <p>Vorbild ist die Dokumentation von Queue, Stack und List (in BlueJ: Klasse öffnen, oben rechts „Dokumentation“). Beispiel:</p><pre><code>${hl(DOCEX[id])}</code></pre></details>
+ <details class="niv"><summary><b>3 · Code-Review</b> · 5 Minuten mit einer anderen Gruppe</summary>
+ <p>Tauscht eure Projekte. Die andere Gruppe prüft:</p>
+ <ul class="rvl"><li>Alle Testfälle sind geprüft und erfüllt.</li><li>Jede eigene Methode hat einen Kommentar wie oben.</li><li>Namen, Parameter und Rückgabetypen passen zu eurem Diagramm aus der Konzeption.</li><li>Sonderfälle (leer, null) sind behandelt.</li><li>Ihr könnt jede Zeile erklären.</li></ul>
+ <p>Notiert einen Punkt, der gut ist, und einen, der besser werden kann.</p></details>`;
 }
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
