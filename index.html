@@ -257,6 +257,7 @@ details.cyc .mods{margin:6px 0 12px}
 .pslot.tgt{background:color-mix(in srgb,var(--brand) 8%,transparent)}.pslot.over{background:color-mix(in srgb,var(--brand) 20%,transparent)}
 .psl{width:100%;font-size:12px;color:var(--mut)}
 .dsov{margin:18px 0}.dsov table{width:100%;font-size:14px}.dsov tr.hl td{background:color-mix(in srgb,var(--mF) 14%,transparent)}.dsnow{font-size:11px;font-weight:700;color:#fff;background:var(--mF);border-radius:999px;padding:1px 7px;margin-left:4px}
+.cmp2.cmpv{grid-template-columns:1fr}
 .cmp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 14px}.cmp2>div{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel)}.cmp2 p{margin:6px 0 0}
 .editor{border:2px solid var(--mK);border-radius:14px;padding:14px 16px;margin:0 0 22px}
 .edcls{display:grid;gap:12px}.edbox{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
@@ -576,6 +577,12 @@ const F_SCHL=svgWrap('0 0 850 440',
  arrow('60,143 60,300 470,300',[['- aktuell',68,225],['0..1',434,292]])+
  arrow('800,376 800,410 620,410 620,376',[['- nachfolger',680,428],['0..1',626,396]]),
  'Implementationsdiagramm, selbst verkettet: Player kennt höchstens einen ersten Song der Warteschlange (erster) und höchstens einen aktuellen Song (aktuell). Jeder Song kennt selbst höchstens einen Nachfolger.');
+const F_SCHL0=svgWrap('0 0 850 440',
+ box(10,10,400,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibVorderenSong() : Song','+ warteschlangeLeer() : boolean'])+
+ box(470,230,370,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ getInterpret() : String','+ getNachfolger() : Song','+ setNachfolger(pNachfolger : Song) : void'])+
+ arrow('410,50 650,50 650,230',[['- erster',418,42],['0..1',658,222]])+
+ arrow('800,376 800,410 620,410 620,376',[['- nachfolger',680,428],['0..1',626,396]]),
+ 'Implementationsdiagramm, selbst verkettet: Player kennt höchstens einen ersten Song der Warteschlange (erster) Jeder Song kennt selbst höchstens einen Nachfolger.');
 
 const F_NIV1=svgWrap('0 0 850 440',
  box(10,10,400,'Player',[],['+ Player()','+ songHinzufuegen(pSong : ____) : void','+ naechsterSong() : ____','+ ______________() : Song','+ warteschlangeLeer() : _______'])+
@@ -606,8 +613,7 @@ const F_GEN=svgWrap('0 0 790 300',
  box(10,10,360,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibVorderenSong() : Song','+ warteschlangeLeer() : boolean'])+
  box(520,50,120,'Queue',[],[],{tmpl:'ContentType : Song'})+
  arrow('370,76 520,76',[['- warteschlange',378,68],['1',506,94]])+
- box(480,170,250,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ getInterpret() : String'])+
- T('Kein Pfeil von Queue zu Song: Der gestrichelte Kasten sagt,',10,190,'font-style="italic"')+T('welcher Typ in der Queue steht. Song kennt',10,208,'font-style="italic"')+T('keinen Nachfolger mehr.',10,226,'font-style="italic"'),
+ box(480,170,250,'Song',['- titel : String','- interpret : String','- dauer : int'],['+ getInterpret() : String']),
  'Implementationsdiagramm mit der Abiturklasse Queue: Player kennt über warteschlange genau eine Queue mit ContentType Song. Die Queue ist mit leeren Fächern gezeichnet. Song steht ohne Pfeil daneben und kennt keinen Nachfolger mehr.');
 
 const F_BIND=svgWrap('0 0 960 250',
@@ -751,10 +757,24 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  <pre><code>${hl('public void songHinzufuegen(Song pSong) {\n    if (erster == null) {\n        erster = pSong;\n    } else {\n        Song s = erster;\n        while (s.getNachfolger() != null) {\n            s = s.getNachfolger();\n        }\n        s.setNachfolger(pSong);\n    }\n}')}</code></pre>
  <h3>Neue Anforderung: Podcastfolgen</h3>
  <p>SoundQ soll auch Podcastfolgen in „Als Nächstes“ einreihen, später Hörbücher. Song und Podcastfolge erben beide von der abstrakten Klasse <code>Medium</code> (Titel und Dauer). Eine Podcastfolge hat aber keinen Interpreten. Der Player kann bisher nur Songs verketten.</p>
- <h3>Erster Versuch: Kopieren</h3>
+ <h3>Ein neues Modell: Was fällt euch auf?</h3>
+ <p>So könnte der Player stattdessen aussehen. Vergleicht die beiden Diagramme. Den Pfeil <code>aktuell</code> haben wir in beiden weggelassen, er ändert sich nicht.</p>
+ <div class="cmp2 cmpv"><div><b>Vorher (K2): selbst verkettet</b><div class="fig">${F_SCHL0}</div></div><div><b>Nachher: mit der Abiturklasse Queue</b><div class="fig">${F_GEN}</div></div></div>
+ <div class="auftrag"><h3><span aria-hidden="true">✎</span> Schritt 1: Was ist anders?</h3><p>Beantwortet die Fragen nur mit Blick auf die beiden Diagramme.</p></div>
+ %EX:f1a%
+ %EX:f1b%
+ %EX:f1c%
+ %EX:f1d2%
+ <div class="auftrag"><h3><span aria-hidden="true">✎</span> Schritt 2: Was bringt das?</h3><p>Überlegt jetzt, welche Vorteile das neue Modell hat.</p></div>
+ %EX:f1e%
+ %EX:f1f%
+ %EX:f1g%
+ <h3>Was steckt dahinter?</h3>
+ <p>Warum lohnt sich der Umbau? Schaut euch an, was ohne generische Klasse passieren würde.</p>
+ <h4>Erster Versuch: Kopieren</h4>
  <p>Ihr gebt dem Player ein zweites Attribut <code>ersterPodcast</code> und kopiert <code>songHinzufuegen</code> und <code>naechsterSong</code> zu <code>podcastHinzufuegen</code> und <code>naechstePodcastfolge</code>. Außerdem muss jetzt auch Podcastfolge ihren Nachfolger kennen: Sie braucht das Attribut <code>nachfolger</code> mit get- und set-Methode. Für Hörbücher kommt die dritte Kopie:</p>
  <div class="fig">${F_COPY}</div>
- <h3>Drei Probleme</h3>
+ <h4>Drei Probleme</h4>
  <div class="cmp2"><div><b>1. Song ist schlecht wiederverwendbar</b><p>Das Attribut <code>nachfolger</code> gehört eigentlich zur Schlange, nicht zum Song. In anderen Zusammenhängen ist es überflüssig: in der Mediathek mit allen Songs, in einer Suchergebnisliste oder in einem Array. Wer Song dort benutzen will, schleppt ein Attribut mit, das keinen Sinn ergibt. Dasselbe gilt für Podcastfolge und Hörbuch.</p></div><div><b>2. Geringe Kohäsion</b><p>Eine Klasse sollte sich um <b>eine</b> Aufgabe kümmern. Song speichert aber nicht nur Titel, Interpret und Dauer, sondern über <code>nachfolger</code> auch seinen Platz in der Schlange. Auch der Player hat zwei Aufgaben: Er spielt ab und verwaltet die Verkettung. Folge: Derselbe Song kann nicht zweimal in der Warteschlange stehen, denn er hat nur einen Nachfolger. Reiht ihr Bahnsteig 7, Kassettenrekorder und noch einmal Bahnsteig 7 ein, zeigt Kassettenrekorder wieder auf Bahnsteig 7. Die Warteschlange wird nie mehr leer.</p></div><div><b>3. Kopierter Code</b><p>Für jeden Inhaltstyp braucht der Player ein eigenes Attribut und eigene, fast gleiche Methoden. Findet ihr einen Fehler, steckt er in jeder Kopie und muss überall einzeln korrigiert werden.</p></div></div>
  <h3>Die Lösung: eine generische Schlange</h3>
  <p>Die Verkettung kommt aus dem Player heraus in eine eigene Klasse <code>Schlange</code>. Sie wird nur einmal geschrieben. Ein <b>Knoten</b> verpackt den Inhalt und kennt den nächsten Knoten. Song und Podcastfolge müssen also keinen Nachfolger mehr kennen und kümmern sich nur noch um ihre eigenen Daten. Deshalb lassen sie sich auch in der Mediathek oder in einer Suche ohne Ballast verwenden. Statt eines festen Typs wie Song steht in der Schlange ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse.</p>
@@ -770,8 +790,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  <tr><td>Derselbe Song zweimal einreihen</td><td>geht nicht</td><td>geht</td></tr>
  </tbody></table>
  <h3>Von der generischen Schlange zur Abiturklasse Queue</h3>
- <p>Die Abiturklasse <code>Queue&lt;ContentType&gt;</code> ist genau so eine generische Schlange. Ihr müsst sie nicht selbst schreiben. So sieht der Player damit aus. Er ist nur noch mit der Queue verbunden, nicht mehr direkt mit Song:</p>
- <div class="fig">${F_GEN}</div>
+ <p>Die Abiturklasse <code>Queue&lt;ContentType&gt;</code> ist genau so eine generische Schlange. Ihr müsst sie nicht selbst schreiben. Der Player ist dann nur noch mit der Queue verbunden, so wie im Diagramm „Nachher“ oben.</p>
  <p>Nur die Methoden heißen anders als in eurer Schlange aus BlueJ Stufe 2. Ordnet zu:</p>
  %EX:g8%
  ${DSOV('queue')}`,
@@ -787,6 +806,20 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
   'Zusatz: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
   code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
  ex:[
+  {id:'f1a',type:'mc',title:'Womit ist der Player verbunden?',prompt:'Womit ist der Player im neuen Modell verbunden?',
+   options:[['Über <code>- warteschlange</code> mit genau einer Queue.',true,'Richtig. Der Player kennt nur noch die Queue.'],['Über <code>- erster</code> mit dem ersten Song.',false,'So war es vorher. Im neuen Modell gibt es den Pfeil erster nicht mehr.'],['Mit der Queue und zusätzlich direkt mit jedem Song.',false,'Zwischen Player und Song gibt es keinen Pfeil mehr. Die Songs stehen in der Queue.']]},
+  {id:'f1b',type:'mc',title:'Wo ist nachfolger?',prompt:'Was ist mit dem Attribut <code>nachfolger</code> von Song passiert?',
+   options:[['Es ist weggefallen. Die Queue kümmert sich selbst um die Reihenfolge.',true,'Richtig. Song kennt keinen Nachfolger mehr.'],['Es steht jetzt im Player.',false,'Im Player steht nur der Pfeil warteschlange.'],['Es heißt jetzt warteschlange.',false,'warteschlange ist ein Attribut des Players und zeigt auf die Queue, nicht auf einen Song.']]},
+  {id:'f1c',type:'mc',title:'Der gestrichelte Kasten',prompt:'Was bedeutet der gestrichelte Kasten <code>ContentType : Song</code> an der Queue?',
+   options:[['In dieser Queue stehen Songs.',true,'Richtig. Er sagt, welcher Typ in der Queue gespeichert wird.'],['Queue erbt von Song.',false,'Vererbung zeichnet man mit einem Pfeil mit leerem Dreieck.'],['Song hat ein Attribut ContentType.',false,'ContentType gehört zur Queue. Es ist ein Platzhalter für den Inhaltstyp.']]},
+  {id:'f1d2',type:'mc',title:'Und die Player-Methoden?',prompt:'Vergleicht die Methoden im Player-Kasten. Was hat sich geändert?',
+   options:[['Nichts. Die Methoden heißen gleich und haben dieselben Parameter und Rückgabetypen.',true,'Richtig. Von außen merkt niemand etwas vom Umbau, nur das Innere der Methoden ändert sich.'],['Sie heißen jetzt enqueue und dequeue.',false,'Das sind Methoden der Queue. Der Player behält seine eigenen Methoden.'],['Sie liefern jetzt eine Queue statt eines Songs.',false,'naechsterSong liefert weiter einen Song.']]},
+  {id:'f1e',type:'mc',title:'Song in der Mediathek',prompt:'Song soll auch in einer Mediathek mit allen Songs benutzt werden. Welches Modell ist dafür besser, und warum?',
+   options:[['Nachher, weil Song kein Attribut nachfolger mehr mitschleppt, das in der Mediathek keinen Sinn hat.',true,'Richtig. Song ist jetzt wiederverwendbar.'],['Vorher, weil Song dort schon seinen Nachfolger kennt.',false,'In der Mediathek gibt es keine Reihenfolge zum Abspielen. Der Nachfolger hätte dort keine Bedeutung.'],['Beide gleich gut.',false,'Vorher ist Song auf die Warteschlange zugeschnitten.']]},
+  {id:'f1f',type:'mc',title:'Podcastfolgen dazu',prompt:'Auch Podcastfolgen sollen in eine Warteschlange. Was braucht ihr im neuen Modell?',
+   options:[['Eine zweite Queue mit <code>ContentType : Podcastfolge</code>. Neuer Verkettungscode ist nicht nötig.',true,'Richtig. Die Queue ist für jeden Inhaltstyp wiederverwendbar.'],['Kopien von songHinzufuegen und naechsterSong für Podcastfolgen.',false,'So wäre es im alten Modell. Jetzt übernimmt die Queue das Verketten.'],['Podcastfolge braucht ein Attribut nachfolger.',false,'Nein. Die Queue verwaltet die Reihenfolge selbst.']]},
+  {id:'f1g',type:'mc',title:'Wer verkettet?',prompt:'Wer kümmert sich im neuen Modell um die Verkettung?',
+   options:[['Die Queue. Player spielt ab, Song speichert seine Daten. Jede Klasse hat eine Aufgabe.',true,'Richtig. Das nennt man hohe Kohäsion.'],['Der Player, so wie vorher.',false,'Vorher hat der Player verkettet. Jetzt ruft er nur noch enqueue und dequeue auf.'],['Jeder Song selbst.',false,'Song kennt keinen Nachfolger mehr.']]},
   {id:'f1d',type:'match',title:'Datenstrukturen einordnen',prompt:'Welche Datenstruktur passt zur Beschreibung? Nutzt die Tabelle oben.',
    choices:['Array','Queue','Stack','List'],
    items:[['Die Größe steht beim Erzeugen fest.',0,'Ein Array ist statisch. Seine Länge lässt sich nicht mehr ändern.'],['Wer zuerst kommt, ist zuerst wieder draußen.',1,'FIFO, das ist die Queue.'],['Was zuletzt hineinkommt, kommt zuerst wieder heraus.',2,'LIFO, das ist der Stack.'],['Man kann an jeder Stelle einfügen und entfernen.',3,'Die List erlaubt das über das aktuelle Element.']]},
