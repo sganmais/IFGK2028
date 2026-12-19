@@ -254,6 +254,7 @@ details.cyc .mods{margin:6px 0 12px}
 .pslot.tgt{background:color-mix(in srgb,var(--brand) 8%,transparent)}.pslot.over{background:color-mix(in srgb,var(--brand) 20%,transparent)}
 .psl{width:100%;font-size:12px;color:var(--mut)}
 .dsov{margin:18px 0}.dsov table{width:100%;font-size:14px}.dsov tr.hl td{background:color-mix(in srgb,var(--mF) 14%,transparent)}.dsnow{font-size:11px;font-weight:700;color:#fff;background:var(--mF);border-radius:999px;padding:1px 7px;margin-left:4px}
+.cmp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 14px}.cmp2>div{border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel)}.cmp2 p{margin:6px 0 0}
 .editor{border:2px solid var(--mK);border-radius:14px;padding:14px 16px;margin:0 0 22px}
 .edcls{display:grid;gap:12px}.edbox{border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
 .edn{font-family:Sora,sans-serif;font-weight:700;text-align:center;padding:8px;border-bottom:1.5px solid var(--ink)}
@@ -611,20 +612,6 @@ const F_COPY=svgWrap('0 0 760 260',
  T('gleicher Code, nur andere Typnamen',382,250,'text-anchor="middle" fill="var(--hi)" font-weight="700"'),
  'Drei kopierte Schlangen nebeneinander: SongSchlange, PodcastSchlange und HoerbuchSchlange. Song, Podcastfolge und Hoerbuch brauchen jeweils ein eigenes Attribut nachfolger. Der Aufbau ist jedes Mal gleich.');
 
-const F_OBJECT=svgWrap('0 0 880 320',
- box(10,20,320,'ObjektSchlange',[],['+ hintenAnstellen(pObjekt : Object) : void','+ gibVorderen() : Object'])+
- box(400,20,170,'ObjektKnoten',[],[])+
- box(650,20,140,'Object',[],[])+
- arrow('330,45 400,45',[['- erster',336,37]])+
- arrow('570,45 650,45',[['- inhalt',576,37],['1',636,63]])+
- box(620,130,200,'Medium {abstract}',[],[])+
- `<polyline points="720,130 720,72" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/>`+
- box(560,250,130,'Song',[],[])+box(730,250,140,'Podcastfolge',[],[])+
- `<polyline points="625,250 625,215 720,215 720,182" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#tri)"/><polyline points="800,250 800,215 720,215" fill="none" stroke="currentColor" stroke-width="1.5"/>`+
- T('erbt von',728,105,'font-size="11"')+T('erbt von',808,205,'font-size="11"')+
- T('In die ObjektSchlange passt alles,',10,220,'font-weight="700"')+T('denn jede Klasse erbt von Object.',10,238,'font-weight="700"'),
- 'Klassendiagramm der Object-Variante: ObjektSchlange und ObjektKnoten speichern Object. Song und Podcastfolge erben von Medium, Medium erbt von Object.');
-
 const F_GEN=svgWrap('0 0 990 230',
  box(10,30,350,'Schlange',[],['+ istLeer() : boolean','+ hintenAnstellen(pInhalt : ContentType) : void','+ vorneEntfernen() : void','+ gibVorderen() : ContentType'],{tmpl:'ContentType'})+
  box(480,30,420,'Knoten',['- inhalt : ContentType'],['+ Knoten(pInhalt : ContentType)','+ getInhalt() : ContentType','+ getNachfolger() : Knoten<ContentType>','+ setNachfolger(pNachfolger : Knoten<ContentType>) : void'],{tmpl:'ContentType'})+
@@ -650,12 +637,6 @@ const DIA_ST=svgWrap('0 0 850 330',
  arrow('455,100 700,100 700,230',[['- aktuell',463,92],['0..1',708,222]]),
  'Implementationsdiagramm mit Verlauf: Player kennt genau eine Queue und genau einen Stack, beide mit ContentType Song, und höchstens einen aktuellen Song.');
 
-const BARS=`<div class="bars"><div class="small" style="margin-bottom:6px">Klassen, die ihr für Songs, Podcastfolgen und Hörbücher schreiben müsst:</div>
-${[['Kopieren',6,'6 Klassen'],['Object',2,'2 Klassen, aber Casts überall'],['Generisch',2,'2 Klassen, keine Casts']].map(([n,v,t])=>`<div class="brow"><span>${n}</span><span class="bar"><i style="width:${v/6*100}%"></i></span><span class="small">${t}</span></div>`).join('')}</div>`;
-const WHEN=`<div class="scroll"><div class="when"><div></div><div><b>Schreiben</b></div><div><b>Übersetzen</b><br><span class="small">Compiler</span></div><div><b>Ausführen</b><br><span class="small">Programm läuft</span></div>
-<div><b>Object</b></div><div></div><div class="okc">✓ kein Fehler gemeldet</div><div class="badc">✗ ClassCastException, App stürzt ab</div>
-<div><b>Generisch</b></div><div></div><div class="badc">✗ Fehlermeldung beim Übersetzen</div><div class="okc">✓ falscher Typ kann gar nicht vorkommen</div></div></div>
-<p class="small">Wann fällt auf, dass eine Podcastfolge in einer Song-Liste gelandet ist? Je früher, desto besser.</p>`;
 const FIGS={};
 
 /* ---------- Inhalte ---------- */
@@ -782,41 +763,38 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  <pre><code>${hl('SongSchlange warteschlange = new SongSchlange();\nwarteschlange.hintenAnstellen(new Song("Bahnsteig 7", "Die Kassetten", 198));\nwarteschlange.hintenAnstellen(new Song("Kassettenrekorder", "Die Kassetten", 231));\nSong s = warteschlange.gibVorderen();   // liefert Bahnsteig 7')}</code></pre>
  <h3>Neue Anforderung: Podcastfolgen</h3>
  <p>SoundQ soll auch Podcastfolgen in „Als Nächstes“ einreihen, später Hörbücher. Song und Podcastfolge erben beide von der abstrakten Klasse <code>Medium</code> (Titel und Dauer). Eine Podcastfolge hat aber keinen Interpreten. In die SongSchlange passen nur Songs.</p>
- <h3>Versuch 1: Kopieren</h3>
+ <h3>Erster Versuch: Kopieren</h3>
  <p>Ihr kopiert SongSchlange zu PodcastSchlange und ersetzt überall Song durch Podcastfolge. Außerdem muss jetzt auch Podcastfolge ihren Nachfolger kennen: Sie braucht das Attribut <code>nachfolger</code> mit get- und set-Methode. Für Hörbücher kommt die dritte Kopie:</p>
  <div class="fig">${F_COPY}</div>
- <h3>Versuch 2: Object</h3>
- <p>Ihr baut eine ObjektSchlange, die <code>Object</code> speichert. Weil jede Klasse von Object erbt, passt alles hinein. Aber: In die Klasse Object könnt ihr kein Attribut <code>nachfolger</code> einbauen. Deshalb braucht ihr eine Hilfsklasse <code>ObjektKnoten</code>. Ein Knoten verpackt den Inhalt und kennt den nächsten Knoten. Der Inhalt selbst muss dann gar nichts über die Schlange wissen:</p>
- <div class="fig">${F_OBJECT}</div>
- <p>Beim Herausholen liefert <code>gibVorderen()</code> aber nur ein Object. Ihr müsst es mit einem Cast umwandeln, zum Beispiel wenn der Player den Interpreten anzeigen soll:</p>
- <div class="castflow"><div>warteschlange.gibVorderen()<br><span class="small">liefert Object</span></div><div>(Song)<br><span class="small">Cast</span></div><div class="okc">Song drin?<br>✓ klappt</div><div class="badc">Podcastfolge drin?<br>✗ ClassCastException</div></div>
+ <h3>Zwei Probleme</h3>
+ <div class="cmp2"><div><b>1. Geringe Wiederverwendbarkeit</b><p>Für jeden Inhaltstyp braucht ihr eine eigene, fast gleiche Schlange. Findet ihr einen Fehler, steckt er in jeder Kopie und muss überall einzeln korrigiert werden.</p></div><div><b>2. Geringe Kohäsion</b><p>Eine Klasse sollte sich um <b>eine</b> Aufgabe kümmern. Song speichert aber nicht nur Titel, Interpret und Dauer, sondern über <code>nachfolger</code> auch seinen Platz in der Schlange. Folge: Derselbe Song kann nicht zweimal in der Warteschlange stehen, denn er hat nur einen Nachfolger. Reiht ihr Bahnsteig 7, Kassettenrekorder und noch einmal Bahnsteig 7 ein, läuft am Ende nur einmal Bahnsteig 7. Kassettenrekorder geht verloren.</p></div></div>
  <h3>Die Lösung: eine generische Schlange</h3>
- <p>Die Schlange wird nur einmal geschrieben. Wie bei der ObjektSchlange verpackt ein Knoten den Inhalt, also müssen Song und Podcastfolge keinen Nachfolger mehr kennen. Statt eines festen Typs wie Song steht aber ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse:</p>
+ <p>Die Schlange wird nur einmal geschrieben. Ein <b>Knoten</b> verpackt den Inhalt und kennt den nächsten Knoten. Song und Podcastfolge müssen also keinen Nachfolger mehr kennen und kümmern sich nur noch um ihre eigenen Daten. Statt eines festen Typs wie Song steht in der Schlange ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse:</p>
  <div class="fig">${F_GEN}</div>
  <p>Erst beim Erzeugen legt ihr fest, wofür der Platzhalter steht. Im Diagramm schreibt man dann zum Beispiel <code>ContentType : Song</code> in den gestrichelten Kasten:</p>
  <div class="fig">${F_BIND}</div>
- <pre><code>${hl('Schlange<Song> nurSongs = new Schlange<Song>();\nSchlange<Medium> warteschlange = new Schlange<Medium>();   // Songs und Podcasts\n\nSong s = nurSongs.gibVorderen();              // kein Cast nötig\nint d = warteschlange.gibVorderen().getDauer(); // jedes Medium hat eine Dauer')}</code></pre>
+ <pre><code>${hl('Schlange<Song> nurSongs = new Schlange<Song>();\nSchlange<Medium> warteschlange = new Schlange<Medium>();   // Songs und Podcasts\n\nSong s = nurSongs.gibVorderen();\nint d = warteschlange.gibVorderen().getDauer(); // jedes Medium hat eine Dauer')}</code></pre>
  <h3>Was hat sich gelohnt?</h3>
- ${BARS}
- ${WHEN}
+ <table><thead><tr><th></th><th>Kopieren</th><th>Generische Schlange</th></tr></thead><tbody>
+ <tr><td>Klassen für Songs, Podcastfolgen und Hörbücher</td><td>3 fast gleiche Schlangen</td><td>1 Schlange und 1 Knoten</td></tr>
+ <tr><td>Fehler korrigieren</td><td>in jeder Kopie einzeln</td><td>einmal</td></tr>
+ <tr><td>Was weiß Song über die Schlange?</td><td>seinen Nachfolger</td><td>nichts</td></tr>
+ <tr><td>Derselbe Song zweimal einreihen</td><td>geht nicht</td><td>geht</td></tr>
+ </tbody></table>
  <h3>Von der eigenen Schlange zur Abiturklasse Queue</h3>
- <p>Die Abiturklasse <code>Queue&lt;ContentType&gt;</code> ist genau so eine generische Schlange. Ihr müsst sie nicht selbst schreiben. Nur die Methoden heißen anders:</p>
- <table><thead><tr><th>Eure Schlange</th><th>Abiturklasse Queue</th></tr></thead><tbody>
- <tr><td><code>hintenAnstellen(p)</code></td><td><code>enqueue(pContent)</code></td></tr>
- <tr><td><code>vorneEntfernen()</code></td><td><code>dequeue()</code></td></tr>
- <tr><td><code>gibVorderen()</code></td><td><code>front()</code></td></tr>
- <tr><td><code>istLeer()</code></td><td><code>isEmpty()</code></td></tr></tbody></table>
+ <p>Die Abiturklasse <code>Queue&lt;ContentType&gt;</code> ist genau so eine generische Schlange. Ihr müsst sie nicht selbst schreiben. Nur die Methoden heißen anders. Ordnet zu:</p>
+ %EX:g8%
  ${DSOV('queue')}`,
  merk:[
-  ['Nachteile ohne Generizität','<b>Kopieren:</b> Der Code ist nicht wiederverwendbar. Jede Kopie muss einzeln gepflegt werden, ein Fehler steckt in allen Kopien. <b>Object:</b> Beim Herausholen braucht man Casts. Ein falscher Typ fällt erst beim Ausführen auf (<code>ClassCastException</code>), nicht schon beim Übersetzen.'],
-  ['Generische Klasse','Eine generische Klasse hat einen <b>Typparameter</b>, z. B. <code>&lt;ContentType&gt;</code>. Er ist ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird: <code>new Schlange&lt;Song&gt;()</code>. Vorteile: <b>wiederverwendbar</b> (nur einmal geschrieben), <b>typsicher</b> (nur der festgelegte Typ passt hinein), <b>vom Compiler geprüft</b> (Fehler schon beim Übersetzen).'],
+  ['Nachteile ohne Generizität','<b>Wiederverwendbarkeit:</b> Eine Schlange pro Inhaltstyp bedeutet kopierten Code. Jede Kopie muss einzeln gepflegt werden. <b>Kohäsion:</b> Kennt Song selbst seinen Nachfolger, kümmert sich Song um zwei Aufgaben: um die eigenen Daten und um die Verkettung.'],
+  ['Generische Klasse','Eine generische Klasse hat einen <b>Typparameter</b>, z. B. <code>&lt;ContentType&gt;</code>. Er ist ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird: <code>new Schlange&lt;Song&gt;()</code>. Die Klasse wird nur einmal geschrieben und ist für jeden Inhaltstyp <b>wiederverwendbar</b>. Ein Knoten übernimmt die Verkettung, der Inhalt muss nichts über die Schlange wissen.'],
   ['Nur Klassen als Typ','Als Inhaltstyp gehen nur Klassen. Statt <code>int</code> nimmst du <code>Integer</code>, statt <code>char</code> nimmst du <code>Character</code>.']
  ],
  bluej:{proj:'Stufe 1 „Eigene Schlange“ und Stufe 2 „Generische Schlange“',steps:[
   'Stufe 1: <code>Player</code>, <code>SongSchlange</code> und <code>Song</code> mit Nachfolger sind fertig, so wie in K2 geplant. Aufgabe 1: <code>PodcastSchlange</code> durch Kopieren anlegen und <code>Podcastfolge</code> um den Nachfolger ergänzen. Zählt, wie viele Stellen ihr ändern musstet.',
-  'Stufe 1, Aufgabe 2 und 3: In der <code>ObjektSchlange</code> stehen Songs und Podcastfolgen gemischt. <code>gesamtspielzeitGemischt()</code> mit Cast schreiben, dann <code>interpretAnzeigen()</code> ausführen und die ClassCastException lesen.',
-  'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> ohne Casts schreiben.',
-  'Stufe 2, Aufgabe 3: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
+  'Stufe 1, Aufgabe 2: <code>doppeltTesten()</code> ausführen. Derselbe Song wird zweimal eingereiht. Welche Titel erscheinen in der Konsole, und warum?',
+  'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> schreiben. Aufgabe 3: <code>doppeltTesten()</code> noch einmal ausführen. Jetzt klappt es.',
+  'Zusatz: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
   code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
  ex:[
   {id:'f1d',type:'match',title:'Datenstrukturen einordnen',prompt:'Welche Datenstruktur passt zur Beschreibung? Nutzt die Tabelle oben.',
@@ -830,7 +808,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
 S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit generischen Klassen und der Queue üben',k:'queue',
  short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
  lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
- html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1. Danach geht es um die Queue.</p>
+ html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1, also Wiederverwendbarkeit, Kohäsion und den Typparameter. Danach geht es um die Queue.</p>
  <p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
  <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
  <tr><td><code>Queue()</code></td><td>erzeugt eine leere Schlange</td></tr>
@@ -872,31 +850,24 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
    options:[['Die Korrektur gilt automatisch auch dort.',false,'Nein, PodcastSchlange ist eine eigene Klasse mit eigenem Code.'],['Der Fehler steckt dort weiter, bis ihn jemand auch dort korrigiert.',true,'Genau. Kopierter Code ist nicht wiederverwendbar und schwer zu pflegen.'],['BlueJ meldet, dass die Kopie veraltet ist.',false,'Das kann BlueJ nicht wissen.']]},
   {id:'k5',type:'mc',fig:'copy',title:'Klassen zählen',prompt:'SoundQ reiht Songs, Podcastfolgen und Hörbücher mit kopierten Schlangen ein. Was muss es dann alles geben?',
    options:[['Eine Schlange, nachfolger nur in Song.',false,'Die SongSchlange kann keine Podcastfolgen speichern.'],['Drei Schlangenklassen, und Song, Podcastfolge und Hoerbuch brauchen jeweils ein Attribut nachfolger.',true,'Richtig: drei fast gleiche Schlangen, und jede Inhaltsklasse muss die Verkettung selbst mitbringen. Mit Videos käme noch mehr dazu.'],['Drei Schlangenklassen, sonst ändert sich nichts.',false,'Podcastfolge und Hoerbuch müssen dann auch ihren Nachfolger kennen.']]},
-  {id:'k4',type:'match',title:'ObjektSchlange: Wann fällt der Fehler auf?',prompt:'<code>ObjektSchlange</code> speichert <code>Object</code>. Wann fällt der Fehler auf?',
-   choices:['Compiler meldet Fehler','Fehler beim Ausführen','Kein Fehler'],
-   items:[
-    ['<code>ObjektSchlange q = new ObjektSchlange();<br>q.hintenAnstellen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = (Song) q.gibVorderen();</code>',2,'Der Cast passt, weil wirklich ein Song drin ist.'],
-    ['<code>ObjektSchlange q = new ObjektSchlange();<br>q.hintenAnstellen(new Podcastfolge("Datenschutz im Alltag", "Bits und Baeume", 13, 2140));<br>Song s = (Song) q.gibVorderen();</code>',1,'Der Compiler lässt den Cast zu. Erst beim Ausführen merkt Java, dass eine Podcastfolge kein Song ist: ClassCastException.'],
-    ['<code>ObjektSchlange q = new ObjektSchlange();<br>q.hintenAnstellen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = q.gibVorderen();</code>',0,'gibVorderen() liefert Object. Ohne Cast darf man das nicht in einer Song-Variablen speichern.']
-   ]},
-  {id:'k6',type:'mc',title:'Den Player testen',prompt:'In der <code>ObjektSchlange warteschlange</code> stehen Songs und Podcastfolgen gemischt. <code>gesamtspielzeit()</code> castet jedes Element zu <code>(Medium)</code> und funktioniert. <code>interpretAnzeigen()</code> castet zu <code>(Song)</code> und stürzt ab. Warum?',
-   options:[['Jede Podcastfolge ist ein Medium, aber kein Song.',true,'Genau. Der Cast zu Medium passt immer, der Cast zu Song nur bei Songs. Der Compiler kann das nicht prüfen.'],['Der Cast zu Song ist verboten, der zu Medium erlaubt.',false,'Beide Casts lassen sich übersetzen. Erst beim Ausführen merkt Java, dass er nicht passt.'],['Die ObjektSchlange ist leer.',false,'Dann würde gar nichts gecastet und nichts abstürzen.']]},
-  {id:'g1',type:'match',title:'Was meldet der Compiler?',prompt:'Jetzt mit der generischen <code>Schlange</code>. Wann fällt der Fehler auf?',
+  {id:'g1',type:'match',title:'Was meldet der Compiler?',prompt:'Mit der generischen <code>Schlange</code>: Wann fällt der Fehler auf?',
    choices:['Compiler meldet Fehler','Fehler beim Ausführen','Kein Fehler'],
    items:[
     ['<code>Schlange&lt;Song&gt; q = new Schlange&lt;Song&gt;();<br>q.hintenAnstellen(new Podcastfolge("Datenschutz im Alltag", "Bits und Baeume", 13, 2140));</code>',0,'In eine Schlange für Songs passt keine Podcastfolge. Das merkt schon der Compiler.'],
-    ['<code>Schlange&lt;Song&gt; q = new Schlange&lt;Song&gt;();<br>q.hintenAnstellen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = q.gibVorderen();</code>',2,'Alles passt, und ein Cast ist nicht nötig.'],
+    ['<code>Schlange&lt;Song&gt; q = new Schlange&lt;Song&gt;();<br>q.hintenAnstellen(new Song("Neonlicht", "Die Kassetten", 215));<br>Song s = q.gibVorderen();</code>',2,'Alles passt.'],
     ['<code>Schlange&lt;Song&gt; q = new Schlange&lt;Song&gt;();<br>Podcastfolge p = q.gibVorderen();</code>',0,'gibVorderen() liefert hier einen Song, keine Podcastfolge.'],
     ['<code>Schlange&lt;int&gt; zahlen = new Schlange&lt;int&gt;();</code>',0,'int ist ein einfacher Datentyp. Richtig wäre Schlange&lt;Integer&gt;.']
    ]},
-  {id:'g2',type:'mc',title:'Was ist besser geworden?',prompt:'Welches Problem der ObjektSchlange löst <code>Schlange&lt;ContentType&gt;</code>?',
-   options:[['Die Schlange kann jetzt mehr Elemente speichern.',false,'Die Anzahl war nie das Problem.'],['Falsche Typen meldet schon der Compiler, und Casts sind nicht mehr nötig.',true,'Richtig. Dazu kommt: Die Klasse wird trotzdem nur einmal geschrieben.'],['Die Schlange ist jetzt schneller.',false,'Die Geschwindigkeit ändert sich nicht.']]},
+  {id:'k7',type:'mc',title:'Derselbe Song zweimal',prompt:'Song kennt selbst seinen Nachfolger. Ihr reiht Bahnsteig 7, Kassettenrekorder und noch einmal Bahnsteig 7 in die SongSchlange ein. Was passiert?',
+   options:[['Alle drei Songs laufen nacheinander.',false,'Bahnsteig 7 hat nur ein Attribut nachfolger. Beim zweiten Einreihen wird es überschrieben.'],['Kassettenrekorder geht verloren, weil der Nachfolger von Bahnsteig 7 beim zweiten Einreihen überschrieben wird.',true,'Richtig. Song kümmert sich hier um zwei Dinge: um die Songdaten und um die Verkettung. Das nennt man geringe Kohäsion.'],['Der Compiler meldet einen Fehler.',false,'Der Code lässt sich übersetzen. Der Fehler zeigt sich erst beim Abspielen.']]},
+  {id:'g2',type:'mc',title:'Was ist besser geworden?',prompt:'Was ist mit <code>Schlange&lt;ContentType&gt;</code> und Knoten besser als mit kopierten Schlangen?',
+   options:[['Die Schlange kann jetzt mehr Elemente speichern.',false,'Die Anzahl war nie das Problem.'],['Die Schlange wird nur einmal geschrieben, und Song muss seinen Nachfolger nicht mehr kennen.',true,'Richtig: höhere Wiederverwendbarkeit und höhere Kohäsion.'],['Die Schlange ist jetzt schneller.',false,'Die Geschwindigkeit ändert sich nicht.']]},
   {id:'g6',type:'mc',fig:'bind',title:'Platzhalter einsetzen',prompt:'Welchen Rückgabetyp hat <code>gibVorderen()</code> bei einer <code>Schlange&lt;Podcastfolge&gt;</code>?',
-   options:[['ContentType',false,'ContentType ist nur der Platzhalter in der Klasse. Beim Erzeugen wird er ersetzt.'],['Podcastfolge',true,'Richtig. Überall, wo ContentType steht, gilt jetzt Podcastfolge.'],['Object',false,'Das war bei der ObjektSchlange so. Hier ist kein Cast nötig.']]},
+   options:[['ContentType',false,'ContentType ist nur der Platzhalter in der Klasse. Beim Erzeugen wird er ersetzt.'],['Podcastfolge',true,'Richtig. Überall, wo ContentType steht, gilt jetzt Podcastfolge.'],['Medium',false,'Nein. Eingesetzt wird genau der Typ, der beim Erzeugen in spitzen Klammern steht.']]},
   {id:'g7',type:'mc',fig:'bind',title:'Eine Schlange für alles',prompt:'Der Player hat jetzt <code>Schlange&lt;Medium&gt; warteschlange</code>. Was geht damit?',
-   options:[['<code>warteschlange.gibVorderen().getDauer()</code> ohne Cast, weil jedes Medium eine Dauer hat.',true,'Richtig. Songs und Podcastfolgen passen beide hinein, weil sie von Medium erben.'],['<code>warteschlange.gibVorderen().getInterpret()</code> ohne Cast.',false,'Nicht jedes Medium hat einen Interpreten. Der Compiler meldet einen Fehler.'],['Es passen nur Objekte hinein, die genau den Typ Medium haben.',false,'Auch Objekte von Unterklassen passen hinein, also Songs und Podcastfolgen.']]},
+   options:[['<code>warteschlange.gibVorderen().getDauer()</code>, weil jedes Medium eine Dauer hat.',true,'Richtig. Songs und Podcastfolgen passen beide hinein, weil sie von Medium erben.'],['<code>warteschlange.gibVorderen().getInterpret()</code>',false,'Nicht jedes Medium hat einen Interpreten. Der Compiler meldet einen Fehler.'],['Es passen nur Objekte hinein, die genau den Typ Medium haben.',false,'Auch Objekte von Unterklassen passen hinein, also Songs und Podcastfolgen.']]},
   {id:'g3',type:'build',title:'Schlange für Podcastfolgen erzeugen',prompt:'Baue die Anweisung, die eine generische Schlange <code>folgen</code> für Podcastfolgen erzeugt.',
-   tokens:['Schlange','<Podcastfolge>','folgen','=','new','Schlange','<Podcastfolge>','();','<ContentType>','Object'],
+   tokens:['Schlange','<Podcastfolge>','folgen','=','new','Schlange','<Podcastfolge>','();','<ContentType>','<Song>'],
    answers:[['Schlange','<Podcastfolge>','folgen','=','new','Schlange','<Podcastfolge>','();']],
    explain:'Der Typ in spitzen Klammern steht zweimal: bei der Variablen und beim Erzeugen. <code>ContentType</code> steht nur in der Klasse selbst.'},
   {id:'g4',type:'bug',title:'Fehler im Umbau finden',prompt:'Beim Umbau zu <code>Schlange&lt;ContentType&gt;</code> ist eine Zeile vergessen worden. Klicke sie an.',
@@ -906,7 +877,7 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
    options:[
     ['Eine fertige Klasse aus der Java-Bibliothek.',false,'Nein, es gibt keine Klasse mit diesem Namen. Der Name ist frei gewählt.'],
     ['Ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird.',true,'Richtig. Bei <code>new Schlange&lt;Song&gt;()</code> steht ContentType für Song.'],
-    ['Ein anderes Wort für Object.',false,'Nein. Bei Object geht alles hinein, bei ContentType nur der festgelegte Typ.']
+    ['Ein anderes Wort für Medium.',false,'Nein. ContentType kann für jeden Typ stehen, nicht nur für Medium.']
    ]},
   {id:'q1',type:'predict',kind:'queue',title:'Zustand vorhersagen 1',prompt:'Die Schlange <code>warteschlange</code> ist am Anfang leer. Wie sieht sie nach diesen Aufrufen aus?',init:{items:[],cur:-1},ops:['enqueue neonlicht','enqueue otto','enqueue morgenrot','dequeue','enqueue bahnsteig']},
   {id:'q2',type:'predict',kind:'queue',title:'Zustand vorhersagen 2',prompt:'Achtung, hier wird auch eine leere Schlange bearbeitet.',init:{items:[],cur:-1},ops:['enqueue neonlicht','dequeue','dequeue','enqueue otto','enqueue rekorder','dequeue','enqueue relief','enqueue neonlicht']},
@@ -932,7 +903,7 @@ S.push({id:'modell-queue',std:'K3 Konzeption · Std. 5',phase:'Zyklus 1',title:'
  </ol></div>
  <p>Vorher, mit eigener Schlange (K2):</p><div class="fig">${F_SCHL}</div>
  %EDITOR:k3%`,
- review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K2.','Ihr nennt zwei Vorteile gegenüber K2 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
+ review:{h:2933662723,dod:['Player zeigt mit „- warteschlange“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K2.','Ihr nennt zwei Vorteile gegenüber K2 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
  <p class="small">SongSchlange ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
  merk:[['Generische Klasse im Diagramm','Eine Abiturklasse wie Queue zeichnet man als Kasten mit leeren Fächern. Der gestrichelte Kasten oben rechts sagt, welcher Typ eingesetzt ist, z. B. „ContentType : Song“. Zum Inhaltstyp wird kein Pfeil gezeichnet.']],
  bluej:{proj:'Noch kein neuer Code',steps:['K3 ist Planung: Euer umgebautes Diagramm ist die Vorlage für I1.','In I1 öffnet ihr Stufe 3 „Warteschlange“ und programmiert den Player mit <code>Queue&lt;Song&gt;</code>.'],code:''},
@@ -1012,6 +983,9 @@ S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klas
  short:'Fachbegriff: Stapel (Stack). Der zuletzt gehörte Song liegt oben',
  lead:'Mit „Zurück“ springt SoundQ zum Song, den du gerade vorher gehört hast. Der zuletzt gehörte Song liegt ganz oben.',
  html:`<p>Was zuletzt hineinkommt, kommt zuerst wieder heraus. Das heißt <b>LIFO</b>: Last In, First Out. Die Abiturklasse dafür ist <code>Stack&lt;ContentType&gt;</code>.</p>
+ <p><b>Was tut welche Methode?</b> Ordnet zuerst selbst zu. Danach könnt ihr in der Dokumentation nachlesen.</p>
+ %EX:f2m%
+ <details class="niv"><summary><b>Dokumentation</b> · Stack zum Nachlesen</summary>
  <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
  <tr><td><code>Stack()</code></td><td>erzeugt einen leeren Stapel</td></tr>
  <tr><td><code>isEmpty(): boolean</code></td><td>liefert true, wenn der Stapel leer ist</td></tr>
@@ -1019,6 +993,7 @@ S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klas
  <tr><td><code>pop()</code></td><td>entfernt das oberste Objekt, <b>liefert aber nichts zurück</b> (bei leerem Stapel passiert nichts)</td></tr>
  <tr><td><code>top(): ContentType</code></td><td>liefert das oberste Objekt, ohne es zu entfernen (bei leerem Stapel: null)</td></tr>
  </tbody></table>
+ </details>
  <h3>Queue und Stack im Vergleich</h3>
  <table><thead><tr><th></th><th>Queue (FIFO)</th><th>Stack (LIFO)</th></tr></thead><tbody>
  <tr><td>hinzufügen</td><td><code>enqueue</code> (hinten)</td><td><code>push</code> (oben)</td></tr>
@@ -1132,6 +1107,9 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Kla
  short:'Fachbegriff: Liste (List) mit markiertem, aktuellem Song',
  lead:'In einer Playlist willst du Songs mitten drin einfügen, löschen oder ändern. Mit Queue und Stack kommst du aber nur an ein Ende heran.',
  html:`<p>Die Abiturklasse <code>List&lt;ContentType&gt;</code> hat ein <b>aktuelles Element</b>. Stell es dir wie eine Markierung vor, die du durch die Playlist schiebst. Fast alle Methoden arbeiten mit diesem aktuellen Element.</p>
+ <p><b>Was tut welche Methode?</b> Ordnet zuerst selbst zu. Danach könnt ihr in der Dokumentation nachlesen.</p>
+ %EX:f3m%
+ <details class="niv"><summary><b>Dokumentation</b> · alle Methoden der List zum Nachlesen</summary>
  <table><thead><tr><th>Wozu</th><th>Methoden</th></tr></thead><tbody>
  <tr><td>Markierung bewegen</td><td><code>toFirst()</code> zum ersten, <code>toLast()</code> zum letzten, <code>next()</code> eins weiter</td></tr>
  <tr><td>prüfen</td><td><code>isEmpty()</code> Liste leer? <code>hasAccess()</code> gibt es ein aktuelles Element?</td></tr>
@@ -1139,6 +1117,7 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Kla
  <tr><td>einfügen</td><td><code>append(p)</code> hinten anhängen, <code>insert(p)</code> vor dem aktuellen einfügen, <code>concat(pList)</code> ganze Liste anhängen</td></tr>
  <tr><td>löschen</td><td><code>remove()</code> löscht das aktuelle Element</td></tr>
  </tbody></table>
+ </details>
  <p>Nach dem Erzeugen gibt es kein aktuelles Element. Erst <code>toFirst()</code> oder <code>toLast()</code> setzt die Markierung. Ruft man <code>next()</code> auf dem letzten Element auf, gibt es danach kein aktuelles Element mehr, und <code>hasAccess()</code> liefert false. Das ist kein Fehler, sondern das Ende eines Durchlaufs.</p>
  ${DSOV('list')}`,
  merk:[
@@ -1724,12 +1703,12 @@ function editorHTML(e){
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
  return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short}${b?` · ${a} von ${b} Übungen geschafft`:''}</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
- <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace(/%EDITOR:(\w+)%/g,(_,e)=>editorHTML(e)).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
+ <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace(/%EDITOR:(\w+)%/g,(_,e)=>editorHTML(e)).replace(/%EX:(\w+)%/g,(_,id)=>{const x=s.ex.find(e=>e.id===id);return x?exHTML(x):''}).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
  </div></div>
  ${s.review?reviewHTML(s):''}
- ${s.ex.length?'<h2>Übungen</h2>':''}${s.ex.filter(e=>!e.after).map(exHTML).join('')}${s.ex.some(e=>e.after)?(unlocked(s)?`<h3>Nach dem Review: mit der Musterlösung vergleichen</h3>${s.ex.filter(e=>e.after).map(exHTML).join('')}`:`<div class="lockex">🔒 ${s.ex.filter(e=>e.after).length} weitere Übungen zum Vergleich mit der Musterlösung werden nach dem Sprint Review freigeschaltet.</div>`):''}
+ ${s.ex.some(e=>!s.html.includes('%EX:'+e.id+'%'))?`<h2>${/^F/.test(s.std)?'Interaktiv erarbeiten':'Übungen'}</h2>`:''}${s.ex.filter(e=>!e.after&&!s.html.includes('%EX:'+e.id+'%')).map(exHTML).join('')}${s.ex.some(e=>e.after)?(unlocked(s)?`<h3>Nach dem Review: mit der Musterlösung vergleichen</h3>${s.ex.filter(e=>e.after).map(exHTML).join('')}`:`<div class="lockex">🔒 ${s.ex.filter(e=>e.after).length} weitere Übungen zum Vergleich mit der Musterlösung werden nach dem Sprint Review freigeschaltet.</div>`):''}
  <div class="pager">${prev?`<a href="#${prev.id}">← ${prev.title}</a>`:'<a href="#soundq">← SoundQ-Start</a>'}${next?`<a href="#${next.id}">${next.title} →</a>`:'<a href="#training">Freies Training →</a>'}</div></div>`;
 }
 
@@ -1826,7 +1805,7 @@ document.addEventListener('click',ev=>{
   const sel=t.dataset.v!==undefined?`[data-a="${a}"][data-v="${CSS.escape(v)}"]`:`[data-a="${a}"]`;
   (nb.querySelector(sel)||nb.querySelector('[data-a="check"]'))?.focus({preventScroll:true});
   const tag=document.querySelector('.sechead .tag');const sec=S.find(x=>x.ex.includes(e));
-  if(tag&&sec){const [p,q]=prog(sec);tag.textContent=`${sec.std} · ${sec.short} · ${p} von ${q} Übungen geschafft`}
+  if(tag&&sec){const [p,q]=prog(sec);tag.innerHTML=`${secChips(sec)} ${sec.std.replace(/^[^·]*·\s*/,'')} · ${sec.short}${q?` · ${p} von ${q} Übungen geschafft`:''}`}
  }
 });
 document.addEventListener('submit',ev=>{
