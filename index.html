@@ -203,6 +203,9 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 @media(max-width:700px){.legend3{grid-template-columns:minmax(0,1fr)}}
 .legend3 div{border-top:5px solid var(--k);padding:10px 12px;background:var(--panel);border-radius:0 0 12px 12px}
 .legend3 b{font-family:Sora,sans-serif}
+.auftrag{border-left:8px solid var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--panel));border-radius:0 14px 14px 0;padding:14px 18px 8px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.auftrag h3{margin:0 0 8px;color:var(--brand);font-size:20px}
+.auftrag ol{margin:0 0 8px;padding-left:22px}.auftrag li{margin:6px 0}
 .dod{border:2px solid var(--q);border-radius:14px;padding:16px;margin:24px 0}
 .dod h3,.rev h3{margin:0 0 8px}
 .dod label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:17px;cursor:pointer}
@@ -584,14 +587,15 @@ const S=[];
 S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Was passiert im Player, wenn ich drücke?',
  short:'Beobachten: Was merkt sich SoundQ, und wie?',
  lead:'Bevor wir programmieren, schauen wir dem fertigen Player bei der Arbeit zu. Öffne ihn, drück die Tasten und beobachte genau.',
- html:`<p>So gehst du vor:</p>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Dein Auftrag</h3>
  <ol><li>Öffne den Player. Er bleibt neben den Übungen offen. Du findest ihn auch auf jeder Seite unten rechts unter „♪ Player“.</li>
  <li>Drück vor jeder Übung im Code-Fenster auf <b>Neu starten</b>. Dann sind alle wieder im gleichen Ausgangszustand.</li>
- <li>Beobachte die drei Bereiche <b>Als Nächstes</b>, <b>Zurück-Verlauf</b> und <b>Playlist</b>: Wo kommt ein Song hinein? Wo kommt er wieder heraus? Was bleibt, wie es ist?</li></ol>
+ <li>Beobachte die drei Bereiche <b>Als Nächstes</b>, <b>Zurück-Verlauf</b> und <b>Playlist</b>: Wo kommt ein Song hinein? Wo kommt er wieder heraus? Was bleibt, wie es ist?</li>
+ <li>Füll die Tabelle unten beim Beobachten auf einem Blatt aus.</li></ol></div>
  <p><button class="nmopen pri" data-a="nmopen">♪ Player öffnen</button></p>
  <table><thead><tr><th>Bereich</th><th>Wo kommt ein Song hinein?</th><th>Wo kommt er heraus?</th></tr></thead><tbody>
  <tr><td>Als Nächstes</td><td>?</td><td>?</td></tr><tr><td>Zurück-Verlauf</td><td>?</td><td>?</td></tr><tr><td>Playlist</td><td>?</td><td>?</td></tr></tbody></table>
- <p class="small">Füll die Tabelle beim Beobachten auf einem Blatt aus. Die Übungen helfen dir dabei. Danach plant ihr in K1 den Player, programmiert wird erst später.</p>`,
+ <p class="small">Die Übungen helfen dir dabei. Danach plant ihr in K1 den Player, programmiert wird erst später.</p>`,
  merk:[['Drei Speicher, drei Regeln','SoundQ speichert Songs an drei Stellen. Jede Stelle hat ihre eigene Regel, wo ein Song hinein- und wieder herauskommt. Genau diese Regel macht eine Datenstruktur aus.']],
  bluej:{proj:'Noch kein Code',steps:['Heute wird nur beobachtet. Danach plant ihr SoundQ (K1) und baut es Schritt für Schritt in BlueJ nach.','Der Player hier verhält sich genau wie eure fertige App am Ende der Reihe (Stufe 5).'],code:''},
  ex:[
@@ -632,17 +636,17 @@ S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Was pas
 S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Den Player planen: „Als Nächstes“ mit eigener Schlange',
  short:'Implementationsdiagramm mit selbst verketteter Schlange',
  lead:'Ihr habt beobachtet, was der Player können muss. Jetzt plant eure Gruppe, wie er aufgebaut ist. Die Warteschlange baut ihr dabei selbst als verkettete Struktur, wie ihr es von eurer verketteten Liste kennt.',
- html:`<p><b>Euer Auftrag als Gruppe:</b> Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Geht in fünf Schritten vor. Die Übungen unten helfen euch bei jedem Schritt.</p>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Geht in fünf Schritten vor. Die Übungen unten helfen euch bei jedem Schritt.</p>
  <ol>
  <li><b>Klassen finden.</b> Welche Dinge kommen vor? Tipp: der Player, die Songs und die Warteschlange.</li>
  <li><b>Was merkt sich der Player?</b> Den Song, der gerade läuft, und die Warteschlange.</li>
  <li><b>Was merkt sich die Schlange?</b> Wo vorne ist und wo hinten ist, also den ersten und den letzten Song. Jeder Song merkt sich selbst seinen Nachfolger, so wie bei eurer verketteten Liste.</li>
  <li><b>Was kann die Schlange?</b> Denkt an eure Beobachtungen aus E1: hinten anstellen, vorne nachsehen, vorne entfernen und prüfen, ob sie leer ist.</li>
  <li><b>Beziehungen eintragen.</b> Referenzen auf Objekte zeichnet ihr als Pfeil mit Namen und Multiplizität, wie im Lehrbuch.</li>
- </ol>
+ </ol></div>
  <p>So sieht eine Schlange mit drei Songs im Speicher aus. Das Objektdiagramm hilft beim Planen:</p>
  <div class="fig">${F_SKETTE}</div>`,
- review:{h:2796511849,dod:['Song hat titel, interpret und dauer sowie einen Pfeil „- nachfolger“ auf Song mit Multiplizität 0..1.','Es gibt keine Knoten- oder Containerklasse.','SongSchlange hat Pfeile „- erster“ und „- letzter“ auf Song, Player hat „- alsNaechstes“ auf SongSchlange und „- aktuell“ auf Song.','Player hat mindestens songHinzufuegen(pSong : Song) : void und naechsterSong() : Song.','Ihr könnt am Diagramm erklären: Anhängen an eine leere und an eine nicht leere Schlange, Entnehmen des letzten Songs.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${F_SCHL}</div>
+ review:{h:2796511849,dod:['Song hat titel, interpret und dauer sowie einen Pfeil „- nachfolger“ auf Song mit Multiplizität 0..1.','SongSchlange hat Pfeile „- erster“ und „- letzter“ auf Song, Player hat „- alsNaechstes“ auf SongSchlange und „- aktuell“ auf Song.','Player hat mindestens songHinzufuegen(pSong : Song) : void und naechsterSong() : Song.','Ihr könnt am Diagramm erklären: Anhängen an eine leere und an eine nicht leere Schlange, Entnehmen des letzten Songs.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${F_SCHL}</div>
  <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Songs (vorne und hinten) und eine Referenz von Song zu Song (nachfolger).</p>`},
  merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
  bluej:{proj:'Noch kein Code',steps:['In K1 wird nur geplant, auf Papier oder am Whiteboard.','In F1 findet ihr euren Entwurf als fertiges Projekt wieder (Stufe 1 „Eigene Schlange“).'],code:''},
@@ -818,13 +822,13 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4',phase:'Phase B',title:'Mit der Abi
 S.push({id:'modell-queue',std:'K2 Konzeption · Std. 5',phase:'Zyklus 1',title:'Den Plan umbauen: Queue statt eigener Schlange',
  short:'Implementationsdiagramm auf die Abiturklasse Queue umstellen',
  lead:'Ihr kennt jetzt die generische Klasse Queue. Damit wird euer Plan aus K1 viel kürzer: Die eigene SongSchlange braucht ihr nicht mehr, und Song muss seinen Nachfolger nicht mehr selbst kennen.',
- html:`<p><b>Euer Auftrag als Gruppe:</b> Nehmt euer Implementationsdiagramm aus K1 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Nehmt euer Implementationsdiagramm aus K1 und stellt es auf die Abiturklasse <code>Queue</code> um. Geht so vor:</p>
  <ol>
  <li><b>Streichen.</b> Welche Klassen hat die Abiturklasse schon eingebaut? Sie fallen aus eurem Diagramm heraus.</li>
  <li><b>Ersetzen.</b> Der Pfeil <code>- alsNaechstes</code> zeigt jetzt auf die Klasse <code>Queue</code>. Daran kommt der gestrichelte Kasten <code>ContentType : Song</code>.</li>
  <li><b>Umbenennen.</b> Schreibt neben eure Player-Methoden, welche Queue-Methode sie jetzt benutzen.</li>
  <li><b>Prüfen.</b> Geht die Checkliste unten durch. Was bleibt gleich?</li>
- </ol>
+ </ol></div>
  <p>Vorher, mit eigener Schlange (K1):</p><div class="fig">${F_SCHL}</div>`,
  review:{h:2933662723,dod:['Player zeigt mit „- alsNaechstes“ und Multiplizität 1 auf Queue (ContentType : Song).','Song hat kein Nachfolger-Attribut mehr, die SongSchlange mit erster und letzter ist entfernt.','Die Methoden des Players haben dieselben Signaturen wie in K1.','Ihr nennt zwei Vorteile gegenüber K1 (z. B. Trennung von Verwaltung und Inhalt, Wiederverwendbarkeit für Podcastfolge, Typsicherheit).','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA1}</div>
  <p class="small">SongSchlange ist weg, und Song hat kein Attribut nachfolger mehr. Die Queue kümmert sich selbst um die Verkettung, ihr seht das im Diagramm nicht. Zum Inhaltstyp Song wird kein Pfeil gezeichnet, der gestrichelte Kasten reicht.</p>`},
@@ -938,13 +942,13 @@ S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C
 S.push({id:'modell-stack',std:'K3 Konzeption · Std. 9',phase:'Zyklus 2',title:'Den Plan erweitern: ein Verlauf für „Zurück“',
  short:'Implementationsdiagramm um einen Stack erweitern',
  lead:'Der Player soll sich merken, welche Songs schon gelaufen sind, damit „Zurück“ funktioniert. Eure Gruppe erweitert dafür das Diagramm aus K2.',
- html:`<p><b>Euer Auftrag als Gruppe:</b> Erweitert euer Implementationsdiagramm aus K2 um den Verlauf.</p>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Erweitert euer Implementationsdiagramm aus K2 um den Verlauf.</p>
  <ol>
  <li><b>Datenstruktur wählen.</b> Welcher Song soll bei „Zurück“ wiederkommen? Der zuletzt gespielte. Welche Abiturklasse passt dazu?</li>
  <li><b>Attribut eintragen.</b> Zeichnet einen neuen Pfeil vom Player zum Verlauf, mit Namen und Multiplizität, und den gestrichelten Kasten für den Inhaltstyp.</li>
  <li><b>Methoden planen.</b> Der Player bekommt <code>abspielen(pSong : Song)</code> und <code>zurueck() : Song</code>. Notiert für jede Player-Methode, welche Datenstruktur sie benutzt.</li>
  <li><b>Ablauf skizzieren.</b> Was passiert bei „Zurück“ mit dem Song, der gerade läuft? Probiert es am Player aus.</li>
- </ol>
+ </ol></div>
  <p><button class="nmopen" data-a="nmopen">♪ Player öffnen</button></p>`,
  review:{h:3940493681,dod:['Player zeigt mit „- verlauf“ und Multiplizität 1 auf Stack (ContentType : Song).','Neue Methoden: abspielen(pSong : Song) : void, zurueck() : Song, warteschlangeUmdrehen() : void.','Ihr begründet, warum der Verlauf ein Stapel ist und keine Schlange (LIFO).','Ihr sagt, in welchen Methoden push, top und pop vorkommen.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA_ST}</div>
  <p class="small">Neu ist der Pfeil <code>- verlauf</code> mit Multiplizität 1 zur Klasse <code>Stack</code> mit <code>ContentType : Song</code>. Die Methode <code>warteschlangeUmdrehen()</code> kommt in I2 als Zusatz dazu.</p>`},
@@ -1061,8 +1065,8 @@ S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Songs 
 S.push({id:'gesamt',std:'K4 Konzeption · Std. 13',phase:'Phase D',title:'Die Playlist ins Modell einbauen',k:'list',
  short:'Implementationsdiagramm der ganzen App planen',
  lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App. Eure Gruppe erweitert dafür das Diagramm aus K3.',
- html:`<p><b>Euer Auftrag als Gruppe:</b> Überarbeitet euer Diagramm aus K3: Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
- <p>Plant außerdem die Methoden der Playlist aus F3 und Ü3: <code>gesamtdauer()</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und <code>umdrehen()</code>.</p>`,
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K3: Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
+ <p>Plant außerdem die Methoden der Playlist aus F3 und Ü3: <code>gesamtdauer()</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und <code>umdrehen()</code>.</p></div>`,
  review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void, alleLoeschenVon(pInterpret : String) : void und umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K2 und K3.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
  merk:[],
  bluej:{proj:'Noch kein neuer Code',steps:['K4 ist Planung: Zeichnet das Implementationsdiagramm der ganzen App. Es ist die Vorlage für I3.'],code:''},
@@ -1080,7 +1084,7 @@ S.push({id:'gesamt',std:'K4 Konzeption · Std. 13',phase:'Phase D',title:'Die Pl
 S.push({id:'playlist-impl',std:'I3 Implementation · Std. 14',phase:'Zyklus 3',title:'Die Playlist in BlueJ programmieren',
  short:'Playlist mit List&lt;Song&gt; durchlaufen, einfügen, löschen und umdrehen',
  lead:'Euer Plan aus K4 steht. Jetzt programmiert eure Gruppe die Playlist und verbindet sie mit dem Player.',
- html:`<p>Ihr arbeitet in Stufe 5 „Playlist“. Teilt die Aufgaben in der Gruppe auf, testet aber jede Methode gemeinsam mit <code>beispielLaden()</code>.</p>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Programmiert in BlueJ Stufe 5 „Playlist“ die Aufgaben aus dem Kasten „Im BlueJ-Projekt SoundQ“. Teilt die Aufgaben in der Gruppe auf, testet aber jede Methode gemeinsam mit <code>beispielLaden()</code>.</p></div>
  <ul><li><code>gesamtdauer()</code> und <code>songsVonAusgeben(String pInterpret)</code> benutzen das Durchlauf-Muster.</li>
  <li><code>einfuegenAn(Song pSong, int pPosition)</code> läuft bis zur Position. Steht die Markierung dann auf einem Song, fügt <code>insert</code> davor ein, sonst hängt <code>append</code> hinten an.</li>
  <li><code>alleLoeschenVon(String pInterpret)</code> benutzt das Löschen-Muster: entweder <code>remove()</code> oder <code>next()</code>, nie beides.</li>
