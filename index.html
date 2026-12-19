@@ -486,6 +486,15 @@ body.docked .ex .nmopen{display:none}
 .mbdlgwrap{position:absolute;inset:0;background:rgba(0,0,0,.18);display:grid;place-items:center;z-index:6}
 .mbdlg{background:#f3f2ef;border:1px solid #888;box-shadow:0 8px 24px rgba(0,0,0,.35);width:min(340px,90%);padding:10px 14px;display:flex;flex-direction:column;gap:5px}
 .mbdt{font-weight:700;margin-bottom:4px}
+.mbbench{position:relative;min-height:46px;margin:0 8px 4px;background:#dedcd5;border:1px solid #aaa;border-radius:3px;display:flex;flex-wrap:wrap;gap:8px;padding:6px;align-items:center}
+.mbbench .mbobj{background:#c9403a;color:#fff;border:1px solid #7a1f1b;border-radius:10px;padding:3px 12px;font-size:11px;line-height:1.25;cursor:pointer}
+.mbctx{z-index:6;max-height:230px;overflow:auto;font-size:12px}.mbctx button{padding:3px 12px}.mbctx hr{margin:2px 0;border:0;border-top:1px solid #ccc}
+.mbdlgwrap.mbpick{bottom:84px}
+.mbsig{font-family:ui-monospace,Consolas,monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mbsig .mbfield{min-width:80px;font-family:inherit}
+.mbdoc{font-size:11px;color:#555;font-style:italic}
+.mbret{font-family:ui-monospace,Consolas,monospace;background:#fff;border:1px solid #aaa;padding:6px 8px}
+.mbinsp{border-collapse:collapse;background:#fff;font-family:ui-monospace,Consolas,monospace;font-size:12px}.mbinsp td{border:1px solid #ccc;padding:3px 6px}
+.mbterm{position:absolute;inset:34px 24px 70px;background:#fff;border:1px solid #888;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;z-index:7}.mbterm pre{flex:1;margin:0;padding:8px;font:12px/1.4 ui-monospace,Consolas,monospace;background:#fff;color:#000;overflow:auto}.mbterm .mbbtns{padding:0 8px 6px}
 .mbfield{background:#fff;border:1px solid #888;padding:4px 6px;text-align:left;min-height:24px;cursor:text}
 .mbro{color:#666}
 .mbradio{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
@@ -709,6 +718,19 @@ const MBJ_CODE={
 const MBJ_POS={Player:[30,30],Song:[30,200],Queue:[230,30],Stack:[230,200],Playlist:[430,30],List:[430,200]};
 const MBJ_ARROWS=[['Player','Song','90,100 90,198'],['Player','Queue','150,62 228,62'],['Player','Stack','150,88 196,88 196,232 228,232'],['Player','Playlist','90,30 90,12 490,12 490,28'],['Playlist','Song','450,100 450,170 130,170 130,198'],['Playlist','List','490,100 490,198']];
 function mbjCls(o){return Object.fromEntries(o.map(([n,c,f])=>[n,{c,f}]))}
+const MBJ_PM={
+ I1:['void abspielen(Song pSong)','void beispielLaden()','int gesamtspielzeit()','int gibAnzahlInWarteschlange()','Song gibAktuellenSong()','Song gibVorderenSong()','Song naechsterSong()','void songHinzufuegen(Song pSong)','void warteschlangeAusgeben()','boolean warteschlangeLeer()'],
+ I2:['void beispielLaden()','int gibAnzahlInWarteschlange()','Song gibAktuellenSong()','Song naechsterSong()','void songHinzufuegen(Song pSong)','void warteschlangeAusgeben()','void warteschlangeUmdrehen()','Song zurueck()','…'],
+ I3P:['void playlistHinzufuegen(Playlist pPlaylist)','int gibAnzahlInWarteschlange()','Song naechsterSong()','void warteschlangeAusgeben()','…'],
+ PL:['void alleLoeschenVon(String pInterpret)','void beispielLaden()','void einfuegenAn(Song pSong, int pPosition)','int gesamtdauer()','List<Song> getSongs()','void songHinzufuegen(Song pSong)','void songsVonAusgeben(String pInterpret)','void umdrehen()']};
+const MBJS={
+ newC:(n,sig,t)=>['rc:'+n,t,s=>s.ctx={kind:'cls',on:n,items:[['new:'+n,'new '+sig],['-'],['x','Open Editor'],['x','Compile'],['x','Inspect'],['x','Remove']]}],
+ newOk:(n,o,params,t)=>['ctx:new:'+n,t,s=>{s.ctx=null;s.dlg={k:'new',cls:n,name:o,params,vals:params.map(()=>'')}}],
+ objMenu:(o,ms,t)=>['obj:'+o,t,s=>s.ctx={kind:'obj',on:o,items:ms.map(m=>m==='…'?['x','…']:['m:'+m.match(/(\w+)\(/)[1],m]).concat([['-'],['x','Inspect'],['x','Remove']])}],
+ res:(o,m,ret,val,t)=>['ctx:m:'+m,t,s=>{s.ctx=null;s.dlg={k:'res',call:o+'.'+m+'()',ret,val}}],
+ vd:(o,m,t,term)=>['ctx:m:'+m,t,s=>{s.ctx=null;s.msg=o+'.'+m+'() ausgeführt';if(term)s.term=term}],
+ call:(o,m,sig,doc,t)=>['ctx:m:'+m,t,s=>{s.ctx=null;s.dlg={k:'call',sig,doc,call:o+'.'+m,v:''}}],
+ close:t=>['dlg:close',t,s=>s.dlg=null]};
 const MBJ_SCN={
  q:{title:'Gerüst für I1 anlegen',start:()=>({proj:null,cls:{},uses:{}}),steps:[
   ['menu:Project','Öffne ein neues Projekt: Klicke im Menü auf <b>Project</b> (deutsch: Projekt).',s=>s.menu='Project'],
@@ -761,9 +783,66 @@ const MBJ_SCN={
   ['fc:List.java','<b>List.java</b> wählen.',s=>s.dlg.sel='List.java'],
   ['dlg:ok','<b>Add</b>.',s=>{s.dlg=null;s.cls.List={c:0,f:1}}],
   ['btn:compile','<b>Compile</b>.',s=>{for(const k in s.cls)s.cls[k].c=1;s.msg='Compiling… Done.'}]],
-  done:'Geschafft: Playlist und List sind im Projekt. Weiter mit den Testfällen.'}};
+  done:'Geschafft: Playlist und List sind im Projekt. Weiter mit den Testfällen.'},
+ tq:{title:'Testfälle in I1 prüfen',rc:1,start:()=>({proj:'SoundQ',cls:mbjCls([['Song',1,1],['Player',1,1],['Queue',1,1]]),uses:{Player:['Song','Queue']},objs:[]}),steps:[
+  MBJS.newC('Player','Player()','Erst braucht ihr ein Player-Objekt. <b>Rechtsklick</b> auf die Klasse Player (hier reicht ein Klick).'),
+  MBJS.newOk('Player','player1',[],'Wähle <b>new Player()</b>. Das ruft den Konstruktor auf.'),
+  ['dlg:ok','BlueJ schlägt den Namen <code>player1</code> vor. Klicke auf <b>OK</b>.',s=>{s.dlg=null;s.objs.push(['player1','Player'])}],
+  MBJS.objMenu('player1',MBJ_PM.I1,'Unten in der Objektleiste liegt jetzt <b>player1</b>. Zuerst der Testfall mit leerer Warteschlange: <b>Rechtsklick</b> auf player1.'),
+  MBJS.res('player1','naechsterSong','Song','null','Das Menü zeigt alle öffentlichen Methoden. Wähle <b>Song naechsterSong()</b>.'),
+  MBJS.close('BlueJ zeigt <b>null</b> und kein Absturz. Das war erwartet: Testfall 4 ist erfüllt, hakt ihn ab. Klicke auf <b>Close</b>.'),
+  MBJS.objMenu('player1',MBJ_PM.I1,'Jetzt Testfall 1. Zuerst die Beispielsongs laden: <b>Rechtsklick</b> auf player1.'),
+  MBJS.vd('player1','beispielLaden','Wähle <b>void beispielLaden()</b>. Eine void-Methode zeigt kein Ergebnis an.'),
+  MBJS.objMenu('player1',MBJ_PM.I1,'<b>Rechtsklick</b> auf player1.'),
+  MBJS.res('player1','naechsterSong','Song','&lt;object reference&gt;','Wähle <b>Song naechsterSong()</b>.'),
+  ['res:inspect','Ein Objekt zeigt BlueJ nur als Verweis an. Klicke auf <b>Inspect</b>, um seine Attribute zu sehen.',s=>s.dlg={k:'insp',title:'Song',fields:[['private String titel','"Neonlicht"'],['private String interpret','"Die Kassetten"'],['private int dauer','215']]}],
+  MBJS.close('Der Titel ist <b>Neonlicht</b>. Testfall 1 ist erfüllt. Klicke auf <b>Close</b>.')],
+  done:'So prüft ihr jeden Testfall: Objekt erzeugen, Methoden aufrufen, Ergebnis mit der Tabelle vergleichen. Achtung: Nach jedem Compile sind die Objekte unten weg und müssen neu erzeugt werden.'},
+ tv:{title:'Testfälle in I2 prüfen',rc:1,start:()=>({proj:'SoundQ',cls:mbjCls([['Song',1,1],['Player',1,1],['Queue',1,1],['Stack',1,1]]),uses:{Player:['Song','Queue','Stack']},objs:[]}),steps:[
+  MBJS.newC('Player','Player()','Testfall 1: <b>Rechtsklick</b> auf die Klasse Player.'),
+  MBJS.newOk('Player','player1',[],'Wähle <b>new Player()</b>.'),
+  ['dlg:ok','<b>OK</b>.',s=>{s.dlg=null;s.objs.push(['player1','Player'])}],
+  MBJS.objMenu('player1',MBJ_PM.I2,'<b>Rechtsklick</b> auf player1.'),
+  MBJS.vd('player1','beispielLaden','<b>void beispielLaden()</b>.'),
+  ...[1,2,3].flatMap(i=>[MBJS.objMenu('player1',MBJ_PM.I2,`${i}. Mal naechsterSong: <b>Rechtsklick</b> auf player1.`),MBJS.res('player1','naechsterSong','Song','&lt;object reference&gt;','<b>Song naechsterSong()</b>.'),MBJS.close(i<3?'<b>Close</b>.':'Jetzt läuft Morgenrot, Neonlicht und Otto liegen im Verlauf. <b>Close</b>.')]),
+  MBJS.objMenu('player1',MBJ_PM.I2,'Jetzt die neue Methode: <b>Rechtsklick</b> auf player1.'),
+  MBJS.res('player1','zurueck','Song','&lt;object reference&gt;','<b>Song zurueck()</b>.'),
+  ['res:inspect','<b>Inspect</b>.',s=>s.dlg={k:'insp',title:'Song',fields:[['private String titel','"Otto"'],['private String interpret','"Rentner Rockband"'],['private int dauer','182']]}],
+  MBJS.close('<b>Otto</b> läuft wieder. Der erste Teil von Testfall 1 stimmt. <b>Close</b>.'),
+  MBJS.objMenu('player1',MBJ_PM.I2,'Steht Morgenrot jetzt vorne in der Warteschlange? Eure Methode aus I1 zeigt es: <b>Rechtsklick</b> auf player1.'),
+  MBJS.vd('player1','warteschlangeAusgeben','<b>void warteschlangeAusgeben()</b>. Was mit System.out.println ausgegeben wird, erscheint im Terminal.','Morgenrot – Lina Vogt\nBahnsteig 7 – Die Kassetten'),
+  ['term:close','Vorne steht <b>Morgenrot</b>. Testfall 1 ist erfüllt. Schließe das Terminal mit <b>Close</b>.',s=>s.term=null]],
+  done:'Geschafft. Den Testfall mit leerem Verlauf prüft ihr mit einem neuen player2: zurueck() muss null liefern.'},
+ tp:{title:'Testfälle in I3 prüfen',rc:1,start:()=>({proj:'SoundQ',cls:mbjCls([['Song',1,1],['Player',1,1],['Queue',1,1],['Stack',1,1],['Playlist',1,1],['List',1,1]]),uses:{Player:['Song','Queue','Stack','Playlist'],Playlist:['Song','List']},objs:[]}),steps:[
+  MBJS.newC('Playlist','Playlist(String pName)','<b>Rechtsklick</b> auf die Klasse Playlist.'),
+  MBJS.newOk('Playlist','playlist1',['String pName'],'Wähle <b>new Playlist(String pName)</b>.'),
+  ['dlg:field','Der Konstruktor braucht einen Namen. Klicke ins Feld und tippe <code>"Party"</code>. Texte stehen in Anführungszeichen, sonst meldet BlueJ einen Fehler.',s=>s.dlg.vals=['"Party"']],
+  ['dlg:ok','<b>OK</b>.',s=>{s.dlg=null;s.objs.push(['playlist1','Playlist'])}],
+  MBJS.objMenu('playlist1',MBJ_PM.PL,'<b>Rechtsklick</b> auf playlist1.'),
+  MBJS.vd('playlist1','beispielLaden','<b>void beispielLaden()</b>.'),
+  MBJS.objMenu('playlist1',MBJ_PM.PL,'Testfall 1: <b>Rechtsklick</b> auf playlist1.'),
+  MBJS.res('playlist1','gesamtdauer','int','1277','<b>int gesamtdauer()</b>.'),
+  MBJS.close('<b>1277</b> wie erwartet. <b>Close</b>.'),
+  MBJS.objMenu('playlist1',MBJ_PM.PL,'Testfall 4: <b>Rechtsklick</b> auf playlist1.'),
+  MBJS.call('playlist1','alleLoeschenVon','void alleLoeschenVon(String pInterpret)','Alle Songs von pInterpret werden aus der Playlist gelöscht.','<b>void alleLoeschenVon(String pInterpret)</b>.'),
+  ['dlg:field','BlueJ zeigt euren Kommentar über der Methode. Tippe <code>"Die Kassetten"</code> mit Anführungszeichen.',s=>s.dlg.v='"Die Kassetten"'],
+  ['dlg:ok','<b>OK</b>.',s=>{s.dlg=null;s.msg='playlist1.alleLoeschenVon("Die Kassetten") ausgeführt'}],
+  MBJS.objMenu('playlist1',MBJ_PM.PL,'Wie viele Songs sind noch da? <b>Rechtsklick</b> auf playlist1.'),
+  MBJS.res('playlist1','gesamtdauer','int','633','<b>int gesamtdauer()</b>.'),
+  MBJS.close('<b>633</b> = 182 + 247 + 204. Genau Otto, Morgenrot und Reliefpfeiler sind übrig. Testfall 4 ist erfüllt. <b>Close</b>.'),
+  MBJS.newC('Player','Player()','Zum Schluss Testfall 6 mit einem Objekt als Parameter: <b>Rechtsklick</b> auf Player.'),
+  MBJS.newOk('Player','player1',[],'<b>new Player()</b>.'),
+  ['dlg:ok','<b>OK</b>.',s=>{s.dlg=null;s.objs.push(['player1','Player'])}],
+  MBJS.objMenu('player1',MBJ_PM.I3P,'<b>Rechtsklick</b> auf player1.'),
+  MBJS.call('player1','playlistHinzufuegen','void playlistHinzufuegen(Playlist pPlaylist)','Alle Songs von pPlaylist werden hinten an die Warteschlange angehängt.','<b>void playlistHinzufuegen(Playlist pPlaylist)</b>.'),
+  ['obj:playlist1','Ein Objekt gebt ihr als Parameter, indem ihr es unten in der Objektleiste anklickt. Klicke auf <b>playlist1</b>.',s=>s.dlg.v='playlist1'],
+  ['dlg:ok','BlueJ hat <code>playlist1</code> eingetragen. <b>OK</b>.',s=>{s.dlg=null;s.msg='player1.playlistHinzufuegen(playlist1) ausgeführt'}],
+  MBJS.objMenu('player1',MBJ_PM.I3P,'<b>Rechtsklick</b> auf player1.'),
+  MBJS.res('player1','gibAnzahlInWarteschlange','int','3','<b>int gibAnzahlInWarteschlange()</b>.'),
+  MBJS.close('<b>3</b>, weil die Kassetten-Songs vorher gelöscht wurden. Mit einer frisch geladenen Playlist wären es 6. <b>Close</b>.')],
+  done:'Geschafft: Konstruktor mit Parameter, Texte in Anführungszeichen, Objekte als Parameter. So prüft ihr alle Testfälle aus eurer Tabelle.'}};
 const MBJ={};
-function mbjState(k){if(!MBJ[k]){const s=MBJ_SCN[k].start();s.i=0;s.menu=null;s.dlg=null;s.ed=null;s.msg='';s.err='';MBJ[k]=s}return MBJ[k]}
+function mbjState(k){if(!MBJ[k]){const s=MBJ_SCN[k].start();s.i=0;s.menu=null;s.dlg=null;s.ed=null;s.ctx=null;s.term=null;s.objs=s.objs||[];s.msg='';s.err='';MBJ[k]=s}return MBJ[k]}
 function mbjT(k,t){const s=mbjState(k),st=MBJ_SCN[k].steps[s.i];return st&&st[0]===t?' mbnext':''}
 function mbjInner(k){
  const S=MBJ_SCN[k],s=mbjState(k),st=S.steps[s.i],A=(t,lbl,cls='')=>`<button type="button" class="${cls}${mbjT(k,t)}" data-mb="${k}|${t}">${lbl}</button>`;
@@ -775,10 +854,15 @@ function mbjInner(k){
  if(s.proj){
   let svg='';for(const [a,b,p] of MBJ_ARROWS){if(s.cls[a]&&s.cls[b]&&(s.uses[a]||[]).includes(b))svg+=`<polyline points="${p}" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#mbah)"/>`}
   h+=`<svg class="mbsvg" viewBox="0 0 580 290" aria-hidden="true"><defs><marker id="mbah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333"/></marker></defs>${svg}</svg>`;
-  for(const n in s.cls){const [x,y]=MBJ_POS[n];h+=`<button type="button" class="mbcls${s.cls[n].c?'':' mbhatch'}${mbjT(k,'cls:'+n)}" style="left:${x/5.8}%;top:${y/2.9}%" data-mb="${k}|cls:${n}"><b>${n}</b></button>`}
+  for(const n in s.cls){const [x,y]=MBJ_POS[n];const tg=(S.rc?'rc:':'cls:')+n;h+=`<button type="button" class="mbcls${s.cls[n].c?'':' mbhatch'}${mbjT(k,tg)}" style="left:${x/5.8}%;top:${y/2.9}%" data-mb="${k}|${tg}"><b>${n}</b></button>`}
+  if(s.ctx&&s.ctx.kind==='cls'){const [x,y]=MBJ_POS[s.ctx.on];h+=`<div class="mbdrop mbctx" style="left:${x/5.8+4}%;top:${y/2.9+16}%">${mbjCtx(k,s.ctx)}</div>`}
  } else h+=`<div class="mbempty">Kein Projekt geöffnet</div>`;
- h+=`</div></div><div class="mbstatus">${s.msg||''}</div>`;
- if(s.dlg){h+=`<div class="mbdlgwrap"><div class="mbdlg">`;
+ h+=`</div></div><div class="mbbench" aria-label="Objektleiste">${s.objs.map(([o,c])=>A('obj:'+o,`${o}:<br>${c}`,'mbobj')).join('')}${s.ctx&&s.ctx.kind==='obj'?`<div class="mbdrop mbctx" style="top:auto;bottom:100%;left:${8+s.objs.findIndex(x=>x[0]===s.ctx.on)*90}px">${mbjCtx(k,s.ctx)}</div>`:''}</div><div class="mbstatus">${s.msg||''}</div>`;
+ if(s.dlg){h+=`<div class="mbdlgwrap${s.dlg.k==='call'?' mbpick':''}"><div class="mbdlg">`;
+  if(s.dlg.k==='new')h+=`<div class="mbdt">BlueJ: Create Object</div><label>Name of Instance:</label><div class="mbfield mbro">${s.dlg.name}</div><div class="mbsig">new ${s.dlg.cls}(${s.dlg.params.map((p,i)=>A('dlg:field',esc(s.dlg.vals[i])||'&nbsp;','mbfield')+`<span class="mbdoc">${p}</span>`).join(', ')})</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','OK','mbpri')}</div>`;
+  if(s.dlg.k==='call')h+=`<div class="mbdt">BlueJ: Method Call</div><div class="mbdoc">/** ${s.dlg.doc} */</div><div class="mbsig">${s.dlg.sig}</div><div class="mbsig">${s.dlg.call} (${A('dlg:field',esc(s.dlg.v)||'&nbsp;','mbfield')})</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','OK','mbpri')}</div>`;
+  if(s.dlg.k==='res')h+=`<div class="mbdt">BlueJ: Method Result</div><div class="mbsig">${s.dlg.call}</div><div>returned:</div><div class="mbret">${s.dlg.ret} <b>${s.dlg.val}</b></div><div class="mbbtns">${s.dlg.ret!=='int'&&s.dlg.ret!=='boolean'?A('res:inspect','Inspect')+`<button type="button" data-mb="${k}|dlg:x">Get</button>`:''}${A('dlg:close','Close','mbpri')}</div>`;
+  if(s.dlg.k==='insp')h+=`<div class="mbdt">BlueJ: Object Inspector</div><div><b>${s.dlg.title}</b></div><table class="mbinsp">${s.dlg.fields.map(([a,b])=>`<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</table><div class="mbbtns">${A('dlg:close','Close','mbpri')}</div>`;
   if(s.dlg.k==='proj')h+=`<div class="mbdt">New Project</div><label>Project Name:</label>${A('dlg:field',s.dlg.v||'&nbsp;','mbfield')}<label>Parent Folder:</label><div class="mbfield mbro">…/Informatik/Q1</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','Create','mbpri')}</div>`;
   if(s.dlg.k==='cls')h+=`<div class="mbdt">Create New Class</div><label>Class Name:</label>${A('dlg:field',s.dlg.v||'&nbsp;','mbfield')}<label>Class Type:</label><div class="mbradio"><span>◉ Class</span><span>○ Abstract Class</span><span>○ Interface</span><span>○ Unit Test</span><span>○ Enum</span></div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','OK','mbpri')}</div>`;
   if(s.dlg.k==='file'){const items=s.dlg.dir?['List.java','Queue.java','Stack.java']:['Abiturklassen','SoundQ','SoundQ_Stufe3_Warteschlange'];
@@ -786,12 +870,14 @@ function mbjInner(k){
   h+=`</div></div>`}
  if(s.ed){const code=esc(s.ed.code).split('\n').map(l=>l.startsWith('+')?`<mark>${l.slice(1)}</mark>`:l).join('\n');
   h+=`<div class="mbed"><div class="mbtitle"><span>${s.ed.n} – ${s.proj}</span><span aria-hidden="true">✕</span></div><div class="mbtool"><button type="button" data-mb="${k}|ed:x">Compile</button><button type="button" data-mb="${k}|ed:x">Undo</button><button type="button" data-mb="${k}|ed:x">Cut</button><button type="button" data-mb="${k}|ed:x">Copy</button><button type="button" data-mb="${k}|ed:x">Paste</button><button type="button" data-mb="${k}|ed:x">Find…</button>${A('ed:close','Close')}<span class="mbsrc">Source Code ▾</span></div><pre class="mbcode">${code}</pre>${A('ed:fill','✎ Aus dem Diagramm übertragen','mbfill')}</div>`}
+ if(s.term)h+=`<div class="mbterm"><div class="mbtitle"><span>BlueJ: Terminal Window – ${s.proj}</span></div><pre>${esc(s.term)}</pre><div class="mbbtns">${A('term:close','Close','mbpri')}</div></div>`;
  h+=`</div>`;
  const done=s.i>=S.steps.length;
  const tip=`<div class="mbtip" role="status"><b>${done?'✓':'Schritt '+(s.i+1)+' von '+S.steps.length}</b> ${done?S.done:st[1]}${s.err?`<div class="mberr">${s.err}</div>`:''}</div>`;
- const ctl=`<div class="mbctl"><button type="button" class="pri" data-mbc="${k}|play">▶ Vorführen</button><button type="button" data-mbc="${k}|reset">Neu starten</button></div>`;
+ const ctl=`<div class="mbctl"><button type="button" data-mbc="${k}|back"${s.i?'':' disabled'}>‹ Schritt zurück</button><button type="button" class="pri" data-mbc="${k}|step"${done?' disabled':''}>Nächster Schritt ›</button><button type="button" data-mbc="${k}|play">▶ Vorführen</button><button type="button" data-mbc="${k}|reset">Neu starten</button></div>`;
  return tip+h+ctl;
 }
+function mbjCtx(k,c){return c.items.map(([t,l])=>t==='-'?'<hr>':t==='x'?`<button type="button" data-mb="${k}|ctx:x">${esc(l)}</button>`:`<button type="button" class="${mbjT(k,'ctx:'+t).trim()}" data-mb="${k}|ctx:${t}">${esc(l)}</button>`).join('')}
 function mbjHTML(k){return `<div class="mbj" id="mbj-${k}" aria-label="Mini-BlueJ: ${MBJ_SCN[k].title}">${mbjInner(k)}</div>`}
 function mbjRender(k){const el=document.getElementById('mbj-'+k);if(el)el.innerHTML=mbjInner(k)}
 function mbjDo(k,t){const s=mbjState(k),S=MBJ_SCN[k],st=S.steps[s.i];if(!st)return;
@@ -802,6 +888,8 @@ const MBJT={};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(b){const [k,t]=b.dataset.mb.split('|');clearInterval(MBJT[k]);mbjDo(k,t);return}
  const c=e.target.closest('[data-mbc]');if(!c)return;const [k,a]=c.dataset.mbc.split('|');clearInterval(MBJT[k]);
  if(a==='reset'){delete MBJ[k];mbjRender(k)}
+ if(a==='step'){const s=mbjState(k),st=MBJ_SCN[k].steps[s.i];if(st)mbjDo(k,st[0])}
+ if(a==='back'){const n=Math.max(0,mbjState(k).i-1);delete MBJ[k];const s=mbjState(k);while(s.i<n)MBJ_SCN[k].steps[s.i][2](s),s.i++;mbjRender(k)}
  if(a==='play'){delete MBJ[k];mbjRender(k);MBJT[k]=setInterval(()=>{const s=mbjState(k),st=MBJ_SCN[k].steps[s.i];if(!st){clearInterval(MBJT[k]);return}mbjDo(k,st[0])},1400)}});
 
 const S=[];
@@ -873,7 +961,7 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Entwur
  <p>So sieht eine Warteschlange mit drei Songs im Speicher aus. Das Objektdiagramm hilft beim Zuordnen:</p>
  <div class="fig">${F_SKETTE}</div>`,
  merk:[['Entwurfsdiagramm','Ein Entwurfsdiagramm zeigt Klassen mit ihren Attributen und Methoden, aber noch ohne Datentypen, Parameter und Sichtbarkeit. Es ist der erste Schritt vor dem Implementationsdiagramm.']],
- bluej:{proj:'Noch kein Code',steps:['In K1 und K2 wird nur geplant.','In F1 findet ihr euren Plan als fertiges Projekt wieder (Stufe 1).'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['In K1 und K2 wird nur geplant.','Programmiert wird ab I1. Dann baut ihr euer eigenes Projekt nach eurem Diagramm aus K3 auf.'],code:''},
  ex:[
   {id:'d0',type:'place',title:'Entwurfsdiagramm erstellen',prompt:'Schiebt jedes Attribut und jede Methode in die richtige Klasse und das richtige Fach. Prüft am Ende.',
    boxes:['Player','Song'],
@@ -915,7 +1003,7 @@ S.push({id:'modell-impl',std:'K2 Konzeption · Std. 2–3',phase:'Zyklus 1',titl
  review:{h:2796511849,title:'Checkliste: Habt ihr alles überführt?',wait:'Während ihr auf das Review wartet, dürft ihr schon mit F1 anfangen. Erst K3 braucht die Freigabe.',dod:['Jede Klasse hat einen Konstruktor, der wie die Klasse heißt.','Jedes Attribut hat einen Datentyp und ist private (-).','Attribute, die auf Objekte zeigen (aktuell, erster, nachfolger), sind als Pfeil mit Namen und Multiplizität eingetragen und stehen nicht mehr im Kasten.','Jede Methode ist public (+), Parameter stehen als „pName : Typ“, und es gibt einen Rückgabetyp oder „: void“.','Für Attribute, die eine andere Klasse lesen oder ändern muss, gibt es get- und set-Methoden (z. B. getNachfolger und setNachfolger).','Zu jeder User Story aus K1 gibt es eine passende Methode.'],sol:`<div class="fig">${F_SCHL}</div>
  <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen vom Player auf Songs (erster und aktuell) und eine Referenz von Song zu Song (nachfolger).</p>`},
  merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
- bluej:{proj:'Noch kein Code',steps:['K2 ist Planung: Euer Implementationsdiagramm ist die Vorlage für Stufe 1. Die öffnet ihr in F1.'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['K2 ist Planung. Euer Diagramm wird in K3 auf die Queue umgestellt und ab I1 in BlueJ umgesetzt.'],code:''},
  ex:[]});
 
 S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1',title:'Generische Klassen verstehen',
@@ -976,7 +1064,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
   ['Generische Klasse','Eine generische Klasse hat einen <b>Typparameter</b>, z. B. <code>&lt;ContentType&gt;</code>. Er ist ein Platzhalter für einen Typ, der erst beim Erzeugen festgelegt wird: <code>new Schlange&lt;Song&gt;()</code>. Die Klasse wird nur einmal geschrieben und funktioniert für jeden Inhaltstyp. Ein Knoten übernimmt die Verkettung. Der Inhalt muss nichts über die Schlange wissen und bleibt dadurch in anderen Zusammenhängen <b>wiederverwendbar</b>.'],
   ['Nur Klassen als Typ','Als Inhaltstyp gehen nur Klassen. Statt <code>int</code> nimmst du <code>Integer</code>, statt <code>char</code> nimmst du <code>Character</code>.']
  ],
- bluej:{proj:'Noch kein Code',steps:['In F1 wird verstanden, noch nicht programmiert.','In Ü1 probiert ihr die Grenzen des selbst verketteten Players in BlueJ aus (Stufe 1 und 2). Ab I1 baut ihr euer eigenes Projekt.'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['In F1 wird verstanden, noch nicht programmiert.','In Ü1 übt ihr ohne BlueJ. Ab I1 baut ihr euer eigenes Projekt nach eurem Diagramm aus K3 auf.'],code:''},
  ex:[
   {id:'f1a',type:'mc',title:'Womit ist der Player verbunden?',prompt:'Womit ist der Player im neuen Modell verbunden?',
    options:[['Über <code>- warteschlange</code> mit genau einer Queue.',true,'Richtig. Der Player kennt nur noch die Queue.'],['Über <code>- erster</code> mit dem ersten Song.',false,'So war es vorher. Im neuen Modell gibt es den Pfeil erster nicht mehr.'],['Mit der Queue und zusätzlich direkt mit jedem Song.',false,'Zwischen Player und Song gibt es keinen Pfeil mehr. Die Songs stehen in der Queue.']]},
@@ -1003,23 +1091,22 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
 S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit generischen Klassen und der Queue üben',k:'queue',
  short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
  lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
- html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1, also Wiederverwendbarkeit, Kohäsion, kopierten Code und den Typparameter. Danach geht es um die Queue und zum Schluss um das Hilfsschlangen-Muster.</p>
+ html:`<p class="small">Die ersten Übungen unten üben generische Klassen aus F1, also Wiederverwendbarkeit, Kohäsion, kopierten Code und den Typparameter. Danach geht es um die Queue: wie man sie anlegt und wie man sie durchläuft. BlueJ braucht ihr hier noch nicht, programmiert wird ab I1.</p>
  <p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Ihr braucht die Methoden der <code>Queue&lt;ContentType&gt;</code> aus F1: <code>enqueue</code> stellt hinten an, <code>dequeue</code> entfernt vorne und liefert nichts zurück, <code>front</code> liefert das vordere Objekt, <code>isEmpty</code> prüft, ob die Schlange leer ist.</p>
- <h3>Das Hilfsschlangen-Muster</h3>
+ <h3>Eine Queue anlegen</h3>
+ <p>Der Player bekommt die Warteschlange als Attribut. Im Attribut steht nur der Typ, erzeugt wird die leere Schlange im Konstruktor:</p>
+ <pre><code>${hl('public class Player {\n    private Queue<Song> warteschlange;\n\n    public Player() {\n        warteschlange = new Queue<Song>();\n    }\n}')}</code></pre>
+ <p>Schreibt man im Konstruktor <code>Queue&lt;Song&gt; warteschlange = new Queue&lt;Song&gt;();</code>, entsteht eine neue lokale Variable. Das Attribut bleibt dann <code>null</code>.</p>
+ <h3>Eine Queue durchlaufen: das Hilfsschlangen-Muster</h3>
  <p>Bei einer Queue kommt man nur an den vorderen Song heran. Um alle Songs anzusehen, nimmt man jeden vorne heraus und stellt ihn in eine Hilfsschlange. Am Ende wird die Hilfsschlange zur neuen Warteschlange:</p>
  <pre><code>${hl('Queue<Song> hilfsschlange = new Queue<Song>();\nwhile (!warteschlange.isEmpty()) {\n    Song s = warteschlange.front();\n    System.out.println(s);\n    hilfsschlange.enqueue(s);\n    warteschlange.dequeue();\n}\nwarteschlange = hilfsschlange;')}</code></pre>`,
  merk:[
   ['Hilfsschlange','Um alle Songs anzusehen, ohne sie zu verlieren: vorne lesen, in eine Hilfsschlange stellen, vorne entfernen. Am Ende wird die Hilfsschlange zur neuen Warteschlange.'],
+  ['Queue anlegen','Das Attribut <code>private Queue&lt;Song&gt; warteschlange;</code> legt nur den Typ fest. Die leere Schlange entsteht erst im Konstruktor mit <code>warteschlange = new Queue&lt;Song&gt;();</code>'],
   ['FIFO','Bei einer Schlange (Queue) wird hinten angestellt und vorne entfernt. Was zuerst hineinkommt, kommt zuerst wieder heraus. Du kommst immer nur an das vordere Objekt heran.'],
   ['front und dequeue','<code>front()</code> liest nur, <code>dequeue()</code> entfernt nur. Willst du den vorderen Song haben <i>und</i> entfernen, brauchst du beide: erst <code>front()</code>, dann <code>dequeue()</code>.']
  ],
- bluej:{proj:'Stufe 1 „Selbst verkettet“ und Stufe 2 „Generische Schlange“',steps:[
-
-  'Stufe 1, Aufgabe 1: <code>Podcastfolge</code> um den Nachfolger ergänzen und im Player <code>ersterPodcast</code>, <code>podcastHinzufuegen</code> und <code>naechstePodcastfolge</code> durch Kopieren anlegen. Zählt, wie viele Stellen ihr ändern musstet.',
-  'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 3: <code>doppeltTesten()</code> noch einmal ausführen. Jetzt klappt es. Der Player in Stufe 2 verwaltet Medien in einer <code>Schlange&lt;Medium&gt;</code>, deshalb heißen seine Methoden <code>mediumHinzufuegen</code> und <code>naechstes</code>.',
-  'Zusatz, Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> schreiben.',
-  'Zusatz: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
-  code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
+ bluej:{proj:'Noch kein Code',steps:['In Ü1 wird geübt, noch nicht programmiert.','Ab I1 baut ihr euer eigenes Projekt nach eurem Diagramm aus K3 auf. Dort legt ihr die Queue genauso an und durchlauft sie mit dem Hilfsschlangen-Muster.']},
  ex:[
   {id:'k2',type:'match',title:'Kopieren: Was muss sich ändern?',prompt:'Ihr kopiert <code>songHinzufuegen</code> zu <code>podcastHinzufuegen</code>. Welche Zeilen müsst ihr ändern?',
    choices:['ändern','bleibt gleich'],
@@ -1073,6 +1160,28 @@ S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit gen
    options:[['Das Programm stürzt mit einem Fehler ab.',false,'Nein, laut Dokumentation gibt es keinen Fehler.'],['null',true,'Richtig. Darum vorher mit isEmpty() prüfen, sonst gibt es später beim Zugriff auf null eine NullPointerException.'],['Das zuletzt entfernte Objekt.',false,'Nein, entfernte Objekte sind weg.']]},
   {id:'q5',type:'mc',title:'Passt das?',prompt:'Ein Schüler schreibt: <code>Song s = warteschlange.dequeue();</code> Was passiert?',
    options:[['s ist der vordere Song, und er wird entfernt.',false,'So wäre es praktisch, aber dequeue() liefert nichts zurück.'],['Der Compiler meldet einen Fehler, weil dequeue() nichts zurückgibt (void).',true,'Genau. Richtig ist: erst <code>Song s = warteschlange.front();</code>, dann <code>warteschlange.dequeue();</code>'],['s ist null.',false,'Der Code lässt sich gar nicht erst übersetzen.']]},
+  {id:'qn1',type:'mc',title:'Attribut anlegen',prompt:'Der Player soll eine Warteschlange für Songs bekommen. Welche Zeile ist das richtige Attribut?',
+   options:[['<code>private Queue&lt;Song&gt; warteschlange;</code>',true,'Genau. In spitzen Klammern steht der Inhaltstyp Song.'],['<code>private Queue&lt;ContentType&gt; warteschlange;</code>',false,'ContentType ist nur der Platzhalter in der Klasse Queue. Im Player setzt ihr den echten Typ ein.'],['<code>private Song&lt;Queue&gt; warteschlange;</code>',false,'Verkehrt herum: Die Queue ist der Behälter, Song ist der Inhalt.'],['<code>private Queue warteschlange = Song;</code>',false,'Song ist eine Klasse, kein Objekt. Der Typ gehört in spitze Klammern.']]},
+  {id:'qn2',type:'build',title:'Warteschlange im Konstruktor erzeugen',prompt:'Das Attribut <code>warteschlange</code> ist schon deklariert. Baue die Anweisung, die im Konstruktor die leere Schlange erzeugt.',
+   tokens:['warteschlange','=','new','Queue','<Song>','();','Queue<Song>','<ContentType>','Song'],
+   answers:[['warteschlange','=','new','Queue','<Song>','();']],
+   explain:'Im Konstruktor steht kein Typ vor <code>warteschlange</code>. Sonst entsteht eine neue lokale Variable, und das Attribut bleibt <code>null</code>.'},
+  {id:'qn3',type:'bug',title:'Fehler finden: Attribut bleibt null',prompt:'Beim ersten Aufruf von <code>songHinzufuegen</code> stürzt das Programm mit einer NullPointerException ab. Klicke die fehlerhafte Zeile an.',
+   code:['public class Player {','    private Queue<Song> warteschlange;','','    public Player() {','        Queue<Song> warteschlange = new Queue<Song>();','    }','','    public void songHinzufuegen(Song pSong) {','        warteschlange.enqueue(pSong);','    }','}'],
+   bug:4,explain:'Hier entsteht eine lokale Variable mit demselben Namen. Sie verschwindet am Ende des Konstruktors, das Attribut bleibt <code>null</code>. Richtig: <code>warteschlange = new Queue&lt;Song&gt;();</code>'},
+  {id:'qn4',type:'mc',title:'Frisch erzeugt',prompt:'Direkt nach <code>warteschlange = new Queue&lt;Song&gt;();</code> wird <code>warteschlange.front()</code> aufgerufen. Was kommt heraus?',
+   options:[['<code>null</code>, denn die Schlange ist leer.',true,'Genau. Laut Dokumentation liefert front() bei leerer Schlange null. isEmpty() liefert true.'],['Ein leerer Song ohne Titel.',false,'Die Queue erzeugt keine Songs. Sie verwaltet nur Songs, die ihr hineinstellt.'],['Eine Fehlermeldung des Compilers.',false,'Der Code lässt sich übersetzen. Die Schlange ist nur leer.']]},
+  {id:'qd1',type:'mc',title:'Ohne Hilfsschlange durchlaufen',prompt:'Diese Methode gibt alle Titel aus:<pre><code>while (!warteschlange.isEmpty()) {\n    System.out.println(warteschlange.front().getTitel());\n    warteschlange.dequeue();\n}</code></pre>Wie sieht die Warteschlange danach aus?',
+   options:[['Sie ist leer.',true,'Genau. Jeder Song wurde vorne entfernt und nirgends aufgehoben. Deshalb braucht man die Hilfsschlange.'],['Sie ist unverändert.',false,'dequeue() entfernt den vorderen Song wirklich.'],['Sie ist umgedreht.',false,'Umgedreht wird nur mit einem Stapel. Hier gehen die Songs verloren.']]},
+  {id:'qd2',type:'mc',title:'Warum keine for-Schleife?',prompt:'Ein Schüler will die Warteschlange mit <code>for (int i = 0; i &lt; warteschlange.size(); i++)</code> durchlaufen. Warum geht das nicht?',
+   options:[['Die Queue hat weder size() noch einen Zugriff über einen Index. Man kommt nur an den vorderen Song.',true,'Genau. Deshalb läuft man mit while und isEmpty() durch und nimmt die Songs vorne heraus.'],['for-Schleifen funktionieren nur mit int-Werten.',false,'Die Zählvariable ist ja ein int. Das Problem ist die Queue selbst.'],['Weil die Queue generisch ist.',false,'Auch eine generische Klasse könnte size() haben. Die Abiturklasse Queue hat diese Methode aber nicht.']]},
+  {id:'qd3',type:'order',title:'Songs eines Interpreten ausgeben',prompt:'Die Methode gibt alle Songs eines Interpreten aus und lässt die Warteschlange unverändert. Bringe die Zeilen in die richtige Reihenfolge.',
+   head:'public void songsVonAusgeben(String pInterpret) {',tail:'}',
+   lines:[['Queue<Song> hilfsschlange = new Queue<Song>();',1],['while (!warteschlange.isEmpty()) {',1],['Song s = warteschlange.front();',2],['if (s.getInterpret().equals(pInterpret)) {',2],['System.out.println(s.getTitel());',3],['}',2],['hilfsschlange.enqueue(s);',2],['warteschlange.dequeue();',2],['}',1],['warteschlange = hilfsschlange;',1]],
+   explain:'Jeder Song wird angesehen und in die Hilfsschlange gestellt, auch wenn er nicht passt. Sonst wären die anderen Songs danach weg.'},
+  {id:'qd4',type:'bug',title:'Fehler finden: hört nie auf',prompt:'Diese Methode bleibt in einer Endlosschleife hängen. Klicke die fehlerhafte Zeile an.',
+   code:['public void warteschlangeAusgeben() {','    Queue<Song> hilfsschlange = new Queue<Song>();','    while (!warteschlange.isEmpty()) {','        Song s = warteschlange.front();','        System.out.println(s);','        hilfsschlange.enqueue(s);','        hilfsschlange.dequeue();','    }','    warteschlange = hilfsschlange;','}'],
+   bug:6,explain:'Entfernt wird aus der falschen Schlange. Die Warteschlange wird nie leer. Richtig: <code>warteschlange.dequeue();</code>'},
   {id:'qa9',type:'order',title:'gibAnzahlInWarteschlange',prompt:'Bringe die Zeilen in die richtige Reihenfolge. Benutze das Hilfsschlangen-Muster.',
    head:'public int gibAnzahlInWarteschlange() {',tail:'}',
    lines:[['int anzahl = 0;',1],['Queue<Song> hilfsschlange = new Queue<Song>();',1],['while (!warteschlange.isEmpty()) {',1],['anzahl++;',2],['hilfsschlange.enqueue(warteschlange.front());',2],['warteschlange.dequeue();',2],['}',1],['warteschlange = hilfsschlange;',1],['return anzahl;',1]],
@@ -1807,7 +1916,7 @@ function home(){
  <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (K1 Entwurfsdiagramm aus User Stories, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), A Abschluss. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
  <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist die Checkliste auf der Seite des Moduls. K1 (Entwurfsdiagramm) prüft sich selbst über die Bausteinübung und hat kein Review. Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
  <li>In E1 beobachten die Schülerinnen und Schüler den fertigen Player und ordnen Warteschlange, Stapel und Liste ihrem Zweck zu, bevor geplant wird. Der Player lässt sich auf jeder Seite über „♪ Player“ neben den Übungen öffnen.</li>
- <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 zu Ü1; ab I1 arbeiten die Gruppen in einem eigenen Projekt, das sie aus dem K3-Diagramm anlegen; Stufe 3, 4 und 5 sind Ersatzstände für I1, I2 und I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
+ <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 sind optionales Zusatzmaterial zu F1/Ü1, Ü1 selbst kommt ohne BlueJ aus; ab I1 arbeiten die Gruppen in einem eigenen Projekt, das sie aus dem K3-Diagramm anlegen; Stufe 3, 4 und 5 sind Ersatzstände für I1, I2 und I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
  <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in I1 (Queue), I2 (Stack) und I3 (List) über Edit → Add Class from File (deutsch: Bearbeiten → Klasse aus Datei hinzufügen) ins eigene Projekt eingebunden. Der Mini-BlueJ in I1 bis I3 zeigt die Klicks. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
  <li>Notation der Implementationsdiagramme wie im Lehrwerk: Attribut als Pfeil mit Name und Multiplizität, generische Klasse als „Queue“ mit gestricheltem Kasten „ContentType : Song“ und ohne Pfeil zum Inhaltstyp, Methoden in der Form „name(p : Typ) : Rückgabetyp“.</li>
  <li>Musterlösungen stehen nicht vollständig in der App. Die Schülerinnen und Schüler erarbeiten sie über Reihenfolge-, Baustein- und Fehlerübungen.</li>
@@ -1863,20 +1972,23 @@ const GER={
 const DOCEX={'queue-app':'/**\n * Der Song pSong wird hinten an die Warteschlange angehängt.\n * Falls pSong gleich null ist, bleibt die Warteschlange unverändert.\n *\n * @param pSong der Song, der später laufen soll\n */',
  'verlauf':'/**\n * Der oberste Song des Verlaufs wird wieder zum aktuellen Song und vom\n * Verlauf entfernt. Der bisher aktuelle Song kommt vorne in die Warteschlange.\n * Falls der Verlauf leer ist, bleibt alles unverändert.\n *\n * @return der neue aktuelle Song\n */',
  'playlist-impl':'/**\n * Alle Songs von pInterpret werden aus der Playlist gelöscht.\n * Falls kein Song von pInterpret enthalten ist, bleibt die Playlist unverändert.\n *\n * @param pInterpret der Interpret, dessen Songs entfernt werden\n */'};
- return `<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Ihr arbeitet in eurem eigenen BlueJ-Projekt SoundQ, in vier Schritten:</p>
+ return `<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Ihr arbeitet in eurem eigenen BlueJ-Projekt SoundQ, in fünf Schritten:</p>
  <ol><li><b>${GER[id][0]}</b> ${GER[id][1]}</li>
  <li><b>Testfälle festlegen, bevor ihr programmiert.</b> Übertragt die Tabelle unten und ergänzt mindestens zwei eigene Testfälle.</li>
  <li><b>Programmieren und dokumentieren.</b> Füllt die Methoden (Kasten „Im BlueJ-Projekt SoundQ“) und schreibt über jede Methode einen Kommentar im Stil der Abiturklassen.</li>
- <li><b>Testen und Code-Review.</b> Prüft jeden Testfall in BlueJ und hakt ihn ab. Danach prüft eine andere Gruppe euren Code mit der Checkliste.</li></ol></div>
+ <li><b>Testen.</b> Prüft jeden Testfall in BlueJ und hakt ihn ab.</li>
+ <li><b>Code-Review.</b> Eine andere Gruppe prüft euren Code mit der Checkliste.</li></ol></div>
  <details class="niv" open><summary><b>1 · Gerüst</b> · erst die Klassen aus dem Diagramm, dann die Abiturklasse</summary>
  <p>${GER[id][2]}</p>${mbjHTML(GER[id][3])}${GER[id][4]}</details>
  <details class="niv"><summary><b>2 · Testfälle</b> · vorher aufschreiben, nachher in BlueJ prüfen</summary>
  <table><thead><tr><th>Aufruf</th><th>Erwartetes Ergebnis</th><th>✓</th></tr></thead><tbody>${TESTS[id].map(([a,b])=>`<tr><td><code>${a}</code></td><td>${b}</td><td></td></tr>`).join('')}<tr><td><i>eigener Testfall</i></td><td></td><td></td></tr><tr><td><i>eigener Testfall</i></td><td></td><td></td></tr></tbody></table>
- <p class="small">So testet ihr in BlueJ: Rechtsklick auf die Klasse, Objekt erzeugen, dann auf dem Objekt beispielLaden() und die Methoden aufrufen. Mit „Inspizieren“ seht ihr die Attribute.</p></details>
+ <p class="small">Wie ihr einen Testfall in BlueJ prüft, zeigt der Mini-BlueJ in Schritt 4.</p></details>
  <details class="niv"><summary><b>3 · Dokumentieren</b> · wie bei den Abiturklassen</summary>
  <ul><li><b>1. Satz:</b> Was passiert (Auftrag) oder was wird geliefert (Anfrage)?</li><li><b>2. Satz:</b> Was passiert im Sonderfall, zum Beispiel bei leerer Schlange oder null?</li><li><b>@param</b> für jeden Parameter, <b>@return</b> für den Rückgabewert.</li></ul>
  <p>Vorbild ist die Dokumentation von Queue, Stack und List (in BlueJ: Klasse öffnen, oben rechts „Dokumentation“). Beispiel:</p><pre><code>${hl(DOCEX[id])}</code></pre></details>
- <details class="niv"><summary><b>4 · Code-Review</b> · 5 Minuten mit einer anderen Gruppe</summary>
+ <details class="niv"><summary><b>4 · Testen</b> · jeden Testfall in BlueJ prüfen und abhaken</summary>
+ <p>Ihr prüft eure Testfälle direkt in BlueJ: Objekt erzeugen, Methode aufrufen, Ergebnis mit der Tabelle vergleichen. Der Mini-BlueJ zeigt die Klicks an Testfällen aus der Tabelle. Klickt selbst, geht mit „Nächster Schritt“ weiter oder lasst es euch vorführen.</p>${mbjHTML({'queue-app':'tq','verlauf':'tv','playlist-impl':'tp'}[id])}</details>
+ <details class="niv"><summary><b>5 · Code-Review</b> · 5 Minuten mit einer anderen Gruppe</summary>
  <p>Tauscht eure Projekte. Die andere Gruppe prüft:</p>
  <ul class="rvl"><li>Alle Testfälle sind geprüft und erfüllt.</li><li>Jede eigene Methode hat einen Kommentar wie oben.</li><li>Namen, Parameter und Rückgabetypen passen zu eurem Diagramm aus der Konzeption.</li><li>Sonderfälle (leer, null) sind behandelt.</li><li>Ihr könnt jede Zeile erklären.</li></ul>
  <p>Notiert einen Punkt, der gut ist, und einen, der besser werden kann.</p></details>`;
