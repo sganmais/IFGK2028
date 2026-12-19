@@ -147,7 +147,10 @@ th{font-family:Sora,sans-serif;font-size:14px}
 .match .mi.r{outline:2px solid var(--ok)}
 .match .mi.w{outline:2px solid var(--bad)}
 .fig{background:var(--panel);border-radius:12px;padding:10px;margin:0 0 12px;overflow-x:auto}
-.fig svg{display:block;width:100%;height:auto;min-width:560px;color:var(--ink)}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig{cursor:zoom-in;position:relative}
+@media(max-width:700px){.fig::after{content:'Tippen zum Vergrößern';display:block;text-align:right;font-size:12px;opacity:.7;margin-top:4px}}
+.figzoom{position:fixed;inset:0;z-index:300;background:var(--bg);overflow:auto;padding:52px 12px 20px}.figzoom svg{display:block;width:auto;height:auto;min-width:1000px;color:var(--ink)}.figzoom .fzx{position:fixed;top:10px;right:12px;z-index:301}.figzoom .fzh{position:fixed;top:16px;left:14px;font-size:13px;opacity:.75}
 details{margin:8px 0}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin:30px 0 50px;flex-wrap:wrap}
@@ -599,13 +602,17 @@ const F_COPY=svgWrap('0 0 800 280',
  T('podcastHinzufuegen, hoerbuchHinzufuegen, … nur mit anderen Typnamen',382,265,'text-anchor="middle" fill="var(--hi)" font-weight="700"'),
  'Kopierter Code: Der Player kennt den ersten Song, die erste Podcastfolge und das erste Hörbuch. Song, Podcastfolge und Hoerbuch brauchen jeweils ein eigenes Attribut nachfolger. Im Player stehen die Methoden mehrfach mit anderen Typnamen.');
 
-const F_GEN=svgWrap('0 0 990 230',
- box(10,30,350,'Schlange',[],['+ istLeer() : boolean','+ hintenAnstellen(pInhalt : ContentType) : void','+ vorneEntfernen() : void','+ gibVorderen() : ContentType'],{tmpl:'ContentType'})+
- box(480,30,420,'Knoten',['- inhalt : ContentType'],['+ Knoten(pInhalt : ContentType)','+ getInhalt() : ContentType','+ getNachfolger() : Knoten<ContentType>','+ setNachfolger(pNachfolger : Knoten<ContentType>) : void'],{tmpl:'ContentType'})+
- arrow('360,70 480,70',[['- erster',368,62],['0..1',442,88]])+
- arrow('360,115 480,115',[['- letzter',368,107],['0..1',442,133]])+
- arrow('760,159 760,200 600,200 600,159',[['- nachfolger',768,196],['0..1',606,180]]),
- 'Implementationsdiagramm der generischen Schlange: Schlange und Knoten mit dem Typparameter ContentType, gezeichnet als gestrichelter Kasten an der Klasse.');
+const F_GEN=svgWrap('0 0 1110 425',
+ box(10,10,400,'Player',[],['+ Player()','+ songHinzufuegen(pSong : Song) : void','+ naechsterSong() : Song','+ gibVorderenSong() : Song','+ warteschlangeLeer() : boolean'])+
+ box(640,40,190,'Song',['- titel : String','- interpret : String','- dauer : int'],[])+
+ box(10,250,370,'Schlange',[],['+ istLeer() : boolean','+ hintenAnstellen(pInhalt : ContentType) : void','+ vorneEntfernen() : void','+ gibVorderen() : ContentType'],{tmpl:'ContentType : Song'})+
+ box(570,250,420,'Knoten',['- inhalt : ContentType'],['+ Knoten(pInhalt : ContentType)','+ getInhalt() : ContentType','+ getNachfolger() : Knoten<ContentType>','+ setNachfolger(pNachfolger : Knoten<ContentType>) : void'],{tmpl:'ContentType : Song'})+
+ arrow('410,80 640,80',[['- aktuell',418,72],['0..1',604,98]])+
+ arrow('180,143 180,250',[['- warteschlange',188,190],['1',188,242]])+
+ arrow('380,295 570,295',[['- erster',388,287],['0..1',532,313]])+
+ arrow('380,340 570,340',[['- letzter',388,332],['0..1',532,358]])+
+ arrow('920,379 920,405 720,405 720,379',[['- nachfolger',760,420],['0..1',726,398]]),
+ 'Implementationsdiagramm mit generischer Schlange: Der Player kennt über warteschlange genau eine Schlange mit ContentType Song und über aktuell höchstens einen Song. Die Schlange kennt den ersten und den letzten Knoten. Jeder Knoten verpackt einen Inhalt und kennt seinen Nachfolger. Song kennt keinen Nachfolger mehr.');
 
 const F_BIND=svgWrap('0 0 960 250',
  box(380,24,140,'Schlange',[],[],{tmpl:'ContentType'})+T('einmal geschrieben',450,96,'text-anchor="middle" font-style="italic" font-size="11"')+
@@ -754,7 +761,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
  <h3>Drei Probleme</h3>
  <div class="cmp2"><div><b>1. Song ist schlecht wiederverwendbar</b><p>Das Attribut <code>nachfolger</code> gehört eigentlich zur Schlange, nicht zum Song. In anderen Zusammenhängen ist es überflüssig: in der Mediathek mit allen Songs, in einer Suchergebnisliste oder in einem Array. Wer Song dort benutzen will, schleppt ein Attribut mit, das keinen Sinn ergibt. Dasselbe gilt für Podcastfolge und Hörbuch.</p></div><div><b>2. Geringe Kohäsion</b><p>Eine Klasse sollte sich um <b>eine</b> Aufgabe kümmern. Song speichert aber nicht nur Titel, Interpret und Dauer, sondern über <code>nachfolger</code> auch seinen Platz in der Schlange. Auch der Player hat zwei Aufgaben: Er spielt ab und verwaltet die Verkettung. Folge: Derselbe Song kann nicht zweimal in der Warteschlange stehen, denn er hat nur einen Nachfolger. Reiht ihr Bahnsteig 7, Kassettenrekorder und noch einmal Bahnsteig 7 ein, zeigt Kassettenrekorder wieder auf Bahnsteig 7. Die Warteschlange wird nie mehr leer.</p></div><div><b>3. Kopierter Code</b><p>Für jeden Inhaltstyp braucht der Player ein eigenes Attribut und eigene, fast gleiche Methoden. Findet ihr einen Fehler, steckt er in jeder Kopie und muss überall einzeln korrigiert werden.</p></div></div>
  <h3>Die Lösung: eine generische Schlange</h3>
- <p>Die Verkettung kommt aus dem Player heraus in eine eigene Klasse <code>Schlange</code>. Sie wird nur einmal geschrieben. Ein <b>Knoten</b> verpackt den Inhalt und kennt den nächsten Knoten. Song und Podcastfolge müssen also keinen Nachfolger mehr kennen und kümmern sich nur noch um ihre eigenen Daten. Deshalb lassen sie sich auch in der Mediathek oder in einer Suche ohne Ballast verwenden. Statt eines festen Typs wie Song steht in der Schlange ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse:</p>
+ <p>Die Verkettung kommt aus dem Player heraus in eine eigene Klasse <code>Schlange</code>. Sie wird nur einmal geschrieben. Ein <b>Knoten</b> verpackt den Inhalt und kennt den nächsten Knoten. Song und Podcastfolge müssen also keinen Nachfolger mehr kennen und kümmern sich nur noch um ihre eigenen Daten. Deshalb lassen sie sich auch in der Mediathek oder in einer Suche ohne Ballast verwenden. Statt eines festen Typs wie Song steht in der Schlange ein Platzhalter, der <b>Typparameter</b> <code>ContentType</code>. Im Implementationsdiagramm steht er in einem gestrichelten Kasten an der Klasse. Hier ist schon eingesetzt, dass der Player in seiner Schlange Songs speichert: <code>ContentType : Song</code>. Song selbst kennt keinen Nachfolger mehr.</p>
  <div class="fig">${F_GEN}</div>
  <p>Erst beim Erzeugen legt ihr fest, wofür der Platzhalter steht. Im Diagramm schreibt man dann zum Beispiel <code>ContentType : Song</code> in den gestrichelten Kasten:</p>
  <div class="fig">${F_BIND}</div>
@@ -1820,6 +1827,8 @@ document.addEventListener('dragleave',ev=>{const z=ev.target.closest&&ev.target.
 document.addEventListener('drop',ev=>{const z=ev.target.closest&&ev.target.closest('[data-dropid]');if(!z||!DRAG)return;ev.preventDefault();const e=ALL[DRAG[0]],s=st(e);s.sel=DRAG[1];DRAG=null;z.click()});
 document.addEventListener('keydown',ev=>{const z=ev.target.closest&&ev.target.closest('.pslot');if(z&&ev.target===z&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();z.click()}});
 /* Editor K2 */
+document.addEventListener('click',ev=>{const t=ev.target;if(t.closest('.figzoom .fzx')){document.querySelector('.figzoom')?.remove();return}const f=t.closest('.fig');if(!f||f.closest('.figzoom')||t.closest('button,a,input,select'))return;const svg=f.querySelector('svg');if(!svg)return;const z=document.createElement('div');z.className='figzoom';z.setAttribute('role','dialog');z.setAttribute('aria-label','Diagramm vergrößert');z.innerHTML=`<span class="fzh">Zum Verschieben wischen</span><button class="fzx pri" aria-label="Schließen">✕ Schließen</button>${svg.outerHTML}`;document.body.appendChild(z);z.querySelector('.fzx').focus()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.querySelector('.figzoom')?.remove()});
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ed)return;const [e,c,i,k]=t.dataset.ed.split('|');const D=edGet(e);if(c==='_gen')D.gen[i]=t.value;else (c==='_rel'?D.rel:D.cls[c])[+i][k]=t.value;edSave(e)});
 addEventListener('hashchange',()=>render(false));
 render(false);
