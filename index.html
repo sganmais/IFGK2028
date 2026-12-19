@@ -810,6 +810,39 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
   'Stufe 2: <code>Knoten&lt;ContentType&gt;</code> ist fertig. Aufgabe 1: In <code>Schlange&lt;ContentType&gt;</code> die Methoden <code>hintenAnstellen</code> und <code>gibVorderen</code> ergänzen. Aufgabe 2: Im Player <code>gesamtspielzeit()</code> mit <code>Schlange&lt;Medium&gt;</code> und <code>interpretAnzeigen()</code> mit <code>Schlange&lt;Song&gt;</code> ohne Casts schreiben.',
   'Stufe 2, Aufgabe 3: In <code>typpruefungTesten()</code> eine Podcastfolge in eine <code>Schlange&lt;Song&gt;</code> stellen. Was meldet der Compiler?'],
   code:'public class Schlange<ContentType> {\n    private Knoten<ContentType> erster;\n    private Knoten<ContentType> letzter;\n\n    public void hintenAnstellen(ContentType pInhalt) { /* Aufgabe */ }\n    public ContentType gibVorderen() { /* Aufgabe */ }\n}'},
+ ex:[]});
+
+S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit generischen Klassen und der Queue üben',k:'queue',
+ short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
+ lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
+ html:`<p class="small">Die ersten Übungen unten wiederholen generische Klassen aus F1. Danach geht es um die Queue.</p>
+ <p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
+ <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
+ <tr><td><code>Queue()</code></td><td>erzeugt eine leere Schlange</td></tr>
+ <tr><td><code>isEmpty(): boolean</code></td><td>liefert true, wenn die Schlange leer ist</td></tr>
+ <tr><td><code>enqueue(pContent)</code></td><td>stellt pContent hinten an (bei null passiert nichts)</td></tr>
+ <tr><td><code>dequeue()</code></td><td>entfernt das vordere Objekt, <b>liefert aber nichts zurück</b> (bei leerer Schlange passiert nichts)</td></tr>
+ <tr><td><code>front(): ContentType</code></td><td>liefert das vordere Objekt, ohne es zu entfernen (bei leerer Schlange: null)</td></tr>
+ </tbody></table>
+ <h3>Die Abiturklassen in BlueJ einbinden</h3>
+ <ol>
+ <li>Öffne das Projekt <b>SoundQ_Stufe3_Warteschlange</b>. Es lässt sich noch nicht übersetzen, weil die Klasse Queue fehlt. Das ist Absicht.</li>
+ <li>Wähle im Menü <b>Bearbeiten → Klasse aus Datei hinzufügen …</b>, geh in den Ordner <b>Abiturklassen</b> (er liegt neben den SoundQ-Projekten) und wähle <code>Queue.java</code>. BlueJ kopiert die Datei in deinen Projektordner, und Queue erscheint als neues Kästchen im Klassendiagramm.</li>
+ <li>Klicke auf <b>Übersetzen</b>. Die Klasse ist dann nicht mehr schraffiert.</li>
+ <li>Rechtsklick auf Queue → Öffnen (oder Doppelklick) öffnet den Editor. Stell oben rechts von „Quelltext“ auf „Dokumentation“ um (in älteren BlueJ-Versionen „Implementation“ und „Interface“). Dann siehst du die Schnittstellendokumentation. Den Quelltext musst du nicht verstehen.</li>
+ </ol>
+ <p>Stack (Stufe 4) und List (Stufe 5) fügst du später genauso hinzu.</p>
+ <p><b>So nutzt du Queue in deinem Code:</b> Ein <code>import</code> brauchst du nicht, weil Queue jetzt im selben Projekt liegt. Du schreibst einfach:</p>
+ <pre><code>${hl('private Queue<Song> warteschlange;          // Attribut\nwarteschlange = new Queue<Song>();          // im Konstruktor')}</code></pre>
+ <p><b>Achtung:</b> Java hat eigene Klassen namens <code>List</code> und <code>Stack</code>. Steht oben in deiner Klasse <code>import java.util.List;</code> oder <code>import java.util.Stack;</code>, nimmt Java diese statt der Abiturklasse, und es gibt seltsame Fehler. Lösch solche Zeilen.</p>`,
+ merk:[
+  ['FIFO','Bei einer Schlange (Queue) wird hinten angestellt und vorne entfernt. Was zuerst hineinkommt, kommt zuerst wieder heraus. Du kommst immer nur an das vordere Objekt heran.'],
+  ['front und dequeue','<code>front()</code> liest nur, <code>dequeue()</code> entfernt nur. Willst du den vorderen Song haben <i>und</i> entfernen, brauchst du beide: erst <code>front()</code>, dann <code>dequeue()</code>.']
+ ],
+ bluej:{proj:'Stufe 3 „Warteschlange“',steps:[
+  'Schritt 0: <code>Queue.java</code> aus dem Ordner Abiturklassen einbinden (Anleitung links) und übersetzen.',
+  'Die Dokumentation von Queue lesen und Queue im Direkteingabe-Fenster (Codepad) ausprobieren. In I1 programmiert ihr damit im <code>Player</code>.'],
+  code:'Queue<Song> q = new Queue<Song>();\nq.enqueue(new Song("Neonlicht", "Die Kassetten", 215));\nq.enqueue(new Song("Otto", "Rentner Rockband", 182));\nq.front().getTitel()   // liefert "Neonlicht"'},
  ex:[
   {id:'k2',type:'match',title:'Kopieren: Was muss sich ändern?',prompt:'Ihr kopiert SongSchlange zu PodcastSchlange. Welche Zeilen müsst ihr ändern?',
    choices:['ändern','bleibt gleich'],
@@ -862,40 +895,7 @@ S.push({id:'generik',wide:true,std:'F1 Fachwissen · Std. 3–4',phase:'Zyklus 1
    ]},
   {id:'g8',type:'match',title:'Eure Schlange und die Abiturklasse',prompt:'Welche Methode der Abiturklasse <code>Queue</code> macht dasselbe wie eure Methode?',
    choices:['enqueue','dequeue','front','isEmpty'],
-   items:[['<code>hintenAnstellen(p)</code>',0,'enqueue stellt hinten an.'],['<code>vorneEntfernen()</code>',1,'dequeue entfernt vorne.'],['<code>gibVorderen()</code>',2,'front liefert den vorderen Inhalt.'],['<code>istLeer()</code>',3,'isEmpty prüft, ob die Schlange leer ist.']]}
- ]});
-
-S.push({id:'queue',std:'Ü1 Übung · Std. 4–5',phase:'Phase B',title:'Mit der Klasse Queue üben',k:'queue',
- short:'Fachbegriff: Schlange (Queue). Wer zuerst kommt, läuft zuerst',
- lead:'Du tippst bei einem Song auf „Als Nächstes abspielen“. Der Song stellt sich hinten an. Abgespielt wird immer der Song, der vorne steht.',
- html:`<p>Wer zuerst kommt, wird zuerst abgespielt. Das heißt <b>FIFO</b>: First In, First Out. Die Abiturklasse dafür ist <code>Queue&lt;ContentType&gt;</code>.</p>
- <table><thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead><tbody>
- <tr><td><code>Queue()</code></td><td>erzeugt eine leere Schlange</td></tr>
- <tr><td><code>isEmpty(): boolean</code></td><td>liefert true, wenn die Schlange leer ist</td></tr>
- <tr><td><code>enqueue(pContent)</code></td><td>stellt pContent hinten an (bei null passiert nichts)</td></tr>
- <tr><td><code>dequeue()</code></td><td>entfernt das vordere Objekt, <b>liefert aber nichts zurück</b> (bei leerer Schlange passiert nichts)</td></tr>
- <tr><td><code>front(): ContentType</code></td><td>liefert das vordere Objekt, ohne es zu entfernen (bei leerer Schlange: null)</td></tr>
- </tbody></table>
- <h3>Die Abiturklassen in BlueJ einbinden</h3>
- <ol>
- <li>Öffne das Projekt <b>SoundQ_Stufe3_Warteschlange</b>. Es lässt sich noch nicht übersetzen, weil die Klasse Queue fehlt. Das ist Absicht.</li>
- <li>Wähle im Menü <b>Bearbeiten → Klasse aus Datei hinzufügen …</b>, geh in den Ordner <b>Abiturklassen</b> (er liegt neben den SoundQ-Projekten) und wähle <code>Queue.java</code>. BlueJ kopiert die Datei in deinen Projektordner, und Queue erscheint als neues Kästchen im Klassendiagramm.</li>
- <li>Klicke auf <b>Übersetzen</b>. Die Klasse ist dann nicht mehr schraffiert.</li>
- <li>Rechtsklick auf Queue → Öffnen (oder Doppelklick) öffnet den Editor. Stell oben rechts von „Quelltext“ auf „Dokumentation“ um (in älteren BlueJ-Versionen „Implementation“ und „Interface“). Dann siehst du die Schnittstellendokumentation. Den Quelltext musst du nicht verstehen.</li>
- </ol>
- <p>Stack (Stufe 4) und List (Stufe 5) fügst du später genauso hinzu.</p>
- <p><b>So nutzt du Queue in deinem Code:</b> Ein <code>import</code> brauchst du nicht, weil Queue jetzt im selben Projekt liegt. Du schreibst einfach:</p>
- <pre><code>${hl('private Queue<Song> warteschlange;          // Attribut\nwarteschlange = new Queue<Song>();          // im Konstruktor')}</code></pre>
- <p><b>Achtung:</b> Java hat eigene Klassen namens <code>List</code> und <code>Stack</code>. Steht oben in deiner Klasse <code>import java.util.List;</code> oder <code>import java.util.Stack;</code>, nimmt Java diese statt der Abiturklasse, und es gibt seltsame Fehler. Lösch solche Zeilen.</p>`,
- merk:[
-  ['FIFO','Bei einer Schlange (Queue) wird hinten angestellt und vorne entfernt. Was zuerst hineinkommt, kommt zuerst wieder heraus. Du kommst immer nur an das vordere Objekt heran.'],
-  ['front und dequeue','<code>front()</code> liest nur, <code>dequeue()</code> entfernt nur. Willst du den vorderen Song haben <i>und</i> entfernen, brauchst du beide: erst <code>front()</code>, dann <code>dequeue()</code>.']
- ],
- bluej:{proj:'Stufe 3 „Warteschlange“',steps:[
-  'Schritt 0: <code>Queue.java</code> aus dem Ordner Abiturklassen einbinden (Anleitung links) und übersetzen.',
-  'Die Dokumentation von Queue lesen und Queue im Direkteingabe-Fenster (Codepad) ausprobieren. In I1 programmiert ihr damit im <code>Player</code>.'],
-  code:'Queue<Song> q = new Queue<Song>();\nq.enqueue(new Song("Neonlicht", "Die Kassetten", 215));\nq.enqueue(new Song("Otto", "Rentner Rockband", 182));\nq.front().getTitel()   // liefert "Neonlicht"'},
- ex:[
+   items:[['<code>hintenAnstellen(p)</code>',0,'enqueue stellt hinten an.'],['<code>vorneEntfernen()</code>',1,'dequeue entfernt vorne.'],['<code>gibVorderen()</code>',2,'front liefert den vorderen Inhalt.'],['<code>istLeer()</code>',3,'isEmpty prüft, ob die Schlange leer ist.']]},
   {id:'q1',type:'predict',kind:'queue',title:'Zustand vorhersagen 1',prompt:'Die Schlange <code>warteschlange</code> ist am Anfang leer. Wie sieht sie nach diesen Aufrufen aus?',init:{items:[],cur:-1},ops:['enqueue neonlicht','enqueue otto','enqueue morgenrot','dequeue','enqueue bahnsteig']},
   {id:'q2',type:'predict',kind:'queue',title:'Zustand vorhersagen 2',prompt:'Achtung, hier wird auch eine leere Schlange bearbeitet.',init:{items:[],cur:-1},ops:['enqueue neonlicht','dequeue','dequeue','enqueue otto','enqueue rekorder','dequeue','enqueue relief','enqueue neonlicht']},
   {id:'q3',type:'mc',title:'Was liefert front()?',prompt:'<code>warteschlange</code> ist leer. Dann: <code>enqueue(neonlicht); enqueue(otto); dequeue();</code><br>Was liefert jetzt <code>warteschlange.front()</code>?',
@@ -995,7 +995,7 @@ S.push({id:'queue-app',std:'I1 Implementation · Std. 6–7',phase:'Phase B',tit
   {id:'qa7',type:'input',title:'Ergebnis berechnen',prompt:'Nach <code>beispielLaden()</code> stehen in <code>warteschlange</code> Neonlicht (215 s), Otto (182 s), Morgenrot (247 s) und Bahnsteig 7 (198 s). Was liefert <code>gesamtspielzeit()</code>?',answers:['842'],explain:'215 + 182 + 247 + 198 = 842 Sekunden, also 14:02 Minuten. Danach stehen alle vier Songs wieder in der Schlange.'}
  ]});
 
-S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C',title:'Die Klasse Stack kennenlernen und üben',k:'stack',
+S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klasse Stack kennenlernen',k:'stack',
  short:'Fachbegriff: Stapel (Stack). Der zuletzt gehörte Song liegt oben',
  lead:'Mit „Zurück“ springt SoundQ zum Song, den du gerade vorher gehört hast. Der zuletzt gehörte Song liegt ganz oben.',
  html:`<p>Was zuletzt hineinkommt, kommt zuerst wieder heraus. Das heißt <b>LIFO</b>: Last In, First Out. Die Abiturklasse dafür ist <code>Stack&lt;ContentType&gt;</code>.</p>
@@ -1019,6 +1019,15 @@ S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C
   'Schritt 0: <code>Stack.java</code> aus dem Ordner Abiturklassen einbinden, genau wie Queue (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen).',
   'Die Dokumentation von Stack lesen und Stack im Codepad ausprobieren. In I2 bekommt der <code>Player</code> einen Verlauf.'],
   code:'Stack<Song> st = new Stack<Song>();\nst.push(new Song("Neonlicht", "Die Kassetten", 215));\nst.push(new Song("Otto", "Rentner Rockband", 182));\nst.top().getTitel()   // liefert "Otto"'},
+ ex:[]});
+
+
+S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit der Klasse Stack üben',k:'stack',
+ short:'Stapel vorhersagen und LIFO von FIFO unterscheiden',
+ lead:'Jetzt übt ihr mit dem Stapel aus F2. Sagt vorher, wie der Verlauf nach jedem Schritt aussieht.',
+ html:`<p>Ihr braucht die Methoden aus F2: <code>push</code> legt oben auf, <code>pop</code> entfernt oben und liefert nichts zurück, <code>top</code> liefert das oberste Objekt. Der Player hilft euch beim Vorhersagen.</p>`,
+ merk:[],
+ bluej:{proj:'Stufe 4 „Verlauf“',steps:['Probiert eure Vorhersagen im Codepad mit einem <code>Stack&lt;Song&gt;</code> aus.'],code:''},
  ex:[
   {id:'s1',type:'predict',kind:'stack',title:'Zustand vorhersagen 1',prompt:'Der Stapel <code>verlauf</code> ist am Anfang leer. Wie sieht er danach aus? Baue ihn von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','push otto','push morgenrot','pop','push bahnsteig']},
   {id:'s2',type:'predict',kind:'stack',title:'Zustand vorhersagen 2',prompt:'Baue den Stapel von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','pop','pop','push otto','push rekorder','push relief','pop','push neonlicht']},
@@ -1027,7 +1036,6 @@ S.push({id:'stack',std:'F2 + Ü2 Fachwissen und Übung · Std. 8',phase:'Phase C
   {id:'s4',type:'mc',title:'Leerer Stapel',prompt:'Was passiert bei <code>verlauf.pop()</code>, wenn der Stapel leer ist?',
    options:[['Es passiert nichts.',true,'Richtig, laut Dokumentation bleibt der Stapel einfach leer.'],['Es gibt eine Fehlermeldung.',false,'Nein, es passiert einfach nichts.'],['pop() liefert null.',false,'pop() liefert nie etwas zurück, es ist void.']]}
  ]});
-
 S.push({id:'modell-stack',std:'K4 Konzeption · Std. 9',phase:'Zyklus 2',title:'Verlauf mit dem Stack planen',
  short:'Implementationsdiagramm um einen Stack erweitern',
  lead:'Der Player soll sich merken, welche Songs schon gelaufen sind, damit „Zurück“ funktioniert. Eure Gruppe erweitert dafür das Diagramm aus K2.',
@@ -1120,15 +1128,7 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Kla
   'Schritt 0: <code>List.java</code> aus dem Ordner Abiturklassen einbinden (Bearbeiten → Klasse aus Datei hinzufügen …, dann Übersetzen). List im Codepad ausprobieren.',
   'Die Methoden der Playlist programmiert ihr in I3.'],
   code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public void songHinzufuegen(Song pSong) {\n        songs.append(pSong);\n    }\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n}'},
- ex:[
-  {id:'l1',type:'predict',kind:'list',title:'Zustand vorhersagen 1',prompt:'Die Liste <code>songs</code> ist am Anfang leer. Baue die Liste von links nach rechts. Klicke dann auf „Aktuelles markieren“ und auf den aktuellen Song (oder lass es, wenn es keins gibt).',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toFirst','next']},
-  {id:'l2',type:'predict',kind:'list',title:'Zustand vorhersagen 2',prompt:'Achte auf das Ende der Liste.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toLast','next','setContent bahnsteig']},
-  {id:'l3',type:'predict',kind:'list',title:'Zustand vorhersagen 3',prompt:'Hier wird auch etwas ersetzt.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','toFirst','setContent rekorder','next','next']},
-  {id:'l8',type:'mc',title:'Seltsame Fehlermeldung',prompt:'In Playlist steht ganz oben <code>import java.util.List;</code>. Beim Übersetzen meldet BlueJ bei <code>songs = new List&lt;Song&gt;();</code> einen Fehler. Warum?',
-   options:[['Die Abiturklasse List wurde nicht übersetzt.',false,'Dann käme eine andere Meldung. Das Problem ist der import.'],['Durch den import meint Java seine eigene List und nicht die Abiturklasse. Die Java-List kann man so nicht erzeugen.',true,'Richtig. Lösch die import-Zeile, dann wird die Abiturklasse aus dem Projekt genommen.'],['List darf man nur mit Song benutzen.',false,'Nein, List ist generisch und geht mit jedem Inhaltstyp.']]},
-  {id:'l7',type:'mc',title:'hasAccess()',prompt:'<code>songs.hasAccess()</code> liefert false. Was weißt du sicher?',
-   options:[['Die Liste ist leer.',false,'Nicht unbedingt. Nach einem Durchlauf gibt es kein aktuelles Element, die Songs sind aber noch da.'],['Es gibt kein aktuelles Element. Die Liste kann trotzdem Songs enthalten.',true,'Richtig.'],['getContent() erzeugt einen Fehler.',false,'Nein, getContent() liefert dann null.']]}
- ]});
+ ex:[]});
 
 S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfügen und Löschen üben',k:'list',
  short:'append, insert und remove sicher benutzen',
@@ -1143,6 +1143,13 @@ S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfü
  ],
  bluej:{proj:'Stufe 5 „Playlist“',steps:['List im Codepad ausprobieren: Baut eine kleine Liste mit Strings und probiert insert, append und remove an den Sonderfällen aus der Tabelle.','Die Methoden <code>einfuegenAn</code> und <code>alleLoeschenVon</code> programmiert ihr in I3.'],code:''},
  ex:[
+  {id:'l1',type:'predict',kind:'list',title:'Zustand vorhersagen 1',prompt:'Die Liste <code>songs</code> ist am Anfang leer. Baue die Liste von links nach rechts. Klicke dann auf „Aktuelles markieren“ und auf den aktuellen Song (oder lass es, wenn es keins gibt).',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toFirst','next']},
+  {id:'l2',type:'predict',kind:'list',title:'Zustand vorhersagen 2',prompt:'Achte auf das Ende der Liste.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toLast','next','setContent bahnsteig']},
+  {id:'l3',type:'predict',kind:'list',title:'Zustand vorhersagen 3',prompt:'Hier wird auch etwas ersetzt.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','toFirst','setContent rekorder','next','next']},
+  {id:'l8',type:'mc',title:'Seltsame Fehlermeldung',prompt:'In Playlist steht ganz oben <code>import java.util.List;</code>. Beim Übersetzen meldet BlueJ bei <code>songs = new List&lt;Song&gt;();</code> einen Fehler. Warum?',
+   options:[['Die Abiturklasse List wurde nicht übersetzt.',false,'Dann käme eine andere Meldung. Das Problem ist der import.'],['Durch den import meint Java seine eigene List und nicht die Abiturklasse. Die Java-List kann man so nicht erzeugen.',true,'Richtig. Lösch die import-Zeile, dann wird die Abiturklasse aus dem Projekt genommen.'],['List darf man nur mit Song benutzen.',false,'Nein, List ist generisch und geht mit jedem Inhaltstyp.']]},
+  {id:'l7',type:'mc',title:'hasAccess()',prompt:'<code>songs.hasAccess()</code> liefert false. Was weißt du sicher?',
+   options:[['Die Liste ist leer.',false,'Nicht unbedingt. Nach einem Durchlauf gibt es kein aktuelles Element, die Songs sind aber noch da.'],['Es gibt kein aktuelles Element. Die Liste kann trotzdem Songs enthalten.',true,'Richtig.'],['getContent() erzeugt einen Fehler.',false,'Nein, getContent() liefert dann null.']]},
   {id:'e1',type:'predict',kind:'list',title:'Einfügen vorhersagen',prompt:'Die Liste ist am Anfang leer.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toFirst','next','insert bahnsteig']},
   {id:'e2',type:'predict',kind:'list',title:'Sonderfälle',prompt:'Die Liste ist am Anfang leer. Achte genau auf die Sonderfälle von insert.',init:{items:[],cur:-1},ops:['insert neonlicht','insert otto','append morgenrot','toFirst','remove']},
   {id:'e3',type:'predict',kind:'list',title:'Am Ende löschen',prompt:'In der Liste stehen neonlicht, otto, morgenrot, bahnsteig. Es gibt kein aktuelles Element.',init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},ops:['toLast','remove','insert rekorder']},
@@ -1391,7 +1398,7 @@ function randTask(kind){
 /* ---------- Seiten ---------- */
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const pages=[{id:'start',t:'Abi 2028'},{id:'soundq',t:'SoundQ'},...S.map(s=>({id:s.id,t:s.title.replace('Die Schlange: ','').replace('Der Stapel: ','').replace('Die Liste: ','')})),{id:'training',t:'Training'},{id:'spick',t:'Spickzettel'}];
-const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',planen:'K1 Entwurf','modell-impl':'K2 Implementationsdiagramm',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K3 Umbauen','queue-app':'I1 Programmieren',stack:'F2/Ü2 Stack','modell-stack':'K4 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K5 Planen','playlist-impl':'I3 Programmieren',auswahl:'A Abschluss',training:'Training',spick:'Spickzettel'};
+const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',planen:'K1 Entwurf','modell-impl':'K2 Implementationsdiagramm',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K3 Umbauen','queue-app':'I1 Programmieren',stack:'F2 Stack','stack-ueben':'Ü2 Stack','modell-stack':'K4 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K5 Planen','playlist-impl':'I3 Programmieren',auswahl:'A Abschluss',training:'Training',spick:'Spickzettel'};
 const prog=s=>{const c=counted(s);return [c.filter(e=>done[e.id]).length,c.length]};
 
 
@@ -1617,8 +1624,8 @@ function reviewHTML(s){
 const MT={E:['Erkundung','e'],K:['Konzeption','k'],F:['Fachwissen','f'],Ü:['Übung','u'],I:['Implementierung','i'],A:['Abschluss','a']};
 const MODS=[
  [null,[['erkunden','E1','E','Den Player erkunden','1']]],
- ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['planen','K1','K','Entwurfsdiagramm aus User Stories erstellen','2'],['modell-impl','K2','K','Vom Entwurf zum Implementationsdiagramm','2–3'],['generik','F1','F','Generische Klassen verstehen','3–4'],['queue','Ü1','Ü','Mit der Klasse Queue üben','4–5'],['modell-queue','K3','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
- ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K4','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
+ ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['planen','K1','K','Entwurfsdiagramm aus User Stories erstellen','2'],['modell-impl','K2','K','Vom Entwurf zum Implementationsdiagramm','2–3'],['generik','F1','F','Generische Klassen verstehen','3–4'],['queue','Ü1','Ü','Mit generischen Klassen und der Queue üben','4–5'],['modell-queue','K3','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
+ ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack-ueben','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K4','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
  ['Zyklus 3 · Liste (List) für die Playlist',[['liste','F3','F','Die Klasse List kennenlernen','11'],['einfuegen','Ü3','Ü','Einfügen und Löschen üben','12'],['gesamt','K5','K','Playlist ins Gesamtmodell planen','13'],['playlist-impl','I3','I','Playlist in BlueJ programmieren','14']]],
  [null,[['auswahl','A','A','Für jeden Knopf die passende Datenstruktur wählen','15']]]];
 const mchip=(code,t)=>`<span class="mchip m-${MT[t][1]}">${code} ${MT[t][0]}</span>`;
