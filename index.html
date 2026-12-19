@@ -206,6 +206,10 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .auftrag{border-left:8px solid var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--panel));border-radius:0 14px 14px 0;padding:14px 18px 8px;margin:0 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .auftrag h3{margin:0 0 8px;color:var(--brand);font-size:20px}
 .auftrag ol{margin:0 0 8px;padding-left:22px}.auftrag li{margin:6px 0}
+.niv{border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 0 12px;background:var(--panel)}
+.niv>summary{cursor:pointer;font-size:18px;padding:6px 0;min-height:32px}
+.niv[open]{border-color:var(--brand)}
+.hint{border-top:1px dashed var(--line);padding:6px 0}.hint>summary{cursor:pointer;font-weight:700;min-height:32px;padding-top:4px}
 .dod{border:2px solid var(--q);border-radius:14px;padding:16px;margin:24px 0}
 .dod h3,.rev h3{margin:0 0 8px}
 .dod label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:17px;cursor:pointer}
@@ -517,6 +521,24 @@ const F_SCHL=svgWrap('0 0 850 470',
  arrow('790,396 790,436 610,436 610,396',[['- nachfolger',690,454],['0..1',616,416]]),
  'Implementationsdiagramm mit eigener Schlange: Player kennt genau eine SongSchlange (alsNaechstes) und höchstens einen Song (aktuell). SongSchlange kennt den ersten und den letzten Song. Jeder Song kennt selbst höchstens einen Nachfolger.');
 
+const F_NIV1=svgWrap('0 0 850 470',
+ box(10,10,300,'Player',[],['+ Player()','+ songHinzufuegen(pSong : ____) : void','+ naechsterSong() : ____'])+
+ box(440,10,330,'SongSchlange',[],['+ SongSchlange()','+ istLeer() : ________','+ hintenAnstellen(______________) : void','+ vorneEntfernen() : void','+ ____________() : Song'])+
+ box(440,250,400,'Song',['- titel : String','- interpret : ______','- dauer : ___'],['+ getInterpret() : String','+ getNachfolger() : ____','+ setNachfolger(_____________________) : void'])+
+ arrow('310,50 440,50',[['- ___________',318,42],['1',426,68]])+
+ arrow('520,143 520,250',[['- erster',528,190],['____',528,242]])+
+ arrow('690,143 690,250',[['- _______',698,190],['0..1',698,242]])+
+ arrow('60,109 60,300 440,300',[['- aktuell',68,200],['____',398,292]])+
+ arrow('790,396 790,436 610,436 610,396',[['- __________',680,454],['0..1',616,416]]),
+ 'Niveau 1: Implementationsdiagramm mit Lücken. Player, SongSchlange und Song sind vorgegeben. Einige Typen, Methodennamen, Pfeilnamen und Multiplizitäten fehlen.');
+
+const F_NIV2=svgWrap('0 0 850 370',
+ box(10,10,300,'Player',['',''],['','',''])+
+ box(440,10,330,'SongSchlange',['',''],['','','','',''])+
+ box(440,190,400,'Song',['','',''],['','',''])+
+ T('Pfeile, Attribute, Methoden und Multiplizitäten tragt ihr selbst ein.',10,362,'font-style="italic"'),
+ 'Niveau 2: drei leere Klassenkästen Player, SongSchlange und Song mit leeren Fächern für Attribute und Methoden.');
+
 const F_SKETTE=svgWrap('0 0 860 100',
  obj(10,30,140,'alsNaechstes','SongSchlange')+
  song(210,37,130,'bahnsteig')+song(430,37,130,'rekorder')+song(650,37,130,'neonlicht')+
@@ -636,17 +658,22 @@ S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Was pas
 S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Den Player planen: „Als Nächstes“ mit eigener Schlange',
  short:'Implementationsdiagramm mit selbst verketteter Schlange',
  lead:'Ihr habt beobachtet, was der Player können muss. Jetzt plant eure Gruppe, wie er aufgebaut ist. Die Warteschlange baut ihr dabei selbst als verkettete Struktur, wie ihr es von eurer verketteten Liste kennt.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Geht in fünf Schritten vor. Die Übungen unten helfen euch bei jedem Schritt.</p>
- <ol>
- <li><b>Klassen finden.</b> Welche Dinge kommen vor? Tipp: der Player, die Songs und die Warteschlange.</li>
- <li><b>Was merkt sich der Player?</b> Den Song, der gerade läuft, und die Warteschlange.</li>
- <li><b>Was merkt sich die Schlange?</b> Wo vorne ist und wo hinten ist, also den ersten und den letzten Song. Jeder Song merkt sich selbst seinen Nachfolger, so wie bei eurer verketteten Liste.</li>
- <li><b>Was kann die Schlange?</b> Denkt an eure Beobachtungen aus E1: hinten anstellen, vorne nachsehen, vorne entfernen und prüfen, ob sie leer ist.</li>
- <li><b>Beziehungen eintragen.</b> Referenzen auf Objekte zeichnet ihr als Pfeil mit Namen und Multiplizität, wie im Lehrbuch.</li>
- </ol></div>
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Zeichnet ein Implementationsdiagramm für den Player mit „Als Nächstes“. Die Warteschlange baut ihr selbst als verkettete Struktur: Jeder Song kennt seinen Nachfolger. <b>Wählt eines der drei Niveaus.</b> Ihr dürft jederzeit auf ein leichteres Niveau wechseln.</p></div>
+ <details class="niv"><summary><b>Niveau 1</b> · Klassen sind vorgegeben, füllt die Lücken</summary>
+ <p>Übertragt das Diagramm auf euer Blatt und füllt alle Lücken (____). Achtet auf Typen, Methodennamen, Pfeilnamen und Multiplizitäten.</p><div class="fig">${F_NIV1}</div></details>
+ <details class="niv"><summary><b>Niveau 2</b> · Leere Klassen, ihr füllt sie selbst</summary>
+ <p>Die drei Klassen sind vorgegeben, aber leer. Tragt Attribute, Methoden, Pfeile mit Namen und Multiplizitäten selbst ein.</p><div class="fig">${F_NIV2}</div>
+ <p class="small">Tipp: Die Schlange braucht vier Methoden: hinten anstellen, vorne nachsehen, vorne entfernen und prüfen, ob sie leer ist.</p></details>
+ <details class="niv"><summary><b>Niveau 3</b> · Ohne Vorgabe, nur mit Hinweisen</summary>
+ <p>Ihr entwerft das Diagramm komplett selbst. Öffnet einen Hinweis erst, wenn ihr nicht weiterkommt.</p>
+ <details class="hint"><summary>Hinweis 1: Klassen finden</summary><p>Welche Dinge kommen vor? Der Player, die Songs und die Warteschlange.</p></details>
+ <details class="hint"><summary>Hinweis 2: Was merkt sich der Player?</summary><p>Den Song, der gerade läuft, und die Warteschlange.</p></details>
+ <details class="hint"><summary>Hinweis 3: Was merkt sich die Schlange?</summary><p>Wo vorne ist und wo hinten ist, also den ersten und den letzten Song. Jeder Song merkt sich selbst seinen Nachfolger, so wie bei eurer verketteten Liste.</p></details>
+ <details class="hint"><summary>Hinweis 4: Was kann die Schlange?</summary><p>Denkt an eure Beobachtungen aus E1: hinten anstellen, vorne nachsehen, vorne entfernen und prüfen, ob sie leer ist.</p></details>
+ <details class="hint"><summary>Hinweis 5: Beziehungen eintragen</summary><p>Referenzen auf Objekte zeichnet ihr als Pfeil mit Namen und Multiplizität, wie im Lehrbuch. Leere Fächer werden trotzdem gezeichnet.</p></details></details>
  <p>So sieht eine Schlange mit drei Songs im Speicher aus. Das Objektdiagramm hilft beim Planen:</p>
  <div class="fig">${F_SKETTE}</div>`,
- review:{h:2796511849,dod:['Song hat titel, interpret und dauer sowie einen Pfeil „- nachfolger“ auf Song mit Multiplizität 0..1.','SongSchlange hat Pfeile „- erster“ und „- letzter“ auf Song, Player hat „- alsNaechstes“ auf SongSchlange und „- aktuell“ auf Song.','Player hat mindestens songHinzufuegen(pSong : Song) : void und naechsterSong() : Song.','Ihr könnt am Diagramm erklären: Anhängen an eine leere und an eine nicht leere Schlange, Entnehmen des letzten Songs.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${F_SCHL}</div>
+ review:{h:2796511849,dod:[],sol:`<div class="fig">${F_SCHL}</div>
  <p class="small">Eure Namen dürfen anders sein. Wichtig ist: zwei Referenzen von der Schlange auf Songs (vorne und hinten) und eine Referenz von Song zu Song (nachfolger).</p>`},
  merk:[['Referenzen als Pfeile','Attribute, die auf Objekte zeigen, zeichnet man als Pfeil mit Namen und Multiplizität, z. B. „- erster“ und „0..1“. Die Fächer für Attribute und Methoden werden trotzdem gezeichnet, auch wenn sie leer sind.']],
  bluej:{proj:'Noch kein Code',steps:['In K1 wird nur geplant, auf Papier oder am Whiteboard.','In F1 findet ihr euren Entwurf als fertiges Projekt wieder (Stufe 1 „Eigene Schlange“).'],code:''},
@@ -1493,7 +1520,7 @@ function home(){
  <details class="teach"><summary>Hinweise für die Lehrkraft</summary>
  <ul>
  <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (K1 Planung mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K2 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K3, I2), Zyklus 3 Liste (F3, Ü3, K4, I3), A Abschluss. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
- <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist die Checkliste „Definition of Done“ auf der Seite des Moduls. Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
+ <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist ab K2 die Checkliste „Definition of Done“ auf der Seite des Moduls. K1 hat keine Checkliste, dort wählen die Gruppen eines von drei Niveaus (Lückendiagramm, leere Klassen, nur Hinweise). Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
  <li>In E1 beobachten die Schülerinnen und Schüler den fertigen Player und ordnen Warteschlange, Stapel und Liste ihrem Zweck zu, bevor geplant wird. Der Player lässt sich auf jeder Seite über „♪ Player“ neben den Übungen öffnen.</li>
  <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 zu F1, Stufe 3 zu I1, Stufe 4 zu I2, Stufe 5 zu I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
  <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in Ü1 (Queue), F2 (Stack) und F3 (List) über Bearbeiten → Klasse aus Datei hinzufügen eingebunden. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
@@ -1510,9 +1537,9 @@ const revHash=c=>{let x=5381;for(const ch of c.trim().toUpperCase()){x=(Math.imu
 const unlocked=s=>!s.review||REV[s.id];
 function reviewHTML(s){
  const r=s.review,d=DODS[s.id]||[],n=r.dod.filter((_,i)=>d[i]).length;
- let h=`<div class="dod"><h3>Definition of Done: Ist euer Diagramm fertig?</h3><p class="cnt">${n} von ${r.dod.length} Punkten abgehakt</p>${r.dod.map((t,i)=>(i===r.dod.length-7?'<h4 style="margin:12px 0 4px">Notation (gilt für jedes Review)</h4>':'')+`<label><input type="checkbox" data-a="dod" data-id="${s.id}" data-v="${i}" ${d[i]?'checked':''}> <span>${t}</span></label>`).join('')}</div>`;
+ let h=!r.dod.length?'':`<div class="dod"><h3>Definition of Done: Ist euer Diagramm fertig?</h3><p class="cnt">${n} von ${r.dod.length} Punkten abgehakt</p>${r.dod.map((t,i)=>(i===r.dod.length-7?'<h4 style="margin:12px 0 4px">Notation (gilt für jedes Review)</h4>':'')+`<label><input type="checkbox" data-a="dod" data-id="${s.id}" data-v="${i}" ${d[i]?'checked':''}> <span>${t}</span></label>`).join('')}</div>`;
  if(REV[s.id]) h+=`<div class="rev"><h3>Sprint Review geschafft ✓</h3><p class="ok">Eure Lehrkraft hat euren Plan abgenommen. Ihr dürft weiter zum nächsten Modul.</p><details class="teach" open><summary>Musterlösung zum Vergleich</summary>${r.sol}</details></div>`;
- else h+=`<div class="rev"><h3>Sprint Review bei eurer Lehrkraft</h3><p>Wenn alle Punkte abgehakt sind, meldet ihr am Board „Review bereit“. Eure Lehrkraft prüft euer Diagramm mit dieser Checkliste. Jedes Gruppenmitglied muss einen Punkt erklären können, die Lehrkraft wählt aus. Ergebnis ist „abgenommen“ oder „Nacharbeit“. Erst nach der Abnahme geht eure Gruppe weiter. Dann bekommt ihr einen Freigabecode. Er schaltet die Musterlösung und die Vergleichsübungen frei.</p>
+ else h+=`<div class="rev"><h3>Sprint Review bei eurer Lehrkraft</h3><p>${r.dod.length?'Wenn alle Punkte abgehakt sind':'Wenn euer Diagramm fertig ist'}, meldet ihr am Board „Review bereit“. Eure Lehrkraft prüft euer Diagramm${r.dod.length?' mit dieser Checkliste':''}. Jedes Gruppenmitglied muss einen Punkt erklären können, die Lehrkraft wählt aus. Ergebnis ist „abgenommen“ oder „Nacharbeit“. Erst nach der Abnahme geht eure Gruppe weiter. Dann bekommt ihr einen Freigabecode. Er schaltet die Musterlösung und die Vergleichsübungen frei.</p>
  <form data-rev="${s.id}"><input name="code" autocomplete="off" aria-label="Freigabecode" placeholder="Freigabecode"><button class="pri" type="submit">Freischalten</button></form><p class="small" id="revmsg-${s.id}" role="status"></p></div>`;
  return h;
 }
