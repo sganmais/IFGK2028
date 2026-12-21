@@ -956,12 +956,15 @@ S.push({id:'erkunden',std:'E1 Erkunden · Std. 1',phase:'Phase A',title:'Den Pla
    hints:['Als Nächstes: Schlange. Weiter nimmt vorne, „Als Nächstes“ stellt hinten an.','Zurück-Verlauf: Stapel. Weiter legt oben drauf, Zurück nimmt oben weg.','Playlist: Liste. Anfang, Weiter, Löschen, Sofort und Als Nächstes arbeiten an der Markierung.','In den nächsten Stunden bauen wir genau diese drei Teile nacheinander.']}
  ]});
 
-S.push({id:'stories',std:'A1 Agil · Std. 2 · ca. 20–25 Min.',phase:'Zyklus 1',title:'User Stories aus euren Beobachtungen formulieren',
+S.push({id:'stories',std:'A1 Agil · Std. 2 · ca. 45 Min.',phase:'Zyklus 1',title:'User Stories formulieren und mit CRC-Karten verteilen',
  short:'Anforderungen aus Sicht der Nutzer aufschreiben',
  lead:'Bevor ihr plant, legt ihr fest, was der Player können soll. Das schreibt man in agilen Teams als User Stories auf.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3>
  <ol><li><b>Eigene Stories schreiben.</b> Schreibt aus euren Beobachtungen in E1 mindestens drei User Stories nach der Vorlage unten.</li>
- <li><b>Vergleichen.</b> Vergleicht eure Stories mit den sechs vorgegebenen. Welche habt ihr auch gefunden? Was fehlt euch, was fehlt dort?</li></ol></div>
+ <li><b>Vergleichen.</b> Vergleicht eure Stories mit den sechs vorgegebenen. Welche habt ihr auch gefunden? Was fehlt euch, was fehlt dort?</li>
+ <li><b>CRC-Karten anlegen.</b> Verteilt die Verantwortungen aus den Stories auf die Karten Player und Song.</li>
+ <li><b>Abläufe durchspielen.</b> Spielt „Nächster Song“ und „Song hinzufügen“ mit euren Karten durch. Am besten hält jedes Gruppenmitglied eine Karte in der Hand und spricht für sie.</li>
+ <li><b>Ausblick:</b> Was passiert, wenn auch Podcastfolgen in die Warteschlange sollen?</li></ol></div>
  <h3>Woher kommen User Stories?</h3>
  <p>User Stories entstehen aus der Sicht der Menschen, die eine Software benutzen. Man beobachtet sie, fragt sie oder probiert die Software selbst aus, so wie ihr in E1 den Player. Jede Story beschreibt <b>einen</b> Wunsch in Alltagssprache, ohne Technik:</p>
  <div class="merk"><p><b>Als</b> &lt;Rolle&gt; <b>will ich</b> &lt;Ziel&gt;, <b>damit</b> &lt;Nutzen&gt;.</p><p class="small">Dazu gehört ein <b>Akzeptanzkriterium</b>: Woran erkennt man, dass die Story erfüllt ist?</p></div>
@@ -969,47 +972,20 @@ S.push({id:'stories',std:'A1 Agil · Std. 2 · ca. 20–25 Min.',phase:'Zyklus 1
  <h3>Schritt 1 · Eure eigenen Stories</h3>
  <div class="stories" id="stories">%MYSTORIES%</div>
  <h3>Schritt 2 · Vergleichen</h3>
- ${STORIES('Mit diesen sechs Stories arbeiten alle Gruppen in K1 weiter. Welche habt ihr auch? Was habt ihr zusätzlich gefunden?',K1ST,1).replace('Neue User Stories','Die gemeinsamen User Stories')}`,
- merk:[['User Story','Eine User Story beschreibt einen Wunsch aus Sicht der Nutzer: Als &lt;Rolle&gt; will ich &lt;Ziel&gt;, damit &lt;Nutzen&gt;. Das Akzeptanzkriterium sagt, woran man erkennt, dass sie erfüllt ist.']],
- bluej:{proj:'Noch kein Code',steps:['In A1 wird festgelegt, was der Player können soll.','Programmiert wird ab I1.'],code:''},
- ex:[
-  {id:'us1',type:'mc',title:'Ist das eine User Story?',prompt:'Welcher Satz ist eine User Story?',
-   options:[['Als Hörer will ich einen Song überspringen, damit ich nur Musik höre, die mir gefällt.',true,'Genau: Rolle, Ziel und Nutzen, ohne Technik.'],['Der Player bekommt ein Attribut erster vom Typ Song.',false,'Das ist schon eine technische Lösung. Eine Story sagt, was gewünscht ist, nicht wie es programmiert wird.'],['Die App soll gut sein.',false,'Zu ungenau: Wer will was, und wozu? Daran kann man nichts prüfen.']]},
-  {id:'us2',type:'mc',title:'Wozu das Akzeptanzkriterium?',prompt:'Story: „Als Hörer will ich wissen, ob die Warteschlange leer ist.“ Wozu braucht man das Akzeptanzkriterium „Eine neue Warteschlange ist leer“?',
-   options:[['Damit man später prüfen kann, ob die Story erfüllt ist.',true,'Genau. Daraus werden in I1 eure Testfälle.'],['Damit die Story länger wird.',false,'Es geht ums Prüfen, nicht um die Länge.'],['Damit der Compiler weiß, was er tun soll.',false,'Akzeptanzkriterien sind für Menschen. Der Compiler liest sie nicht.']]}
- ]});
-
-S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Mit CRC-Karten zum Entwurfsdiagramm',
- short:'CRC-Karten anlegen, Abläufe durchspielen, Entwurfsdiagramm ableiten',
- lead:'Ihr wisst aus den User Stories, was der Player können muss. Jetzt verteilt ihr die Aufgaben auf Klassen, wie Entwicklerteams es mit CRC-Karten tun. Daraus entsteht euer erstes Entwurfsdiagramm.',
- html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3>
- <ol><li><b>CRC-Karten anlegen.</b> Verteilt die Verantwortungen aus den User Stories auf die Karten Player und Song.</li>
- <li><b>Abläufe durchspielen.</b> Spielt „Nächster Song“ und „Song hinzufügen“ mit euren Karten durch. Am besten hält jedes Gruppenmitglied eine Karte in der Hand und spricht für sie.</li>
- <li><b>Entwurfsdiagramm ableiten und sichern.</b> Aus „kennt …“ wird ein Attribut, aus „tut …“ eine Methode. Sichert das fertige Diagramm (Screenshot, abzeichnen oder übertragen), ihr braucht es in K2 wieder.</li>
- <li><b>Ausblick:</b> Was passiert, wenn auch Podcastfolgen in die Warteschlange sollen?</li></ol>
- <p>Die Warteschlange baut ihr selbst als verkettete Struktur, so wie bei eurer verketteten Liste: Der Player kennt nur den ersten Song, und jeder Song kennt seinen Nachfolger.</p></div>
- <details class="niv"><summary><b>Die sechs User Stories aus A1</b> · zum Nachlesen aufklappen</summary>${STORIES('Sie sind eure Grundlage für die Karten.',K1ST,1).replace('<h3>Neue User Stories</h3>','')}</details>
- <h3>Schritt 1 · CRC-Karten</h3>
+ ${STORIES('Mit diesen sechs Stories arbeiten alle Gruppen in K1 weiter. Welche habt ihr auch? Was habt ihr zusätzlich gefunden?',K1ST,1).replace('Neue User Stories','Die gemeinsamen User Stories')}
+ <h3>Schritt 3 · CRC-Karten</h3>
  <p>Eine <b>CRC-Karte</b> ist eine Karteikarte für eine Klasse: oben der Name (<b>C</b>lass), links, was sie weiß und tut (<b>R</b>esponsibility, Verantwortung), rechts, mit wem sie dafür zusammenarbeitet (<b>C</b>ollaborator, Partner). So sieht eine Karte aus einer anderen App aus:</p>
  <div class="crccard" aria-label="Beispielkarte Wecker"><b>Wecker</b><div><small>Verantwortung</small>kennt die Weckzeit<br>klingelt zur Weckzeit<br>schaltet Schlummern ein</div><div><small>Partner</small>Uhr<br>Lautsprecher</div></div>
  %EX:crc1%
- <h3>Schritt 2 · Abläufe durchspielen</h3>
+ <h3>Schritt 4 · Abläufe durchspielen</h3>
  <p class="small">Prüft eure Karten im Rollenspiel: Wer bekommt die Anfrage? Wen fragt diese Karte? Was merkt sie sich danach? Wenn eine Karte etwas tun soll, das nicht auf ihr steht, fehlt eine Verantwortung.</p>
  <div class="fig">${F_SKETTE}</div>
  %EX:pl1%
  %EX:pl2%
- <h3>Schritt 3 · Von den CRC-Karten zum Entwurfsdiagramm</h3>
- <p><b>Entwurfsdiagramm:</b> Es zeigt, welche Klassen es gibt und was sie sich merken (Attribute) und was sie können (Methoden). Datentypen, Parameter und Sichtbarkeit kommen erst im nächsten Schritt dazu.</p>
- <p>Übertragt eure Karten: Was eine Klasse <b>kennt</b>, wird ein Attribut. Was sie <b>tut</b> oder beantwortet, wird eine Methode. Ein Partner wird später zu einer Beziehung zwischen den Klassen.</p>
- %EX:d0%
- <h3>Schritt 4 · Ausblick: Und Podcasts?</h3>
- %EX:pl3%
- <h3>Zusatz: Eure eigenen Stories prüfen</h3>
- <div class="stories" id="stories"><p class="small">Nehmt eure eigenen Stories aus A1 und prüft sie an eurem gesicherten Diagramm:</p>
- <ul class="small"><li>Welche Klasse ist zuständig?</li><li>Reichen die Attribute und Methoden, die schon da sind?</li><li>Wenn nicht: Ergänzt das neue Attribut oder die neue Methode in einer anderen Farbe.</li></ul>
- %MYSTORIES%</div>`,
- merk:[['Entwurfsdiagramm','Ein Entwurfsdiagramm zeigt Klassen mit ihren Attributen und Methoden, aber noch ohne Datentypen, Parameter und Sichtbarkeit. Es ist der erste Schritt vor dem Implementationsdiagramm.']],
- bluej:{proj:'Noch kein Code',steps:['In K1 und K2 wird nur geplant.','Programmiert wird ab I1. Dann baut ihr euer eigenes Projekt nach eurem Diagramm aus K3 auf.'],code:''},
+ <h3>Schritt 5 · Ausblick: Und Podcasts?</h3>
+ %EX:pl3%`,
+ merk:[['CRC-Karte','Eine CRC-Karte beschreibt eine Klasse: ihren Namen, ihre Verantwortungen (was sie weiß und tut) und ihre Partner (mit wem sie zusammenarbeitet). Beim Durchspielen merkt man, ob eine Verantwortung fehlt.'],['User Story','Eine User Story beschreibt einen Wunsch aus Sicht der Nutzer: Als &lt;Rolle&gt; will ich &lt;Ziel&gt;, damit &lt;Nutzen&gt;. Das Akzeptanzkriterium sagt, woran man erkennt, dass sie erfüllt ist.']],
+ bluej:{proj:'Noch kein Code',steps:['In A1 wird festgelegt, was der Player können soll, und auf Karten verteilt.','Programmiert wird ab I1.'],code:''},
  ex:[
   {id:'crc1',type:'place',crc:1,title:'CRC-Karten für SoundQ anlegen',prompt:'Verteilt jede Verantwortung und jeden Partner auf die richtige Karte. Tippt einen Baustein an und dann das passende Feld, oder zieht ihn mit der Maus.',
    boxes:['Player','Song'],slots:['Verantwortung','Partner'],slotsDat:['Verantwortungen','Partnern'],
@@ -1031,11 +1007,6 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Mit CR
     {q:'Wer verbindet Morgenrot mit der Warteschlange?',opts:[['Der Player sagt zu Otto: „Dein Nachfolger ist jetzt Morgenrot.“',true],['Morgenrot hängt sich selbst an.',false,'Morgenrot kennt Otto nicht. Nur Otto kann sich einen Nachfolger merken.'],['Der Player merkt sich Morgenrot als ersten Song.',false,'Dann wäre Morgenrot vorne und Neonlicht und Otto wären verloren.']],log:'<b>Player</b> → Otto: „Dein Nachfolger ist Morgenrot.“ (gibt seinen Nachfolger heraus und lässt ihn ändern)'},
     {q:'Was ist anders, wenn die Warteschlange leer ist?',opts:[['Der Player merkt sich Morgenrot als ersten Song.',true],['Dann kann man nichts hinzufügen.',false,'Doch: Dann ist der neue Song einfach der erste.'],['Morgenrot wird sein eigener Nachfolger.',false,'Dann käme die Warteschlange nie zu einem Ende.']],log:'Sonderfall: Ist die Warteschlange leer, merkt sich der <b>Player</b> Morgenrot als ersten Song.'}],
    explain:'Der Player arbeitet sich über die Nachfolger bis ans Ende vor. Genau so programmiert ihr es später.'},
-  {id:'d0',type:'place',title:'Entwurfsdiagramm erstellen',prompt:'Schiebt jedes Attribut und jede Methode in die richtige Klasse und das richtige Fach. Prüft am Ende. Wenn alles stimmt, sichert das Diagramm (Screenshot, abzeichnen oder übertragen), denn ihr braucht es in K2 wieder.',
-   boxes:['Player','Song'],
-   blocks:[['aktuell',0,0,'Der Player merkt sich den Song, der gerade läuft (Story 3).'],['erster',0,0,'Der Player merkt sich den vordersten Song der Warteschlange. Mehr nicht, den Rest findet er über die Nachfolger.'],
-    ['songHinzufuegen()',0,1,'Der Hörer fügt über den Player einen Song hinten an (Story 1).'],['naechsterSong()',0,1,'Der Player springt zum nächsten Song (Story 2).'],['gibVorderenSong()',0,1,'Der Player zeigt den vorderen Song, ohne ihn zu starten (Story 4).'],['warteschlangeLeer()',0,1,'Der Player beantwortet, ob die Warteschlange leer ist (Story 5).'],
-    ['titel',1,0,'Jeder Song hat einen Titel (Story 6).'],['interpret',1,0,'Jeder Song hat einen Interpreten (Story 6).'],['dauer',1,0,'Jeder Song hat eine Dauer (Story 6).'],['nachfolger',1,0,'Jeder Song kennt selbst den nächsten Song in der Warteschlange.']]},
   {id:'pl3',type:'play',title:'Ausblick: Podcastfolgen in der Warteschlange',prompt:'SoundQ soll auch Podcastfolgen in die Warteschlange stellen. Spielt durch, was das für eure Karten bedeutet.',
    start:'<b>Neue Story:</b> Als Hörer will ich auch Podcastfolgen zur Warteschlange hinzufügen, damit ich zwischen Musik etwas hören kann.',
    steps:[
@@ -1043,6 +1014,37 @@ S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Mit CR
     {q:'Und die Player-Karte?',opts:[['Sie braucht alles noch einmal für Podcasts: erste Folge kennen, Folge anhängen, nächste Folge, leer?',true],['Sie bleibt, wie sie ist.',false,'Auf der Karte steht „kennt den ersten Song“. Eine Podcastfolge ist kein Song.'],['Der Player kann keine Podcasts abspielen.',false,'Laut neuer Story soll er es aber können.']],log:'<b>Player</b>-Karte wird doppelt so lang: dieselben Verantwortungen für Songs und für Podcastfolgen.'},
     {q:'Vergleicht die Karten. Was fällt euch auf?',opts:[['Die Logik „hinten anhängen, vorne wegnehmen, über Nachfolger gehen“ ist dieselbe. Nur der Inhalt ist anders.',true],['Podcasts brauchen eine ganz andere Warteschlange.',false,'Vergleicht die Verantwortungen: Sie sind wörtlich gleich, bis auf Song und Podcastfolge.'],['Nichts, das passt so.',false,'Stellt euch vor, es kommen noch Hörbücher dazu. Wie lang wird die Player-Karte?']],log:'Erkenntnis: Die Warteschlangen-Logik ist für jeden Inhalt gleich. Kopieren macht die Karten lang und fehleranfällig.'}],
    explain:'Genau dieses Problem löst ihr in F1: eine Schlange, die für jeden Inhalt funktioniert. In K1 und K2 plant ihr erst einmal nur für Songs.'},
+  {id:'us1',type:'mc',title:'Ist das eine User Story?',prompt:'Welcher Satz ist eine User Story?',
+   options:[['Als Hörer will ich einen Song überspringen, damit ich nur Musik höre, die mir gefällt.',true,'Genau: Rolle, Ziel und Nutzen, ohne Technik.'],['Der Player bekommt ein Attribut erster vom Typ Song.',false,'Das ist schon eine technische Lösung. Eine Story sagt, was gewünscht ist, nicht wie es programmiert wird.'],['Die App soll gut sein.',false,'Zu ungenau: Wer will was, und wozu? Daran kann man nichts prüfen.']]},
+  {id:'us2',type:'mc',title:'Wozu das Akzeptanzkriterium?',prompt:'Story: „Als Hörer will ich wissen, ob die Warteschlange leer ist.“ Wozu braucht man das Akzeptanzkriterium „Eine neue Warteschlange ist leer“?',
+   options:[['Damit man später prüfen kann, ob die Story erfüllt ist.',true,'Genau. Daraus werden in I1 eure Testfälle.'],['Damit die Story länger wird.',false,'Es geht ums Prüfen, nicht um die Länge.'],['Damit der Compiler weiß, was er tun soll.',false,'Akzeptanzkriterien sind für Menschen. Der Compiler liest sie nicht.']]}
+ ]});
+
+S.push({id:'planen',std:'K1 Konzeption · Std. 2',phase:'Zyklus 1',title:'Entwurfsdiagramm aus den User Stories erstellen',
+ short:'Entwurfsdiagramm: Klassen, Attribute und Methoden zuordnen',
+ lead:'Ihr habt beobachtet, was der Player können muss. Jetzt entwerft ihr, aus welchen Klassen er besteht. Noch ohne Datentypen und Sichtbarkeit: Das ist ein Entwurfsdiagramm.',
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3>
+ <ol><li><b>Entwurfsdiagramm erstellen.</b> Schiebt jedes Attribut und jede Methode in die richtige Klasse. Eure CRC-Karten aus A1 helfen dabei: Was eine Klasse <b>kennt</b>, wird ein Attribut, was sie <b>tut</b>, eine Methode.</li>
+ <li><b>💾 Sichern.</b> Sobald die Prüfung stimmt: Macht einen Screenshot, zeichnet das Diagramm ins Heft ab oder übertragt es in eure Unterlagen. Ihr braucht es in K2 wieder, wenn daraus das Implementationsdiagramm wird.</li>
+ <li><b>Zusatz: eigene Stories prüfen.</b> Deckt euer Diagramm auch eure eigenen Stories aus A1 ab?</li></ol>
+ <p>Die Warteschlange baut ihr selbst als verkettete Struktur, so wie bei eurer verketteten Liste: Der Player kennt nur den ersten Song, und jeder Song kennt seinen Nachfolger.</p></div>
+ <details class="niv"><summary><b>Die sechs User Stories aus A1</b> · zum Nachlesen aufklappen</summary>${STORIES('Sie sind die Grundlage für euer Diagramm.',K1ST,1).replace('<h3>Neue User Stories</h3>','')}</details>
+ <p><b>Entwurfsdiagramm:</b> Es zeigt, welche Klassen es gibt und was sie sich merken (Attribute) und was sie können (Methoden). Datentypen, Parameter und Sichtbarkeit kommen erst im nächsten Schritt dazu.</p>
+ <p>So sieht eine Warteschlange mit drei Songs im Speicher aus. Das Objektdiagramm hilft beim Zuordnen:</p>
+ <div class="fig">${F_SKETTE}</div>
+ %EX:d0%
+ <h3>Zusatz: Eure eigenen Stories prüfen</h3>
+ <div class="stories" id="stories"><p class="small">Nehmt eure eigenen Stories aus A1 und prüft sie an eurem gesicherten Diagramm:</p>
+ <ul class="small"><li>Welche Klasse ist zuständig?</li><li>Reichen die Attribute und Methoden, die schon da sind?</li><li>Wenn nicht: Ergänzt das neue Attribut oder die neue Methode in einer anderen Farbe.</li></ul>
+ %MYSTORIES%</div>`,
+ merk:[['Entwurfsdiagramm','Ein Entwurfsdiagramm zeigt Klassen mit ihren Attributen und Methoden, aber noch ohne Datentypen, Parameter und Sichtbarkeit. Es ist der erste Schritt vor dem Implementationsdiagramm.']],
+ bluej:{proj:'Noch kein Code',steps:['In K1 und K2 wird nur geplant.','Programmiert wird ab I1. Dann baut ihr euer eigenes Projekt nach eurem Diagramm aus K3 auf.'],code:''},
+ ex:[
+  {id:'d0',type:'place',title:'Entwurfsdiagramm erstellen',prompt:'Schiebt jedes Attribut und jede Methode in die richtige Klasse und das richtige Fach. Prüft am Ende. Wenn alles stimmt, sichert das Diagramm (Screenshot, abzeichnen oder übertragen), denn ihr braucht es in K2 wieder.',
+   boxes:['Player','Song'],
+   blocks:[['aktuell',0,0,'Der Player merkt sich den Song, der gerade läuft (Story 3).'],['erster',0,0,'Der Player merkt sich den vordersten Song der Warteschlange. Mehr nicht, den Rest findet er über die Nachfolger.'],
+    ['songHinzufuegen()',0,1,'Der Hörer fügt über den Player einen Song hinten an (Story 1).'],['naechsterSong()',0,1,'Der Player springt zum nächsten Song (Story 2).'],['gibVorderenSong()',0,1,'Der Player zeigt den vorderen Song, ohne ihn zu starten (Story 4).'],['warteschlangeLeer()',0,1,'Der Player beantwortet, ob die Warteschlange leer ist (Story 5).'],
+    ['titel',1,0,'Jeder Song hat einen Titel (Story 6).'],['interpret',1,0,'Jeder Song hat einen Interpreten (Story 6).'],['dauer',1,0,'Jeder Song hat eine Dauer (Story 6).'],['nachfolger',1,0,'Jeder Song kennt selbst den nächsten Song in der Warteschlange.']]},
   {id:'p1',type:'match',title:'Klasse, Attribut oder Methode?',prompt:'Sortiert die Begriffe aus eurer Planung.',
    choices:['Klasse','Attribut','Methode'],
    items:[
@@ -1809,7 +1811,7 @@ function randTask(kind){
 /* ---------- Seiten ---------- */
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const pages=[{id:'start',t:'Abi 2028'},{id:'soundq',t:'SoundQ'},...S.map(s=>({id:s.id,t:s.title.replace('Die Schlange: ','').replace('Der Stapel: ','').replace('Die Liste: ','')})),{id:'training',t:'Training'},{id:'spick',t:'Spickzettel'}];
-const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',stories:'A1 User Stories',planen:'K1 Entwurf','modell-impl':'K2 Implementationsdiagramm',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K3 Umbauen','queue-app':'I1 Programmieren',stack:'F2 Stack','stack-ueben':'Ü2 Stack','modell-stack':'K4 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K5 Planen','playlist-impl':'I3 Programmieren',auswahl:'W Wahl',training:'Training',spick:'Spickzettel'};
+const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',stories:'A1 Stories & CRC',planen:'K1 Entwurf','modell-impl':'K2 Implementationsdiagramm',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K3 Umbauen','queue-app':'I1 Programmieren',stack:'F2 Stack','stack-ueben':'Ü2 Stack','modell-stack':'K4 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K5 Planen','playlist-impl':'I3 Programmieren',auswahl:'W Wahl',training:'Training',spick:'Spickzettel'};
 const prog=s=>{const c=counted(s);return [c.filter(e=>done[e.id]).length,c.length]};
 
 
@@ -2008,7 +2010,7 @@ function home(){
  </div>
  <details class="teach"><summary>Hinweise für die Lehrkraft</summary>
  <ul>
- <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (A1 User Stories formulieren, K1 CRC-Karten, Abläufe durchspielen und Entwurfsdiagramm, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), W Wahl der Datenstruktur. A-Module (agil) sind kurze Bausteine zur agilen Arbeitsweise, weitere können folgen. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
+ <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (A1 User Stories formulieren, CRC-Karten anlegen und Abläufe durchspielen, K1 Entwurfsdiagramm, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), W Wahl der Datenstruktur. A-Module (agil) sind kurze Bausteine zur agilen Arbeitsweise, weitere können folgen. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
  <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist die Checkliste auf der Seite des Moduls. K1 (Entwurfsdiagramm) prüft sich selbst über die Bausteinübung und hat kein Review. Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
  <li>In E1 beobachten die Schülerinnen und Schüler den fertigen Player und ordnen Warteschlange, Stapel und Liste ihrem Zweck zu, bevor geplant wird. Der Player lässt sich auf jeder Seite über „♪ Player“ neben den Übungen öffnen.</li>
  <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 sind optionales Zusatzmaterial zu F1/Ü1, Ü1 selbst kommt ohne BlueJ aus; ab I1 arbeiten die Gruppen in einem eigenen Projekt, das sie aus dem K3-Diagramm anlegen; Stufe 3, 4 und 5 sind Ersatzstände für I1, I2 und I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
@@ -2035,7 +2037,7 @@ function reviewHTML(s){
 const MT={E:['Erkundung','e'],K:['Konzeption','k'],F:['Fachwissen','f'],Ü:['Übung','u'],I:['Implementierung','i'],A:['Agil','a'],W:['Wahl','w']};
 const MODS=[
  [null,[['erkunden','E1','E','Den Player erkunden','1']]],
- ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['stories','A1','A','User Stories formulieren','2'],['planen','K1','K','Mit CRC-Karten zum Entwurfsdiagramm','2'],['modell-impl','K2','K','Vom Entwurf zum Implementationsdiagramm','2–3'],['generik','F1','F','Generische Klassen verstehen','3–4'],['queue','Ü1','Ü','Mit generischen Klassen und der Queue üben','4–5'],['modell-queue','K3','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
+ ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['stories','A1','A','User Stories und CRC-Karten','2'],['planen','K1','K','Entwurfsdiagramm aus User Stories erstellen','2'],['modell-impl','K2','K','Vom Entwurf zum Implementationsdiagramm','2–3'],['generik','F1','F','Generische Klassen verstehen','3–4'],['queue','Ü1','Ü','Mit generischen Klassen und der Queue üben','4–5'],['modell-queue','K3','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
  ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack-ueben','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K4','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
  ['Zyklus 3 · Liste (List) für die Playlist',[['liste','F3','F','Die Klasse List kennenlernen','11'],['einfuegen','Ü3','Ü','Einfügen und Löschen üben','12'],['gesamt','K5','K','Playlist ins Gesamtmodell planen','13'],['playlist-impl','I3','I','Playlist in BlueJ programmieren','14']]],
  [null,[['auswahl','W','W','Für jeden Knopf die passende Datenstruktur wählen','15']]]];
