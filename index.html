@@ -631,7 +631,7 @@ const DIA1=svgWrap('0 0 860 440',
 
 const DIA2=svgWrap('0 0 980 720',
  box(10,10,445,'Player',[],[...K3M,'+ zurueck() : Song','+ warteschlangeUmdrehen() : void','+ playlistHinzufuegen(pPlaylist : Playlist) : void','+ playlistUmgedrehtEinreihen(pPlaylist : Playlist) : void'])+
- box(520,10,450,'Playlist',['- name : String'],['+ Playlist(pName : String)','+ getSongs() : List<Song>','+ songHinzufuegen(pSong : Song) : void','+ gesamtdauer() : int','+ songsVonAusgeben(pInterpret : String) : void','+ einfuegenAn(pSong : Song, pPosition : int) : void','+ alleLoeschenVon(pInterpret : String) : void','+ umdrehen() : void'])+
+ box(520,10,450,'Playlist',['- name : String'],['+ Playlist(pName : String)','+ getSongs() : List<Song>','+ songHinzufuegen(pSong : Song) : void','+ gesamtdauer() : int','+ songsVonAusgeben(pInterpret : String) : void','+ einfuegenAn(pSong : Song, pPosition : int) : void','+ alleLoeschenVon(pInterpret : String) : void','+ laengsterSong() : Song','+ umdrehen() : void'])+
  box(90,380,110,'Queue',[],[],{tmpl:'ContentType : Song'})+
  box(370,380,110,'Stack',[],[],{tmpl:'ContentType : Song'})+
  box(700,380,110,'List',[],[],{tmpl:'ContentType : Song'})+
@@ -639,7 +639,7 @@ const DIA2=svgWrap('0 0 980 720',
  arrow('145,296 145,380',[['- warteschlange',153,340],['1',153,372]])+
  arrow('420,296 420,380',[['- verlauf',428,340],['1',428,372]])+
  arrow('40,296 40,540',[['- aktuell',48,470],['0..1',48,532]])+
- arrow('755,226 755,380',[['- songs',763,300],['1',763,372]]),
+ arrow('755,224 755,380',[['- songs',763,300],['1',763,372]]),
  'Implementationsdiagramm der ganzen App: Player kennt eine Queue und einen Stack mit ContentType Song und höchstens einen aktuellen Song. Playlist kennt eine List mit ContentType Song.');
 
 const dbox=(x,y,w,h,t,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${x+w/2}" y="${y+19}" text-anchor="middle" font-weight="700" font-family="Sora,sans-serif" font-size="14">${esc(t)}</text>${sub?`<text x="${x+w/2}" y="${y+35}" text-anchor="middle" font-style="italic" font-size="11">${esc(sub)}</text>`:''}`;
@@ -721,7 +721,7 @@ const MBJ_CODE={
  Player1:`public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n\n    public Player() {\n        warteschlange = new Queue<Song>();\n    }\n\n    public void songHinzufuegen(Song pSong) { }\n    public Song naechsterSong() { return null; }\n    public Song gibVorderenSong() { return null; }\n    public boolean warteschlangeLeer() { return true; }\n    public void abspielen(Song pSong) { }\n    public Song gibAktuellenSong() { return null; }\n    public void warteschlangeAusgeben() { }\n    public int gibAnzahlInWarteschlange() { return 0; }\n    public int gesamtspielzeit() { return 0; }\n}`,
  Player2:`public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n+    private Stack<Song> verlauf;\n\n    public Player() {\n        warteschlange = new Queue<Song>();\n+        verlauf = new Stack<Song>();\n    }\n\n    // … eure Methoden aus I1 …\n\n+    public Song zurueck() { return null; }\n+    public void warteschlangeUmdrehen() { }\n}`,
  Player3:`public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n    private Stack<Song> verlauf;\n\n    // … Konstruktor und Methoden aus I1 und I2 …\n\n+    public void playlistHinzufuegen(Playlist pPlaylist) { }\n}`,
- Playlist:`public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public Playlist(String pName) {\n        name = pName;\n        songs = new List<Song>();\n    }\n\n    public List<Song> getSongs() { return songs; }\n    public void songHinzufuegen(Song pSong) { }\n    public int gesamtdauer() { return 0; }\n    public void songsVonAusgeben(String pInterpret) { }\n    public void einfuegenAn(Song pSong, int pPosition) { }\n    public void alleLoeschenVon(String pInterpret) { }\n    public void umdrehen() { }\n}`
+ Playlist:`public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public Playlist(String pName) {\n        name = pName;\n        songs = new List<Song>();\n    }\n\n    public List<Song> getSongs() { return songs; }\n    public void songHinzufuegen(Song pSong) { }\n    public int gesamtdauer() { return 0; }\n    public void songsVonAusgeben(String pInterpret) { }\n    public void einfuegenAn(Song pSong, int pPosition) { }\n    public void alleLoeschenVon(String pInterpret) { }\n    public Song laengsterSong() { return null; }\n    public void umdrehen() { }\n}`
 };
 const MBJ_POS={Player:[30,30],Song:[30,200],Queue:[230,30],Stack:[230,200],Playlist:[430,30],List:[430,200]};
 const MBJ_ARROWS=[['Player','Song','90,100 90,198'],['Player','Queue','150,62 228,62'],['Player','Stack','150,88 196,88 196,232 228,232'],['Player','Playlist','90,30 90,12 490,12 490,28'],['Playlist','Song','450,100 450,170 130,170 130,198'],['Playlist','List','490,100 490,198']];
@@ -730,7 +730,7 @@ const MBJ_PM={
  I1:['void abspielen(Song pSong)','void beispielLaden()','int gesamtspielzeit()','int gibAnzahlInWarteschlange()','Song gibAktuellenSong()','Song gibVorderenSong()','Song naechsterSong()','void songHinzufuegen(Song pSong)','void warteschlangeAusgeben()','boolean warteschlangeLeer()'],
  I2:['void beispielLaden()','int gibAnzahlInWarteschlange()','Song gibAktuellenSong()','Song naechsterSong()','void songHinzufuegen(Song pSong)','void warteschlangeAusgeben()','void warteschlangeUmdrehen()','Song zurueck()','…'],
  I3P:['void playlistHinzufuegen(Playlist pPlaylist)','int gibAnzahlInWarteschlange()','Song naechsterSong()','void warteschlangeAusgeben()','…'],
- PL:['void alleLoeschenVon(String pInterpret)','void beispielLaden()','void einfuegenAn(Song pSong, int pPosition)','int gesamtdauer()','List<Song> getSongs()','void songHinzufuegen(Song pSong)','void songsVonAusgeben(String pInterpret)','void umdrehen()']};
+ PL:['void alleLoeschenVon(String pInterpret)','void beispielLaden()','void einfuegenAn(Song pSong, int pPosition)','int gesamtdauer()','List<Song> getSongs()','Song laengsterSong()','void songHinzufuegen(Song pSong)','void songsVonAusgeben(String pInterpret)','void umdrehen()']};
 const MBJS={
  newC:(n,sig,t)=>['rc:'+n,t,s=>s.ctx={kind:'cls',on:n,items:[['new:'+n,'new '+sig],['-'],['x','Open Editor'],['x','Compile'],['x','Inspect'],['x','Remove']]}],
  newOk:(n,o,params,t)=>['ctx:new:'+n,t,s=>{s.ctx=null;s.dlg={k:'new',cls:n,name:o,params,vals:params.map(()=>'')}}],
@@ -1511,17 +1511,22 @@ S.push({id:'liste',std:'F3 Fachwissen · Std. 11',phase:'Phase D',title:'Die Kla
  ]});
 
 S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfügen und Löschen üben',k:'list',
- short:'append, insert und remove sicher benutzen',
- lead:'Jetzt wird die Playlist bearbeitet: Songs an eine bestimmte Stelle einfügen und alle Songs eines Interpreten löschen.',
+ short:'append, insert und remove sicher benutzen, das Maximum suchen',
+ lead:'Jetzt wird die Playlist bearbeitet: Songs an eine bestimmte Stelle einfügen und alle Songs eines Interpreten löschen. Außerdem sucht ihr den längsten Song.',
  html:`<table><thead><tr><th>Aufruf</th><th>Was passiert</th><th>Sonderfall</th></tr></thead><tbody>
  <tr><td><code>append(p)</code></td><td>p kommt ans Ende. Das aktuelle Element bleibt gleich.</td><td>Leere Liste: p ist danach das einzige Element, es gibt aber kein aktuelles.</td></tr>
  <tr><td><code>insert(p)</code></td><td>p kommt <b>vor</b> das aktuelle Element. Das aktuelle Element bleibt gleich.</td><td>Kein aktuelles Element: Es passiert nichts. Ausnahme: Die Liste ist leer, dann wird p eingefügt (ohne aktuelles Element).</td></tr>
  <tr><td><code>remove()</code></td><td>Das aktuelle Element wird gelöscht. Sein Nachfolger wird das neue aktuelle Element.</td><td>Wird das letzte Element gelöscht, gibt es danach kein aktuelles Element.</td></tr>
- </tbody></table>`,
+ </tbody></table>
+ <h3>Das Maximum-Muster: den längsten Song finden</h3>
+ <p>Um den längsten Song zu finden, merkt man sich den bisher längsten und vergleicht ihn beim Durchlauf mit jedem Song. Der erste Song ist der Startwert. Ist die Liste leer, gibt es keinen ersten Song, und die Methode liefert <code>null</code>:</p>
+ <pre><code>${hl('public Song laengsterSong() {\n    songs.toFirst();\n    Song laengster = songs.getContent();\n    while (songs.hasAccess()) {\n        if (songs.getContent().getDauer() > laengster.getDauer()) {\n            laengster = songs.getContent();\n        }\n        songs.next();\n    }\n    return laengster;\n}')}</code></pre>
+ <p class="small">Bei leerer Liste liefert <code>getContent()</code> schon <code>null</code>, und die Schleife läuft gar nicht. Wegen <code>&gt;</code> bleibt bei Gleichstand der erste längste Song stehen.</p>`,
  merk:[
+  ['Maximum-Muster','Ersten Song als bisher besten merken, dann alle durchlaufen und nur ersetzen, wenn ein Song echt besser ist (<code>&gt;</code>). Leere Liste: Es gibt kein Maximum, das Ergebnis ist <code>null</code>.'],
   ['Löschen-Muster: nach remove kein next','<pre><code>'+hl('songs.toFirst();\nwhile (songs.hasAccess()) {\n    if (/* soll weg */) {\n        songs.remove();\n    } else {\n        songs.next();\n    }\n}')+'</code></pre>Nach <code>remove()</code> steht die Markierung schon auf dem Nachfolger. Ein zusätzliches <code>next()</code> würde ihn überspringen.']
  ],
- bluej:{proj:'Noch kein Code',steps:['Ihr übt hier ohne BlueJ. Die Methoden <code>einfuegenAn</code> und <code>alleLoeschenVon</code> programmiert ihr in I3.'],code:''},
+ bluej:{proj:'Noch kein Code',steps:['Ihr übt hier ohne BlueJ. Die Methoden <code>einfuegenAn</code> und <code>alleLoeschenVon</code> und <code>laengsterSong</code> programmiert ihr in I3.'],code:''},
  ex:[
   {id:'l1',type:'predict',kind:'list',title:'Zustand vorhersagen 1',prompt:'Die Liste <code>songs</code> ist am Anfang leer. Baue die Liste von links nach rechts. Klicke dann auf „Aktuelles markieren“ und auf den aktuellen Song (oder lass es, wenn es keins gibt).',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toFirst','next']},
   {id:'l2',type:'predict',kind:'list',title:'Zustand vorhersagen 2',prompt:'Achte auf das Ende der Liste.',init:{items:[],cur:-1},ops:['append neonlicht','append otto','append morgenrot','toLast','next','setContent bahnsteig']},
@@ -1535,23 +1540,40 @@ S.push({id:'einfuegen',std:'Ü3 Übung · Std. 12',phase:'Phase D',title:'Einfü
   {id:'e3',type:'predict',kind:'list',title:'Am Ende löschen',prompt:'In der Liste stehen neonlicht, otto, morgenrot, bahnsteig. Es gibt kein aktuelles Element.',init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},ops:['toLast','remove','insert rekorder']},
   {id:'e4',type:'mc',title:'An Position 3 einfügen',prompt:'Das aktuelle Element ist der 3. Song der Playlist. pSong soll der neue 3. Song werden. Welcher Aufruf passt?',
    options:[['songs.insert(pSong);',true,'Richtig. insert fügt vor dem aktuellen Element ein, pSong wird also der 3. Song.'],['songs.append(pSong);',false,'append hängt hinten an.'],['songs.setContent(pSong);',false,'setContent ersetzt den 3. Song. Er wäre dann weg.']]},
-  {id:'e8',type:'input',title:'Alle von Die Kassetten löschen',prompt:'Nach <code>beispielLaden()</code> enthält die Playlist Neonlicht, Otto, Morgenrot, Bahnsteig 7, Kassettenrekorder und Reliefpfeiler. Drei davon sind von „Die Kassetten“. Wie viele Songs bleiben nach <code>alleLoeschenVon("Die Kassetten")</code> übrig?',answers:['3'],explain:'Neonlicht, Bahnsteig 7 und Kassettenrekorder werden gelöscht. Otto, Morgenrot und Reliefpfeiler bleiben.'}
+  {id:'e8',type:'input',title:'Alle von Die Kassetten löschen',prompt:'Nach <code>beispielLaden()</code> enthält die Playlist Neonlicht, Otto, Morgenrot, Bahnsteig 7, Kassettenrekorder und Reliefpfeiler. Drei davon sind von „Die Kassetten“. Wie viele Songs bleiben nach <code>alleLoeschenVon("Die Kassetten")</code> übrig?',answers:['3'],explain:'Neonlicht, Bahnsteig 7 und Kassettenrekorder werden gelöscht. Otto, Morgenrot und Reliefpfeiler bleiben.'},
+  {id:'mx1',type:'order',title:'laengsterSong',prompt:'Bringe die Zeilen von <code>laengsterSong()</code> in die richtige Reihenfolge.',
+   head:'public Song laengsterSong() {',tail:'}',
+   lines:[['songs.toFirst();',1],['Song laengster = songs.getContent();',1],['while (songs.hasAccess()) {',1],['if (songs.getContent().getDauer() > laengster.getDauer()) {',2],['laengster = songs.getContent();',3],['}',2],['songs.next();',2],['}',1],['return laengster;',1]],
+   explain:'Erst an den Anfang, den ersten Song als Startwert merken, dann alle vergleichen. next() steht hinter dem if, damit die Markierung immer weiterläuft.'},
+  {id:'mx2',type:'mc',title:'Welcher Song kommt heraus?',prompt:'Die Playlist enthält Neonlicht (215 s), Otto (182 s), Morgenrot (247 s), Bahnsteig 7 (198 s). Was liefert <code>laengsterSong()</code>?',
+   options:[['Morgenrot',true,'Richtig. laengster ist erst Neonlicht, dann ersetzt Morgenrot ihn, weil 247 &gt; 215. Bahnsteig 7 ist kürzer.'],['Bahnsteig 7',false,'Das ist der letzte Song, nicht der längste. Verglichen wird mit dem bisher längsten.'],['Neonlicht',false,'Neonlicht ist nur der Startwert. Morgenrot ist länger.']]},
+  {id:'mx3',type:'mc',title:'Leere Playlist',prompt:'Die Playlist ist leer. Was liefert <code>laengsterSong()</code> aus dem Muster oben?',
+   options:[['null, ohne Absturz.',true,'Richtig. getContent() liefert ohne aktuelles Element null, und die while-Schleife läuft kein einziges Mal. Wer das Ergebnis benutzt, muss vorher auf null prüfen.'],['Eine NullPointerException.',false,'Die Schleife wird gar nicht betreten, deshalb wird laengster.getDauer() nie aufgerufen.'],['Einen Song mit Dauer 0.',false,'Die Methode erzeugt keine neuen Songs.']]},
+  {id:'mx4',type:'mc',title:'Gleichstand',prompt:'Bahnsteig 7 dauert jetzt auch 247 Sekunden, genau wie Morgenrot davor. Im Muster steht <code>&gt;</code>. Was ändert sich, wenn man <code>&gt;=</code> schreibt?',
+   options:[['Dann wird bei Gleichstand der letzte längste Song geliefert (Bahnsteig 7) statt des ersten (Morgenrot).',true,'Richtig. Mit &gt;= ersetzt jeder gleich lange Song den bisherigen. Die User Story verlangt den ersten, deshalb &gt;.'],['Nichts, beide liefern Morgenrot.',false,'Spiel es durch: Bei Bahnsteig 7 ist 247 &gt;= 247 wahr, also wird ersetzt.'],['Dann kommt eine Endlosschleife.',false,'next() wird trotzdem in jedem Durchlauf aufgerufen.']]},
+  {id:'mx5',type:'bug',title:'Fehler finden: kürzester statt längster',prompt:'Diese Methode liefert bei der Beispiel-Playlist Otto, den kürzesten Song. Klicke die fehlerhafte Zeile an.',
+   code:['public Song laengsterSong() {','    songs.toFirst();','    Song laengster = songs.getContent();','    while (songs.hasAccess()) {','        if (songs.getContent().getDauer() < laengster.getDauer()) {','            laengster = songs.getContent();','        }','        songs.next();','    }','    return laengster;','}'],
+   bug:4,explain:'Der Vergleich ist verkehrt herum. Mit &lt; merkt sich die Methode jeden kürzeren Song. Richtig: <code>&gt;</code>.'},
+  {id:'mx6',type:'bug',title:'Fehler finden: Absturz bei leerer Playlist',prompt:'Diese Variante stürzt bei einer leeren Playlist mit einer NullPointerException ab. Klicke die Zeile an, die abstürzt.',
+   code:['public int laengsteDauer() {','    songs.toFirst();','    int max = songs.getContent().getDauer();','    while (songs.hasAccess()) {','        if (songs.getContent().getDauer() > max) {','            max = songs.getContent().getDauer();','        }','        songs.next();','    }','    return max;','}'],
+   bug:2,explain:'Bei leerer Liste liefert getContent() null, und null.getDauer() stürzt ab. Abhilfe: vorher mit <code>songs.isEmpty()</code> prüfen und zum Beispiel 0 liefern, oder wie im Muster den Song merken statt seiner Dauer.'}
  ]});
 
 S.push({id:'gesamt',std:'K5 Konzeption · Std. 13',phase:'Phase D',title:'Playlist ins Gesamtmodell planen',k:'list',
  short:'Implementationsdiagramm der ganzen App planen',
  lead:'Jetzt kommt alles zusammen: Playlist (List), „Als Nächstes“ (Queue) und Verlauf (Stack) in einer App. Eure Gruppe erweitert dafür das Diagramm aus K4.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3><p>Überarbeitet euer Diagramm aus K4 im Editor unten. Neu sind die Klasse <code>Playlist</code> mit dem Attribut <code>songs</code> (eine List mit ContentType Song) und die Player-Methode <code>playlistHinzufuegen(pPlaylist : Playlist)</code>. Player kennt die Playlist nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>
- <p>Plant außerdem für die Stories 13 bis 18 unten die Methoden der Playlist: <code>getSongs() : List&lt;Song&gt;</code> (für playlistHinzufuegen), <code>gesamtdauer()</code>, <code>songsVonAusgeben(pInterpret : String)</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code> und als Zusatz <code>umdrehen()</code>.</p></div>
+ <p>Plant außerdem für die Stories 13 bis 19 unten die Methoden der Playlist: <code>getSongs() : List&lt;Song&gt;</code> (für playlistHinzufuegen), <code>gesamtdauer()</code>, <code>songsVonAusgeben(pInterpret : String)</code>, <code>einfuegenAn(pSong : Song, pPosition : int)</code>, <code>alleLoeschenVon(pInterpret : String)</code>, <code>laengsterSong()</code> und als Zusatz <code>umdrehen()</code>.</p></div>
  ${STORIES('Diese Wünsche kommen für die Playlist dazu:',[
   ['Als Hörer will ich wissen, wie lange meine Playlist dauert.','Die Summe der Dauern aller Songs in Sekunden wird geliefert. Eine leere Playlist liefert 0.'],
   ['Als Hörer will ich alle Songs eines Interpreten aus meiner Playlist sehen.','Nur die Songs dieses Interpreten werden ausgegeben, in Playlist-Reihenfolge.'],
   ['Als Hörer will ich einen Song an eine bestimmte Stelle der Playlist setzen.','Position 1 ist vorne. Ist die Position größer als die Anzahl der Songs, kommt der Song ans Ende.'],
   ['Als Hörer will ich alle Songs eines Interpreten aus der Playlist löschen.','Danach steht kein Song dieses Interpreten mehr in der Playlist. Die anderen behalten ihre Reihenfolge.'],
   ['Als Hörer will ich eine ganze Playlist zu „Als Nächstes“ hinzufügen.','Alle Songs stehen in Playlist-Reihenfolge hinten in der Warteschlange. Die Playlist bleibt unverändert.'],
+  ['Als Hörer will ich wissen, welcher Song meiner Playlist am längsten dauert.','Der Song mit der größten Dauer wird geliefert. Haben mehrere Songs dieselbe größte Dauer, ist es der erste davon. Eine leere Playlist liefert null.'],
   ['Zusatz: Als Hörer will ich meine Playlist umdrehen.','Der letzte Song steht danach vorne. Es fehlt kein Song.']],13)}
  %EDITOR:k5%`,
- review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat getSongs() : List<Song>, gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void und alleLoeschenVon(pInterpret : String) : void, als Zusatz umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K3 und K4.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
+ review:{h:2635811693,dod:['Playlist hat „- name : String“ und zeigt mit „- songs“ und Multiplizität 1 auf List (ContentType : Song).','Playlist hat getSongs() : List<Song>, gesamtdauer() : int, songsVonAusgeben(pInterpret : String) : void, einfuegenAn(pSong : Song, pPosition : int) : void alleLoeschenVon(pInterpret : String) : void und laengsterSong() : Song, als Zusatz umdrehen() : void.','Player hat playlistHinzufuegen(pPlaylist : Playlist) : void.','Das Diagramm enthält Player, Playlist, Song, Queue, Stack und List mit allen Pfeilen aus K3 und K4.','Ihr begründet, warum die Playlist eine Liste ist und keine Schlange und kein Stapel.','Jede Klasse hat drei Fächer (Name, Attribute, Methoden), leere Fächer sind gezeichnet.','Alle Attribute und Methoden haben eine Sichtbarkeit (- oder +).','Attribute mit einfachem Typ stehen im Kasten als „- name : Typ“.','Attribute, die auf Objekte zeigen, sind Pfeile mit Namen (z. B. „- aktuell“) und Multiplizität, nicht im Kasten.','Methoden stehen als „+ name(pName : Typ) : Rückgabetyp“, ohne Rückgabe mit „: void“. Parameter beginnen mit p.','Generische Klassen heißen nur „Queue“, „Stack“ oder „List“, haben leere Fächer und oben rechts einen gestrichelten Kasten „ContentType : Song“. Zum Inhaltstyp führt kein Pfeil.','Zu jeder User Story des Moduls gehört eine Methode.'],sol:`<div class="fig">${DIA2}</div>`},
  merk:[],
  bluej:{proj:'Noch kein neuer Code',steps:['K5 ist Planung: Zeichnet das Implementationsdiagramm der ganzen App. Es ist die Vorlage für I3.'],code:''},
  ex:[
@@ -1570,6 +1592,7 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 13–14',phase:'Zyklus
  lead:'Euer Plan aus K5 steht. Jetzt programmiert eure Gruppe die Playlist und verbindet sie mit dem Player.',
  html:`${devHTML('playlist-impl')}
  <ul><li><code>gesamtdauer()</code> und <code>songsVonAusgeben(String pInterpret)</code> benutzen das Durchlauf-Muster.</li>
+ <li><code>laengsterSong()</code> benutzt das Maximum-Muster aus Ü3: den ersten Song als bisher längsten merken, dann alle durchlaufen und nur bei echt größerer Dauer ersetzen. Bei leerer Playlist bleibt es bei <code>null</code>.</li>
  <li><code>einfuegenAn(Song pSong, int pPosition)</code> läuft bis zur Position. Steht die Markierung dann auf einem Song, fügt <code>insert</code> davor ein, sonst hängt <code>append</code> hinten an.</li>
  <li><code>alleLoeschenVon(String pInterpret)</code> benutzt das Löschen-Muster: entweder <code>remove()</code> oder <code>next()</code>, nie beides.</li>
  <li><code>Playlist.umdrehen()</code> baut eine neue Liste. Jeder Song wird dort mit <code>toFirst()</code> und <code>insert()</code> ganz vorne eingefügt. So steht am Ende der letzte Song vorne.</li>
@@ -1577,14 +1600,14 @@ S.push({id:'playlist-impl',std:'I3 Implementation · Std. 13–14',phase:'Zyklus
  <p>Zusatz: <code>playlistUmgedrehtEinreihen(Playlist pPlaylist)</code> stellt die Songs rückwärts an, ohne die Playlist zu verändern. Dafür nimmt man einen Stapel als Hilfe. Player kennt die Playlist in beiden Methoden nur als Parameter, deshalb gibt es keinen Pfeil von Player zu Playlist.</p>`,
  merk:[],
  bluej:{proj:'Euer Projekt SoundQ',steps:[
-  'Aufgabe 1: <code>songHinzufuegen</code> mit <code>append</code> und <code>ausgeben()</code> mit dem Durchlauf-Muster aus F3, dann <code>gesamtdauer(): int</code> und <code>songsVonAusgeben(String pInterpret)</code> schreiben.',
+  'Aufgabe 1: <code>songHinzufuegen</code> mit <code>append</code> und <code>ausgeben()</code> mit dem Durchlauf-Muster aus F3, dann <code>gesamtdauer(): int</code>, <code>songsVonAusgeben(String pInterpret)</code> und <code>laengsterSong(): Song</code> schreiben.',
   'Aufgabe 2: <code>einfuegenAn(Song pSong, int pPosition)</code>. Position 1 ist der erste Song. Ist die Position größer als die Anzahl der Songs, wird hinten angehängt.',
   'Aufgabe 3: <code>alleLoeschenVon(String pInterpret)</code>. Testet mit „Die Kassetten“: Dort stehen Songs direkt hintereinander.',
   'Zusatz, Aufgabe 4: <code>Playlist.umdrehen()</code>.',
   'Aufgabe 5: <code>Player.playlistHinzufuegen(Playlist)</code>. Vergleicht danach euren Code mit eurem Diagramm aus K5.',
   'Zusatz, Aufgabe 6: <code>Player.playlistUmgedrehtEinreihen(Playlist)</code> mit einem Stapel. Die Playlist bleibt dabei unverändert.',
   'Wer nicht weiterkommt, macht im Projekt SoundQ_Stufe5_Playlist weiter.'],
-  code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n    public void einfuegenAn(Song pSong, int pPosition) { /* Aufgabe 2 */ }\n    public void alleLoeschenVon(String pInterpret) { /* Aufgabe 3 */ }\n    public void umdrehen() { /* Aufgabe 4 */ }\n}'},
+  code:'public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public int gesamtdauer() { /* Aufgabe 1 */ }\n    public void songsVonAusgeben(String pInterpret) { /* Aufgabe 1 */ }\n    public Song laengsterSong() { /* Aufgabe 1 */ }\n    public void einfuegenAn(Song pSong, int pPosition) { /* Aufgabe 2 */ }\n    public void alleLoeschenVon(String pInterpret) { /* Aufgabe 3 */ }\n    public void umdrehen() { /* Aufgabe 4 */ }\n}'},
  ex:[
   {id:'l4',type:'order',title:'gesamtdauer in die richtige Reihenfolge',prompt:'Bringe die Zeilen von <code>gesamtdauer()</code> in die richtige Reihenfolge.',
    head:'public int gesamtdauer() {',tail:'}',
@@ -2053,7 +2076,7 @@ function devHTML(id){
 const TESTS={
  'queue-app':[['beispielLaden(), dann 1× naechsterSong()','Neonlicht läuft'],['beispielLaden(), dann 3× naechsterSong()','Morgenrot läuft, gibAnzahlInWarteschlange() liefert 1'],['beispielLaden(), dann gesamtspielzeit()','842, danach stehen noch 4 Songs in der Schlange'],['neuer Player, naechsterSong()','null, kein Absturz']],
  'verlauf':[['beispielLaden(), 3× naechsterSong(), dann zurueck()','Otto läuft, vorne in der Warteschlange steht Morgenrot'],['danach noch einmal zurueck()','Neonlicht läuft'],['neuer Player, zurueck()','null, kein Absturz'],['beispielLaden(), warteschlangeUmdrehen(), naechsterSong()','Bahnsteig 7 läuft'],['Zusatz: istPalindrom("Otto"), ("Reliefpfeiler"), ("Neonlicht")','true, true, false']],
- 'playlist-impl':[['beispielLaden(), dann gesamtdauer()','1277'],['einfuegenAn(neuerSong, 2)','neuerSong ist der 2. Song'],['einfuegenAn(neuerSong, 99)','neuerSong ist der letzte Song'],['alleLoeschenVon("Die Kassetten")','3 Songs bleiben übrig'],['Zusatz: umdrehen()','Reliefpfeiler ist der erste Song'],['Player: playlistHinzufuegen(p)','6 Songs in der Warteschlange, zuerst Neonlicht']]};
+ 'playlist-impl':[['beispielLaden(), dann gesamtdauer()','1277'],['beispielLaden(), dann laengsterSong()','Morgenrot (247 Sekunden)'],['neue leere Playlist, laengsterSong()','null, kein Absturz'],['einfuegenAn(neuerSong, 2)','neuerSong ist der 2. Song'],['einfuegenAn(neuerSong, 99)','neuerSong ist der letzte Song'],['alleLoeschenVon("Die Kassetten")','3 Songs bleiben übrig'],['Zusatz: umdrehen()','Reliefpfeiler ist der erste Song'],['Player: playlistHinzufuegen(p)','6 Songs in der Warteschlange, zuerst Neonlicht']]};
 const GER={
  'queue-app':['Gerüst aus dem Diagramm anlegen.','Legt in BlueJ ein neues Projekt an, erstellt die Klassen aus eurem K3-Diagramm und füllt Attribute, Konstruktor und Methodenköpfe. Danach holt ihr die Abiturklasse Queue dazu und übersetzt.',
   'Fangt vorne an: erst die Klassen aus eurem Implementationsdiagramm, dann die Abiturklasse. Der Mini-BlueJ zeigt, welche Klicks ihr braucht. Klickt selbst oder lasst es euch vorführen.','q',
