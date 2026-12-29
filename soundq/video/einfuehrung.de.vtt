@@ -1,0 +1,276 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:02.319
+Hallo zusammen, richtig cool, dass ihr da seid.
+
+00:00:02.319 --> 00:00:04.741
+Wir fackeln heute gar nicht lange und legen
+direkt los.
+
+00:00:04.741 --> 00:00:06.370
+Wir haben nämlich ordentlich was vor.
+
+00:00:06.700 --> 00:00:11.400
+In dieser Einführung bleibt es nicht bei grauer
+Theorie, nein, ihr werdet selbst aktiv.
+
+00:00:11.500 --> 00:00:14.000
+Wir bauen zusammen nämlich unsere ganz eigene
+Musik-App.
+
+00:00:14.940 --> 00:00:17.446
+Abschnitt 1: Eine Frage zum Einstieg.
+
+00:00:17.446 --> 00:00:18.800
+Musik auf dem Handy.
+
+00:00:19.670 --> 00:00:23.300
+Überlegt mal kurz. Ihr hört jeden Tag Musik auf
+dem Handy, oder?
+
+00:00:23.640 --> 00:00:27.200
+Aber woher weiß die App eigentlich, welcher Song
+als Nächstes kommt?
+
+00:00:27.450 --> 00:00:30.200
+Und wie genau merkt sie sich, was du schon
+gehört hast?
+
+00:00:30.500 --> 00:00:33.200
+Tja, das ist unser kleines Rätsel für den Start.
+
+00:00:33.450 --> 00:00:36.408
+Keine Sorge, die Lösung verrate ich euch jetzt
+noch absolut nicht.
+
+00:00:36.408 --> 00:00:38.200
+Das dürft ihr schön selbst herausfinden.
+
+00:00:39.030 --> 00:00:40.847
+Abschnitt 2: Was ist SoundQ?
+
+00:00:40.847 --> 00:00:42.600
+Euer eigenes Java-Programm.
+
+00:00:43.900 --> 00:00:46.700
+Also: Eure neue App bekommt genau drei Bereiche.
+
+00:00:46.940 --> 00:00:48.224
+Erstens: „Als Nächstes“.
+
+00:00:48.224 --> 00:00:50.900
+Da stecken die Songs drin, die noch laufen
+sollen.
+
+00:00:51.320 --> 00:00:55.000
+Zweitens den „Zurück-Verlauf“ für alles, was
+schon gelaufen ist.
+
+00:00:55.290 --> 00:00:59.400
+Und drittens die klassische Playlist, eine
+Sammlung, in der man flexibel arbeiten kann.
+
+00:00:59.990 --> 00:01:02.100
+Alle drei Bereiche speichern Songs, logisch.
+
+00:01:02.330 --> 00:01:05.700
+Aber interessanterweise verhalten sie sich im
+Hintergrund komplett verschieden.
+
+00:01:06.040 --> 00:01:09.400
+Woran genau das liegt? Nun, auch das findet ihr
+bald selbst heraus.
+
+00:01:10.140 --> 00:01:12.139
+Abschnitt 3: Worum geht es hier?
+
+00:01:12.139 --> 00:01:13.700
+Daten sinnvoll speichern.
+
+00:01:14.360 --> 00:01:16.000
+Hier kommen wir zum Kern der Sache.
+
+00:01:16.250 --> 00:01:19.600
+Es gibt dafür einen festen Begriff, den ihr euch
+wirklich gut merken müsst:
+
+00:01:20.250 --> 00:01:21.400
+Datenstruktur.
+
+00:01:21.620 --> 00:01:23.600
+Was bedeutet das? Ganz einfach:
+
+00:01:23.770 --> 00:01:27.900
+Eine Datenstruktur ist eine bestimmte Art, Daten
+zu speichern und auf sie zuzugreifen.
+
+00:01:28.180 --> 00:01:30.900
+Das ist ab heute absolut unser wichtigstes
+Werkzeug.
+
+00:01:32.090 --> 00:01:33.557
+Um das Ganze spannend zu machen,
+
+00:01:33.557 --> 00:01:36.400
+werden euch zwei Leitfragen durch die gesamte
+Reihe begleiten.
+
+00:01:36.700 --> 00:01:40.700
+Erstens: Welche Datenstruktur passt eigentlich
+zu welchem Bereich der App?
+
+00:01:41.110 --> 00:01:44.400
+Und zweitens: Am Anfang speichert SoundQ nur
+Songs.
+
+00:01:44.500 --> 00:01:46.480
+Aber was passiert mit eurem Programm, wenn
+später
+
+00:01:46.480 --> 00:01:48.500
+zum Beispiel auch Podcastfolgen dazukommen
+sollen?
+
+00:01:49.180 --> 00:01:52.500
+Wie gesagt, hier und heute gibt es darauf noch
+überhaupt keine Hinweise von mir.
+
+00:01:52.980 --> 00:01:54.771
+Das entdeckt ihr alles Schritt für Schritt
+
+00:01:54.771 --> 00:01:57.500
+beim Ausprobieren, beim Planen und natürlich
+beim Programmieren.
+
+00:01:58.200 --> 00:02:00.792
+Abschnitt 4: So ist die Reihe aufgebaut.
+
+00:02:00.792 --> 00:02:02.800
+Arbeiten in Modulen und Zyklen.
+
+00:02:03.770 --> 00:02:05.200
+Wie läuft das Ganze also ab?
+
+00:02:05.530 --> 00:02:09.000
+Wir arbeiten in euren Kleingruppen durch
+verschiedene überschaubare Module.
+
+00:02:09.300 --> 00:02:11.400
+Und dieser Ablauf, der wiederholt sich immer
+wieder.
+
+00:02:11.480 --> 00:02:15.000
+Ihr startet jedes Mal damit, den fertigen Player
+einfach mal zu erkunden.
+
+00:02:15.220 --> 00:02:17.556
+Danach kommt ein absolut essenzieller Schritt:
+
+00:02:17.556 --> 00:02:19.587
+Ihr müsst planen und Diagramme zeichnen.
+
+00:02:19.587 --> 00:02:23.700
+Das passiert wirklich immer, bevor ihr auch nur
+eine einzige Zeile Code schreibt.
+
+00:02:24.050 --> 00:02:27.000
+Okay? Erst danach setzt ihr eure Ideen beim
+Programmieren um.
+
+00:02:27.480 --> 00:02:30.600
+Und ganz zum Schluss gibt es dann noch einen
+kurzen Code-Check durch die Lehrkraft.
+
+00:02:31.190 --> 00:02:33.708
+Abschnitt 5: Die Trainingsseite nutzen.
+
+00:02:33.708 --> 00:02:35.000
+Deine Lernplattform.
+
+00:02:36.120 --> 00:02:39.400
+Okay, eine kurze, aber extrem wichtige Warnung
+direkt vorab:
+
+00:02:39.640 --> 00:02:42.896
+Euer Fortschritt wird immer nur lokal in dem
+Browser gespeichert,
+
+00:02:42.896 --> 00:02:44.800
+den ihr gerade in diesem Moment nutzt.
+
+00:02:44.980 --> 00:02:47.100
+Arbeitet also bitte immer am selben Gerät.
+
+00:02:47.800 --> 00:02:50.000
+Auf der Trainingsseite selbst findet ihr dann
+alles.
+
+00:02:50.100 --> 00:02:52.300
+„Starten“ bringt euch direkt zum ersten Modul.
+
+00:02:52.440 --> 00:02:55.100
+Unter „Orientieren“ findet ihr den genauen
+Fahrplan.
+
+00:02:55.580 --> 00:02:57.790
+Super wichtig ist das Ausprobieren. Da könnt ihr
+
+00:02:57.790 --> 00:03:00.000
+den fertigen Player jederzeit öffnen und testen.
+
+00:03:00.300 --> 00:03:02.076
+Dann haben wir noch Bereiche zum Üben,
+
+00:03:02.076 --> 00:03:05.300
+in denen Fehler absolut erlaubt sind und ihr
+stressfrei testen könnt.
+
+00:03:05.600 --> 00:03:07.638
+Und falls ihr mal was vergessen habt, könnt ihr
+
+00:03:07.638 --> 00:03:10.500
+unter „Nachschlagen“ ganz entspannt alle
+wichtigen Befehle finden.
+
+00:03:11.130 --> 00:03:14.339
+Und damit sind wir bei Abschnitt 6: Dein erster
+Auftrag.
+
+00:03:14.339 --> 00:03:15.600
+Los geht’s mit SoundQ.
+
+00:03:16.150 --> 00:03:18.400
+So, genug geredet, jetzt seid ihr dran.
+
+00:03:18.650 --> 00:03:20.611
+Euer allererster Auftrag lautet:
+
+00:03:20.611 --> 00:03:23.000
+Öffnet das Modul „Den Player erkunden“.
+
+00:03:23.400 --> 00:03:26.395
+Spielt einfach mal ein bisschen mit dem Player.
+Drückt die Tasten,
+
+00:03:26.395 --> 00:03:28.800
+beobachtet genau, was in den drei Bereichen
+passiert.
+
+00:03:29.030 --> 00:03:31.000
+Achtet dabei auf zwei konkrete Dinge:
+
+00:03:31.180 --> 00:03:32.969
+Wo genau kommt ein Song hinein?
+
+00:03:32.969 --> 00:03:34.700
+Und wo kommt er wieder heraus?
+
+00:03:35.040 --> 00:03:37.118
+Ihr braucht dafür noch absolut keinen Code.
+
+00:03:37.118 --> 00:03:40.500
+Schaut einfach mal ganz genau hin und lasst das
+Ganze auf euch wirken.
+
+00:03:40.900 --> 00:03:43.600
+Also, viel Spaß mit SoundQ und legt los!
