@@ -2,18 +2,18 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Ein einfaches Fenster für die Musik-App SoundQ (Startgerüst).
+ * Eine einfache grafische Oberfläche (GUI) für die Musik-App SoundQ (Startgerüst).
  * <p>
- * Das Fenster speichert selbst keine Songs. Es ruft nur Methoden des Players
- * auf und zeigt an, was der Player liefert.
+ * Die Oberfläche speichert selbst keine Songs. Sie ruft nur Methoden des
+ * Players auf und zeigt an, was der Player liefert.
  * <p>
  * Starten in BlueJ: erst ein Player-Objekt erzeugen und beispielLaden()
- * aufrufen, dann new SoundQFenster(player) mit diesem Objekt als Parameter.
+ * aufrufen, dann new SoundQGUI(player) mit diesem Objekt als Parameter.
  *
  * @author SoundQ-Team (Q1 Informatik)
  * @version 2027-02
  */
-public class SoundQFenster extends JFrame {
+public class SoundQGUI extends JFrame {
 
     private Player player;          // der Player mit der ganzen Logik
     private JLabel anzeigeAktuell;  // Textfeld: Was läuft gerade?
@@ -21,17 +21,17 @@ public class SoundQFenster extends JFrame {
     private JLabel anzeigeInfo;
 
     /**
-     * Erzeugt das Fenster und macht es sichtbar.
+     * Erzeugt die Oberfläche und macht sie sichtbar.
      *
      * @param pPlayer der Player, der bedient werden soll
      */
-    public SoundQFenster(Player pPlayer) {
+    public SoundQGUI(Player pPlayer) {
         player = pPlayer;
 
-        // 1. Fenster einstellen
+        // 1. Programmfenster einstellen
         setTitle("SoundQ");
         setSize(480, 260);
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE); // schließt nur das Fenster, nicht BlueJ
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE); // schließt nur die Oberfläche, nicht BlueJ
 
         // 2. Anzeigen anlegen (untereinander)
         anzeigeAktuell = new JLabel("", JLabel.CENTER);
@@ -56,7 +56,7 @@ public class SoundQFenster extends JFrame {
         knopfWeiter.addActionListener(e -> weiterGeklickt());
         // HIER: eigenen Knopf mit einer eigenen Methode verbinden
 
-        // 5. Alles ins Fenster setzen und anzeigen
+        // 5. Alles in das Programmfenster setzen und anzeigen
         add(anzeigen, BorderLayout.CENTER);
         add(knoepfe, BorderLayout.SOUTH);
         aktualisieren();

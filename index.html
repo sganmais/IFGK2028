@@ -505,10 +505,11 @@ body.docked .ex .nmopen{display:none}
 .mbctx{z-index:6;max-height:230px;overflow:auto;font-size:12px}.mbctx button{padding:3px 12px}.mbctx hr{margin:2px 0;border:0;border-top:1px solid #ccc}
 .mbdlgwrap.mbpick{bottom:84px}
 .mbsig{font-family:ui-monospace,Consolas,monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mbsig .mbfield{min-width:80px;font-family:inherit}
-.mbdoc{font-size:11px;color:#555;font-style:italic}
+.mbdlg .mbdoc{position:static;width:auto;aspect-ratio:auto;background:none;border:0;box-shadow:none;font-size:11px;color:#555;font-style:italic}
 .mbret{font-family:ui-monospace,Consolas,monospace;background:#fff;border:1px solid #aaa;padding:6px 8px}
 .mbinsp{border-collapse:collapse;background:#fff;font-family:ui-monospace,Consolas,monospace;font-size:12px}.mbinsp td{border:1px solid #ccc;padding:3px 6px}
 .mbterm{position:absolute;inset:34px 24px 70px;background:#fff;border:1px solid #888;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;z-index:7}.mbterm pre{flex:1;margin:0;padding:8px;font:12px/1.4 ui-monospace,Consolas,monospace;background:#fff;color:#000;overflow:auto}.mbterm .mbbtns{padding:0 8px 6px}
+.mbgui{position:absolute;inset:52px 12% auto;background:#eee;border:1px solid #777;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:7}.mbgb{display:flex;flex-direction:column;gap:8px;padding:14px 8px;text-align:center}.mbgb b{font-size:18px}.mbgk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 8px 12px}.mbgk button{background:#d6e4f2;border:1px solid #7f9db9;padding:5px 14px;cursor:pointer}.mbx{background:none;border:0;padding:0 6px;cursor:pointer}
 .mbfield{background:#fff;border:1px solid #888;padding:4px 6px;text-align:left;min-height:24px;cursor:text}
 .mbro{color:#666}
 .mbradio{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
@@ -730,8 +731,8 @@ const MBJ_CODE={
  Player3:`public class Player {\n    private Song aktuell;\n    private Queue<Song> warteschlange;\n    private Stack<Song> verlauf;\n\n    // … Konstruktor und Methoden aus I1 und I2 …\n\n+    public void playlistHinzufuegen(Playlist pPlaylist) { }\n}`,
  Playlist:`public class Playlist {\n    private String name;\n    private List<Song> songs;\n\n    public Playlist(String pName) {\n        name = pName;\n        songs = new List<Song>();\n    }\n\n    public List<Song> getSongs() { return songs; }\n    public void songHinzufuegen(Song pSong) { }\n    public int gesamtdauer() { return 0; }\n    public void songsVonAusgeben(String pInterpret) { }\n    public void einfuegenAn(Song pSong, int pPosition) { }\n    public void alleLoeschenVon(String pInterpret) { }\n    public Song laengsterSong() { return null; }\n    public void umdrehen() { }\n}`
 };
-const MBJ_POS={Player:[30,30],Song:[30,200],Queue:[230,30],Stack:[230,200],Playlist:[430,30],List:[430,200]};
-const MBJ_ARROWS=[['Player','Song','90,100 90,198'],['Player','Queue','150,62 228,62'],['Player','Stack','150,88 196,88 196,232 228,232'],['Player','Playlist','90,30 90,12 490,12 490,28'],['Playlist','Song','450,100 450,170 130,170 130,198'],['Playlist','List','490,100 490,198']];
+const MBJ_POS={Player:[30,30],Song:[30,200],Queue:[230,30],Stack:[230,200],Playlist:[430,30],List:[430,200],SoundQGUI:[430,30]};
+const MBJ_ARROWS=[['Player','Song','90,100 90,198'],['Player','Queue','150,62 228,62'],['Player','Stack','150,88 196,88 196,232 228,232'],['Player','Playlist','90,30 90,12 490,12 490,28'],['Playlist','Song','450,100 450,170 130,170 130,198'],['Playlist','List','490,100 490,198'],['SoundQGUI','Player','490,30 490,12 90,12 90,28'],['SoundQGUI','Song','450,100 450,170 130,170 130,198']];
 function mbjCls(o){return Object.fromEntries(o.map(([n,c,f])=>[n,{c,f}]))}
 const MBJ_PM={
  I1:['void abspielen(Song pSong)','void beispielLaden()','int gesamtspielzeit()','int gibAnzahlInWarteschlange()','Song gibAktuellenSong()','Song gibVorderenSong()','Song naechsterSong()','void songHinzufuegen(Song pSong)','void warteschlangeAusgeben()','boolean warteschlangeLeer()'],
@@ -746,6 +747,18 @@ const MBJS={
  vd:(o,m,t,term)=>['ctx:m:'+m,t,s=>{s.ctx=null;s.msg=o+'.'+m+'() ausgeführt';if(term)s.term=term}],
  call:(o,m,sig,doc,t)=>['ctx:m:'+m,t,s=>{s.ctx=null;s.dlg={k:'call',sig,doc,call:o+'.'+m,v:''}}],
  close:t=>['dlg:close',t,s=>s.dlg=null]};
+const MBJ_GUI=n=>n>2?`public class SoundQGUI extends JFrame {\n\n    // … Konstruktor mit dem neuen Knopf …\n\n    private void weiterGeklickt() {\n        player.naechsterSong();\n        aktualisieren();\n    }\n\n+    private void umdrehenGeklickt() {\n+        player.warteschlangeUmdrehen();\n+        aktualisieren();\n+    }\n\n    // …\n}`:`public class SoundQGUI extends JFrame {\n\n    public SoundQGUI(Player pPlayer) {\n        // …\n        knoepfe.add(knopfWeiter);\n${n>0?`${n===1?'+':''}        JButton knopfUmdrehen = new JButton("Umdrehen");\n${n===1?'+':''}        knoepfe.add(knopfUmdrehen);`:'        // HIER: eigenen Knopf anlegen und zu knoepfe hinzufügen'}\n\n        knopfWeiter.addActionListener(e -> weiterGeklickt());\n${n>1?`${n===2?'+':''}        knopfUmdrehen.addActionListener(e -> umdrehenGeklickt());`:'        // HIER: eigenen Knopf mit einer eigenen Methode verbinden'}\n        // …\n    }\n\n    private void weiterGeklickt() {\n        player.naechsterSong();\n        aktualisieren();\n    }\n\n    // …\n}`;
+/* gemeinsame Schritte: Player erzeugen, Songs laden, Oberfläche starten */
+const MBJG=(knoepfe,neu)=>[
+ MBJS.newC('Player','Player()',neu?'Nach dem Übersetzen braucht ihr neue Objekte. <b>Rechtsklick</b> auf Player.':'Die Oberfläche braucht einen Player, den sie bedienen kann. <b>Rechtsklick</b> auf Player (hier reicht ein Klick).'),
+ MBJS.newOk('Player','player1',[],'Wählt <b>new Player()</b>.'),
+ ['dlg:ok','Klickt auf <b>OK</b>. Das Objekt player1 liegt dann unten in der Objektleiste.',s=>{s.dlg=null;s.objs.push(['player1','Player'])}],
+ MBJS.objMenu('player1',MBJ_PM.I2,'Der Player ist noch leer. <b>Rechtsklick</b> auf player1.'),
+ MBJS.vd('player1','beispielLaden','Wählt <b>void beispielLaden()</b>. Jetzt stehen vier Songs in der Warteschlange.'),
+ MBJS.newC('SoundQGUI','SoundQGUI(Player pPlayer)','Jetzt startet ihr die Oberfläche: <b>Rechtsklick</b> auf die Klasse SoundQGUI.'),
+ ['ctx:new:SoundQGUI','Wählt <b>new SoundQGUI(Player pPlayer)</b>.',s=>{s.ctx=null;s.dlg={k:'new',cls:'SoundQGUI',name:'soundQGU1',params:['Player pPlayer'],vals:[''],pick:1}}],
+ ['obj:player1','Die Oberfläche fragt, welchen Player sie bedienen soll. Klickt unten in der Objektleiste auf <b>player1</b>.',s=>s.dlg.vals=['player1']],
+ ['dlg:ok','BlueJ hat <code>player1</code> eingetragen. Klickt auf <b>OK</b>.',s=>{s.dlg=null;s.msg='';s.objs.push(['soundQGU1','SoundQGUI']);s.gui=['kein Song','Neonlicht (Die Kassetten)',4,knoepfe]}]];
 const MBJ_SCN={
  q:{title:'Gerüst für I1 anlegen',start:()=>({proj:null,cls:{},uses:{}}),steps:[
   ['menu:Project','Öffne ein neues Projekt: Klicke im Menü auf <b>Project</b> (deutsch: Projekt).',s=>s.menu='Project'],
@@ -855,9 +868,31 @@ const MBJ_SCN={
   MBJS.objMenu('player1',MBJ_PM.I3P,'<b>Rechtsklick</b> auf player1.'),
   MBJS.res('player1','gibAnzahlInWarteschlange','int','3','<b>int gibAnzahlInWarteschlange()</b>.'),
   MBJS.close('<b>3</b>, weil die Kassetten-Songs vorher gelöscht wurden. Mit einer frisch geladenen Playlist wären es 6. <b>Close</b>.')],
-  done:'Geschafft: Konstruktor mit Parameter, Texte in Anführungszeichen, Objekte als Parameter. So prüft ihr alle Testfälle aus eurer Tabelle.'}};
+  done:'Geschafft: Konstruktor mit Parameter, Texte in Anführungszeichen, Objekte als Parameter. So prüft ihr alle Testfälle aus eurer Tabelle.'},
+ g1:{title:'Startgerüst einbinden und starten',rc:1,start:()=>({proj:'SoundQ',cls:mbjCls([['Song',1,1],['Player',1,1],['Queue',1,1],['Stack',1,1]]),uses:{Player:['Song','Queue','Stack']},objs:[]}),steps:[
+  ['menu:Edit','Ihr habt <b>SoundQGUI.java</b> heruntergeladen und euer Projekt geöffnet. Klickt auf <b>Edit</b> (deutsch: Bearbeiten).',s=>s.menu='Edit'],
+  ['item:addfile','Wählt <b>Add Class from File…</b> (Klasse aus Datei hinzufügen).',s=>{s.menu=null;s.dlg={k:'file',dir:null,sel:null,gui:1}}],
+  ['fc:SoundQGUI.java','Geht in den Ordner, in dem eure Downloads liegen, und wählt <b>SoundQGUI.java</b>.',s=>s.dlg.sel='SoundQGUI.java'],
+  ['dlg:ok','Klickt auf <b>Add</b>. BlueJ kopiert die Klasse in euer Projekt.',s=>{s.dlg=null;s.cls.SoundQGUI={c:0,f:1};s.uses.SoundQGUI=['Player','Song']}],
+  ['btn:compile','SoundQGUI ist noch schraffiert, also nicht übersetzt. Klickt auf <b>Compile</b> (Übersetzen).',s=>{for(const k in s.cls)s.cls[k].c=1;s.msg='Compiling… Done.'}],
+  ...MBJG(['Zurück','Weiter'],0),
+  ['gui:Weiter','Eure grafische Oberfläche ist da. Die Warteschlange ist gefüllt, aber es läuft noch kein Song. Klickt auf <b>Weiter</b>.',s=>s.gui=['Neonlicht (Die Kassetten)','Otto (Rentner Rockband)',3,['Zurück','Weiter']]],
+  ['gui:close','Neonlicht läuft, Otto ist als Nächstes dran. Der Knopf hat <code>naechsterSong()</code> aufgerufen und danach die Anzeige erneuert. Schließt die Oberfläche mit <b>✕</b>.',s=>s.gui=null]],
+  done:'Geschafft: Das Startgerüst läuft mit eurem Player. In Teil 2 kommt ein eigener Knopf dazu.'},
+ g2:{title:'Einen eigenen Knopf ergänzen',rc:1,start:()=>({proj:'SoundQ',cls:mbjCls([['Song',1,1],['Player',1,1],['Queue',1,1],['Stack',1,1],['SoundQGUI',1,1]]),uses:{Player:['Song','Queue','Stack'],SoundQGUI:['Player','Song']},objs:[]}),steps:[
+  ['rc:SoundQGUI','Macht einen <b>Rechtsklick</b> auf die Klasse SoundQGUI (hier reicht ein Klick).',s=>s.ctx={kind:'cls',on:'SoundQGUI',items:[['x','new SoundQGUI(Player pPlayer)'],['-'],['open','Open Editor'],['x','Compile'],['x','Inspect'],['x','Remove']]}],
+  ['ctx:open','Wählt <b>Open Editor</b>. Ein Doppelklick auf die Klasse geht auch.',s=>{s.ctx=null;s.ed={n:'SoundQGUI',code:MBJ_GUI(0),lbl:'✎ Knopf anlegen'}}],
+  ['ed:fill','Sucht im Konstruktor die erste Stelle <code>// HIER</code>. Legt dort den Knopf an und fügt ihn hinzu. Klickt auf <b>Knopf anlegen</b>.',s=>{s.ed.code=MBJ_GUI(1);s.ed.lbl='✎ Knopf verbinden'}],
+  ['ed:fill','An der zweiten Stelle <code>// HIER</code> legt ihr fest, welche Methode ein Klick aufruft. Klickt auf <b>Knopf verbinden</b>.',s=>{s.ed.code=MBJ_GUI(2);s.ed.lbl='✎ Methode schreiben'}],
+  ['ed:fill','Jetzt fehlt noch diese Methode. Sie ruft den Player auf und erneuert danach die Anzeige. Schreibt sie unter <code>weiterGeklickt()</code>. Klickt auf <b>Methode schreiben</b>.',s=>{s.ed.code=MBJ_GUI(3);s.ed.lbl='✓ Fertig'}],
+  ['ed:close','Neu sind also drei Stellen: Knopf, Verbindung und Methode. Klickt auf <b>Close</b>. Gespeichert wird automatisch.',s=>{s.ed=null;s.cls.SoundQGUI.c=0}],
+  ['btn:compile','Klickt auf <b>Compile</b>.',s=>{for(const k in s.cls)s.cls[k].c=1;s.msg='Compiling… Done.'}],
+  ...MBJG(['Zurück','Weiter','Umdrehen'],1),
+  ['gui:Umdrehen','Der neue Knopf ist da. Neonlicht steht vorne in der Warteschlange. Klickt auf <b>Umdrehen</b>.',s=>s.gui=['kein Song','Bahnsteig 7 (Die Kassetten)',4,['Zurück','Weiter','Umdrehen']]],
+  ['gui:close','Jetzt steht Bahnsteig 7 vorne. Der Knopf funktioniert. Schließt die Oberfläche mit <b>✕</b>.',s=>s.gui=null]],
+  done:'Geschafft. Genauso baut ihr den Knopf für eure eigene Funktion ein: anlegen, verbinden, Methode schreiben.'}};
 const MBJ={};
-function mbjState(k){if(!MBJ[k]){const s=MBJ_SCN[k].start();s.i=0;s.menu=null;s.dlg=null;s.ed=null;s.ctx=null;s.term=null;s.objs=s.objs||[];s.msg='';s.err='';MBJ[k]=s}return MBJ[k]}
+function mbjState(k){if(!MBJ[k]){const s=MBJ_SCN[k].start();s.i=0;s.menu=null;s.dlg=null;s.ed=null;s.ctx=null;s.term=null;s.gui=null;s.objs=s.objs||[];s.msg='';s.err='';MBJ[k]=s}return MBJ[k]}
 function mbjT(k,t){const s=mbjState(k),st=MBJ_SCN[k].steps[s.i];return st&&st[0]===t?' mbnext':''}
 function mbjInner(k){
  const S=MBJ_SCN[k],s=mbjState(k),st=S.steps[s.i],A=(t,lbl,cls='')=>`<button type="button" class="${cls}${mbjT(k,t)}" data-mb="${k}|${t}">${lbl}</button>`;
@@ -873,19 +908,20 @@ function mbjInner(k){
   if(s.ctx&&s.ctx.kind==='cls'){const [x,y]=MBJ_POS[s.ctx.on];h+=`<div class="mbdrop mbctx" style="left:${x/5.8+4}%;top:${y/2.9+16}%">${mbjCtx(k,s.ctx)}</div>`}
  } else h+=`<div class="mbempty">Kein Projekt geöffnet</div>`;
  h+=`</div></div><div class="mbbench" aria-label="Objektleiste">${s.objs.map(([o,c])=>A('obj:'+o,`${o}:<br>${c}`,'mbobj')).join('')}${s.ctx&&s.ctx.kind==='obj'?`<div class="mbdrop mbctx" style="top:auto;bottom:100%;left:${8+s.objs.findIndex(x=>x[0]===s.ctx.on)*90}px">${mbjCtx(k,s.ctx)}</div>`:''}</div><div class="mbstatus">${s.msg||''}</div>`;
- if(s.dlg){h+=`<div class="mbdlgwrap${s.dlg.k==='call'?' mbpick':''}"><div class="mbdlg">`;
+ if(s.dlg){h+=`<div class="mbdlgwrap${s.dlg.k==='call'||s.dlg.pick?' mbpick':''}"><div class="mbdlg">`;
   if(s.dlg.k==='new')h+=`<div class="mbdt">BlueJ: Create Object</div><label>Name of Instance:</label><div class="mbfield mbro">${s.dlg.name}</div><div class="mbsig">new ${s.dlg.cls}(${s.dlg.params.map((p,i)=>A('dlg:field',esc(s.dlg.vals[i])||'&nbsp;','mbfield')+`<span class="mbdoc">${p}</span>`).join(', ')})</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','OK','mbpri')}</div>`;
   if(s.dlg.k==='call')h+=`<div class="mbdt">BlueJ: Method Call</div><div class="mbdoc">/** ${s.dlg.doc} */</div><div class="mbsig">${s.dlg.sig}</div><div class="mbsig">${s.dlg.call} (${A('dlg:field',esc(s.dlg.v)||'&nbsp;','mbfield')})</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','OK','mbpri')}</div>`;
   if(s.dlg.k==='res')h+=`<div class="mbdt">BlueJ: Method Result</div><div class="mbsig">${s.dlg.call}</div><div>returned:</div><div class="mbret">${s.dlg.ret} <b>${s.dlg.val}</b></div><div class="mbbtns">${s.dlg.ret!=='int'&&s.dlg.ret!=='boolean'?A('res:inspect','Inspect')+`<button type="button" data-mb="${k}|dlg:x">Get</button>`:''}${A('dlg:close','Close','mbpri')}</div>`;
   if(s.dlg.k==='insp')h+=`<div class="mbdt">BlueJ: Object Inspector</div><div><b>${s.dlg.title}</b></div><table class="mbinsp">${s.dlg.fields.map(([a,b])=>`<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</table><div class="mbbtns">${A('dlg:close','Close','mbpri')}</div>`;
   if(s.dlg.k==='proj')h+=`<div class="mbdt">New Project</div><label>Project Name:</label>${A('dlg:field',s.dlg.v||'&nbsp;','mbfield')}<label>Parent Folder:</label><div class="mbfield mbro">…/Informatik/Q1</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','Create','mbpri')}</div>`;
   if(s.dlg.k==='cls')h+=`<div class="mbdt">Create New Class</div><label>Class Name:</label>${A('dlg:field',s.dlg.v||'&nbsp;','mbfield')}<label>Class Type:</label><div class="mbradio"><span>◉ Class</span><span>○ Abstract Class</span><span>○ Interface</span><span>○ Unit Test</span><span>○ Enum</span></div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','OK','mbpri')}</div>`;
-  if(s.dlg.k==='file'){const items=s.dlg.dir?['List.java','Queue.java','Stack.java']:['Abiturklassen','SoundQ','SoundQ_Stufe3_Warteschlange'];
+  if(s.dlg.k==='file'){const items=s.dlg.dir?['List.java','Queue.java','Stack.java']:s.dlg.gui?['Abiturklassen','SoundQ','SoundQGUI.java']:['Abiturklassen','SoundQ','SoundQ_Stufe3_Warteschlange'];
    h+=`<div class="mbdt">Add Class from File</div><div class="mbpath">${s.dlg.dir?'Downloads › Abiturklassen':'Downloads'}</div><div class="mbfiles">${items.map(f=>`<button type="button" class="mbfile${s.dlg.sel===f?' mbsel':''}${mbjT(k,'fc:'+f)}" data-mb="${k}|fc:${f}">${f.endsWith('.java')?'☕':'📁'} ${f}</button>`).join('')}</div><div class="mbbtns"><button type="button" data-mb="${k}|dlg:x">Cancel</button>${A('dlg:ok','Add','mbpri')}</div>`}
   h+=`</div></div>`}
  if(s.ed){const code=esc(s.ed.code).split('\n').map(l=>l.startsWith('+')?`<mark>${l.slice(1)}</mark>`:l).join('\n');
-  h+=`<div class="mbed"><div class="mbtitle"><span>${s.ed.n} – ${s.proj}</span><span aria-hidden="true">✕</span></div><div class="mbtool"><button type="button" data-mb="${k}|ed:x">Compile</button><button type="button" data-mb="${k}|ed:x">Undo</button><button type="button" data-mb="${k}|ed:x">Cut</button><button type="button" data-mb="${k}|ed:x">Copy</button><button type="button" data-mb="${k}|ed:x">Paste</button><button type="button" data-mb="${k}|ed:x">Find…</button>${A('ed:close','Close')}<span class="mbsrc">Source Code ▾</span></div><pre class="mbcode">${code}</pre>${A('ed:fill','✎ Aus dem Diagramm übertragen','mbfill')}</div>`}
+  h+=`<div class="mbed"><div class="mbtitle"><span>${s.ed.n} – ${s.proj}</span><span aria-hidden="true">✕</span></div><div class="mbtool"><button type="button" data-mb="${k}|ed:x">Compile</button><button type="button" data-mb="${k}|ed:x">Undo</button><button type="button" data-mb="${k}|ed:x">Cut</button><button type="button" data-mb="${k}|ed:x">Copy</button><button type="button" data-mb="${k}|ed:x">Paste</button><button type="button" data-mb="${k}|ed:x">Find…</button>${A('ed:close','Close')}<span class="mbsrc">Source Code ▾</span></div><pre class="mbcode">${code}</pre>${A('ed:fill',s.ed.lbl||'✎ Aus dem Diagramm übertragen','mbfill')}</div>`}
  if(s.term)h+=`<div class="mbterm"><div class="mbtitle"><span>BlueJ: Terminal Window – ${s.proj}</span></div><pre>${esc(s.term)}</pre><div class="mbbtns">${A('term:close','Close','mbpri')}</div></div>`;
+ if(s.gui)h+=`<div class="mbgui"><div class="mbtitle"><span>SoundQ</span>${A('gui:close','✕','mbx')}</div><div class="mbgb"><b>${s.gui[0]}</b><span>Als Nächstes: ${s.gui[1]}</span><span>${s.gui[2]} Songs in der Warteschlange</span></div><div class="mbgk">${s.gui[3].map(b=>A('gui:'+b,b)).join('')}</div></div>`;
  h+=`</div>`;
  const done=s.i>=S.steps.length;
  const tip=`<div class="mbtip" role="status"><b>${done?'✓':'Schritt '+(s.i+1)+' von '+S.steps.length}</b> ${done?S.done:st[1]}${s.err?`<div class="mberr">${s.err}</div>`:''}</div>`;
@@ -894,7 +930,7 @@ function mbjInner(k){
 }
 function mbjCtx(k,c){return c.items.map(([t,l])=>t==='-'?'<hr>':t==='x'?`<button type="button" data-mb="${k}|ctx:x">${esc(l)}</button>`:`<button type="button" class="${mbjT(k,'ctx:'+t).trim()}" data-mb="${k}|ctx:${t}">${esc(l)}</button>`).join('')}
 function mbjHTML(k){return `<div class="mbj" id="mbj-${k}" aria-label="Mini-BlueJ: ${MBJ_SCN[k].title}">${mbjInner(k)}</div>`}
-function mbjRender(k){const el=document.getElementById('mbj-'+k);if(el)el.innerHTML=mbjInner(k)}
+function mbjRender(k){const el=document.getElementById('mbj-'+k);if(!el)return;el.innerHTML=mbjInner(k);const m=el.querySelector('.mbcode mark');if(m){const c=m.closest('.mbcode');c.scrollTop+=m.getBoundingClientRect().top-c.getBoundingClientRect().top-c.clientHeight/3}}
 function mbjDo(k,t){const s=mbjState(k),S=MBJ_SCN[k],st=S.steps[s.i];if(!st)return;
  if(st[0]===t){st[2](s);s.i++;s.err='';if(s.i>=S.steps.length)s.done=1}
  else s.err='Nicht ganz. Der nächste Klick ist gelb markiert.';
@@ -1708,13 +1744,13 @@ Song hat: String getTitel(), String getInterpret(), int getDauer() (in Sekunden)
 Player hat:
 ${FREI_M.filter((_,i)=>freiM().includes(i)).map(([m,d])=>`- ${m}: ${d}`).join('\n')}${own.length?`${FREI.pl?'\nPlaylist hat:':''}\n${own.map(m=>`- ${m}: eigene Methode`).join('\n')}`:''}
 
-So soll das Fenster aussehen:
+So soll die Oberfläche aussehen:
 ${(FREI.look||'').trim()||'- oben groß der laufende Song, darunter der nächste Song\n- unten Knöpfe für die Methoden, die etwas verändern'}
 
 Regeln:
-- Schreibe genau eine Klasse: public class SoundQFenster extends JFrame
-- Der Konstruktor ist SoundQFenster(Player pPlayer${FREI.pl?', Playlist pPlaylist':''}). Keine main-Methode.
-- Das Fenster ruft nur die Methoden oben auf. Es speichert selbst keine Songs.
+- Schreibe genau eine Klasse: public class SoundQGUI extends JFrame
+- Der Konstruktor ist SoundQGUI(Player pPlayer${FREI.pl?', Playlist pPlaylist':''}). Keine main-Methode.
+- Die Oberfläche ruft nur die Methoden oben auf. Sie speichert selbst keine Songs.
 - Benutze nichts aus java.util. Queue, Stack und List sind bei uns eigene Klassen.
 - Nach jedem Klick werden alle Anzeigen aktualisiert. null wird als "kein Song" angezeigt.
 - Benutze DISPOSE_ON_CLOSE, damit BlueJ offen bleibt.
@@ -1723,8 +1759,8 @@ Regeln:
 }
 const freiFeld=([k,l,p])=>`<label>${l}<textarea data-frei="${k}" rows="${k==='test'||k==='kopf'?3:2}" placeholder="${esc(p)}">${esc(FREI[k]||'')}</textarea></label>`;
 const freiSteck=()=>`<div class="stform">${FREI_F.map(freiFeld).join('')}</div><p class="small">Eure Eingaben bleiben nur in diesem Browser. Schreibt den Steckbrief zusätzlich ab oder macht einen Screenshot.</p>`;
-const freiBau=()=>`<fieldset class="freim"><legend>Welche Player-Methoden soll das Fenster benutzen?</legend>${FREI_M.map(([m],i)=>`<label><input type="checkbox" data-freim="${i}" ${freiM().includes(i)?'checked':''}> <code>${m}</code></label>`).join('')}<label><input type="checkbox" data-freipl ${FREI.pl?'checked':''}> <span>Unsere eigene Methode steht in der Klasse <code>Playlist</code>. Das Fenster bekommt dann beide Objekte.</span></label></fieldset>
- <div class="stform">${freiFeld(['look','Wie soll das Fenster aussehen?','- dunkler Hintergrund, gelbe Schrift\n- links die Warteschlange, unten drei große Knöpfe'])}</div>
+const freiBau=()=>`<fieldset class="freim"><legend>Welche Player-Methoden soll die Oberfläche benutzen?</legend>${FREI_M.map(([m],i)=>`<label><input type="checkbox" data-freim="${i}" ${freiM().includes(i)?'checked':''}> <code>${m}</code></label>`).join('')}<label><input type="checkbox" data-freipl ${FREI.pl?'checked':''}> <span>Unsere eigene Methode steht in der Klasse <code>Playlist</code>. Die Oberfläche bekommt dann beide Objekte.</span></label></fieldset>
+ <div class="stform">${freiFeld(['look','Wie soll die Oberfläche aussehen?','- dunkler Hintergrund, gelbe Schrift\n- links die Warteschlange, unten drei große Knöpfe'])}</div>
  <h4>Euer Prompt</h4><pre class="freip"><code id="freiprompt">${esc(freiPrompt())}</code></pre>
  <div class="btns"><button class="pri" data-freicopy>Prompt kopieren</button><span class="small" id="freimsg" role="status"></span></div>`;
 document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;if(!d) return;
@@ -1741,14 +1777,14 @@ document.addEventListener('click',async ev=>{if(!ev.target.closest('[data-freico
 
 S.push({id:'frei',std:'O1 Offen · Std. 15 und zu Hause',phase:'Abschluss',title:'Eure eigene Funktion für SoundQ',
  short:'Eigene Idee planen, programmieren und vorstellen',
- lead:'Jetzt entscheidet ihr, was SoundQ noch können soll. Ihr plant und programmiert eine eigene Funktion. Wenn ihr wollt, bekommt eure App dazu ein richtiges Fenster mit Knöpfen, und eine KI darf euch dabei helfen.',
+ lead:'Jetzt entscheidet ihr, was SoundQ noch können soll. Ihr plant und programmiert eine eigene Funktion. Wenn ihr wollt, bekommt eure App dazu eine grafische Oberfläche mit Knöpfen zum Anklicken, und eine KI darf euch dabei helfen.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3>
  <ol><li><b>Idee wählen.</b> Nehmt eine Idee aus der Liste oder eine eigene.</li>
  <li><b>Planen.</b> Füllt den Steckbrief aus. Zeigt ihn eurer Lehrkraft, bevor ihr programmiert.</li>
  <li><b>Logik selbst programmieren.</b> Schreibt, dokumentiert und testet eure Methode in BlueJ. Diesen Teil schreibt keine KI.</li>
- <li><b>Oberfläche gestalten (freiwillig).</b> Baut ein Fenster, mit KI oder mit dem Startgerüst.</li>
+ <li><b>Grafische Oberfläche gestalten (freiwillig).</b> Baut Anzeige und Knöpfe für eure App, mit dem Startgerüst oder mit KI.</li>
  <li><b>Vorstellen.</b> Eine Woche nach dem Start zeigt ihr eure Funktion in 3 Minuten. Jedes Mitglied erklärt einen Teil des Codes.</li></ol>
- <p>Schritt 1 bis 3 und 5 gehören für alle dazu. Eine gut begründete Methode ohne Fenster ist eine vollständige Lösung.</p></div>
+ <p>Schritt 1 bis 3 und 5 gehören für alle dazu. Eine gut begründete Methode ohne grafische Oberfläche ist eine vollständige Lösung.</p></div>
  <details class="niv" open><summary><b>1 · Idee</b> · auswählen oder selbst erfinden</summary>
  <table><thead><tr><th>Idee</th><th>Das passiert</th><th>Denkt darüber nach</th></tr></thead><tbody>
  <tr><td><b>Als Nächstes spielen</b></td><td>Ein Song drängelt sich ganz nach vorne.</td><td>Vorne einfügen kann eure Datenstruktur vielleicht nicht direkt. Wo habt ihr das schon einmal gelöst?</td></tr>
@@ -1762,55 +1798,62 @@ S.push({id:'frei',std:'O1 Offen · Std. 15 und zu Hause',phase:'Abschluss',title
  <details class="niv" open><summary><b>2 · Steckbrief</b> · erst planen, dann programmieren</summary>%FREISTECK%
  <p>Ergänzt danach euer Implementationsdiagramm aus K5 um die neue Methode und, falls nötig, um ein neues Attribut.</p></details>
  <details class="niv"><summary><b>3 · Logik</b> · eure eigene Leistung</summary>
- <ul class="rvl"><li>Schreibt den Kommentar im Stil der Abiturklassen, auch für den Sonderfall (leer, null).</li><li>Schreibt die Methode selbst und testet sie in BlueJ ohne Fenster.</li><li>Prüft beide Testfälle aus dem Steckbrief.</li></ul>
+ <ul class="rvl"><li>Schreibt den Kommentar im Stil der Abiturklassen, auch für den Sonderfall (leer, null).</li><li>Schreibt die Methode selbst und testet sie in BlueJ, noch ohne Oberfläche.</li><li>Prüft beide Testfälle aus dem Steckbrief.</li></ul>
  <p><b>Ihr hängt fest?</b> Geht in dieser Reihenfolge vor:</p>
  <ol><li>Spielt den Ablauf mit Zetteln oder im „♪ Player“ durch.</li><li>Sucht im Projekt ein Muster, das ihr schon kennt: Durchlauf, Hilfsschlange, Umdrehen, Löschen.</li><li>Fragt eine andere Gruppe oder eure Lehrkraft.</li><li>Lasst euch von der KI eine Fehlermeldung <b>erklären</b>. Sie soll die Methode nicht für euch schreiben.</li></ol></details>
- <details class="niv" open><summary><b>4 · Oberfläche</b> · mit KI oder mit dem Startgerüst</summary>
- <p>Ein Fenster zeigt nur an, was der Player liefert, und gibt Klicks an ihn weiter. Deshalb müsst ihr an eurem Player fast nichts ändern. In Java heißt der Baukasten für Fenster <b>Swing</b>. Den müsst ihr nicht auswendig können.</p>
+ <details class="niv" open><summary><b>4 · Grafische Oberfläche</b> · mit dem Startgerüst oder mit KI</summary>
+ <p>Die <b>grafische Oberfläche</b> (kurz <b>GUI</b>) ist der Teil einer App, den man sieht und anklickt: Texte, Bilder und Knöpfe. Bisher ruft ihr Methoden in BlueJ mit Rechtsklick auf. Mit einer Oberfläche reicht ein Klick auf einen Knopf.</p>
+ <p>Sie zeigt nur an, was der Player liefert, und gibt Klicks an ihn weiter. Deshalb müsst ihr an eurem Player fast nichts ändern. In Java heißt der Baukasten für grafische Oberflächen <b>Swing</b>. Den müsst ihr nicht auswendig können.</p>
  <p><b>Sucht euch einen Weg aus:</b></p>
- <ul><li><b>Mit dem Startgerüst:</b> Ihr ladet ein kleines, fertiges Fenster und ergänzt eure eigenen Knöpfe. Das geht ganz ohne KI.</li><li><b>Mit KI:</b> Ihr beschreibt der KI das Fenster, prüft ihren Code und verbessert ihn.</li></ul>
+ <ul><li><b>Mit dem Startgerüst:</b> Ihr ladet eine kleine, fertige Oberfläche und ergänzt eure eigenen Knöpfe. Das geht ganz ohne KI.</li><li><b>Mit KI:</b> Ihr beschreibt der KI die Oberfläche, prüft ihren Code und verbessert ihn.</li></ul>
  <details class="niv"><summary><b>Weg A:</b> Startgerüst einbinden</summary>
- <img class="freibild" src="soundq/bild/startfenster.png" width="960" height="520" loading="lazy" alt="Fenster mit dem laufenden Song, dem nächsten Song, der Anzahl der Songs in der Warteschlange und den Knöpfen Zurück und Weiter">
- <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQFenster.java" download>⬇ SoundQFenster.java herunterladen</a></p>
- <ol><li>Holt die Datei mit <b>Edit → Add Class from File…</b> ins Projekt und klickt auf <b>Compile</b>.</li>
- <li>Erzeugt ein Player-Objekt und ruft <code>beispielLaden()</code> auf.</li>
- <li>Rechtsklick auf <code>SoundQFenster</code>, dann <code>new SoundQFenster(Player pPlayer)</code>. Klickt für den Parameter euer Player-Objekt an.</li>
- <li>Ergänzt an den Stellen <code>// HIER:</code> einen Knopf für eure Funktion. Macht es wie bei <code>knopfWeiter</code>.</li></ol>
- <p>Das Gerüst braucht die Player-Methoden <code>gibAktuellenSong</code>, <code>gibVorderenSong</code>, <code>gibAnzahlInWarteschlange</code>, <code>naechsterSong</code> und <code>zurueck</code> aus euren Diagrammen.</p>
- <p class="small">Zeigt die Klasse nach dem Laden seltsame Zeichen statt ä, ö und ü, ersetzt sie im Editor von Hand.</p></details>
+ <img class="freibild" src="soundq/bild/startoberflaeche.png" width="960" height="520" loading="lazy" alt="Grafische Oberfläche mit dem laufenden Song, dem nächsten Song, der Anzahl der Songs in der Warteschlange und den Knöpfen Zurück und Weiter">
+ <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQGUI.java" download>⬇ SoundQGUI.java herunterladen</a></p>
+ <p>Der Mini-BlueJ zeigt euch jeden Klick. Klickt selbst auf die gelbe Markierung, geht mit „Nächster Schritt“ weiter oder lasst es euch vorführen. Playlist und List sind im Bild weggelassen.</p>
+ <h4>Teil 1: Startgerüst einbinden und starten</h4>%MBJ:g1%
+ <h4 style="margin-top:20px">Teil 2: einen eigenen Knopf ergänzen</h4>
+ <p>Als Beispiel bekommt die Oberfläche einen Knopf „Umdrehen“. Er ruft <code>warteschlangeUmdrehen()</code> aus I2 auf. Für eure eigene Funktion ersetzt ihr Namen, Beschriftung und Methode.</p>%MBJ:g2%
+ <h4 style="margin-top:20px">Wenn etwas nicht klappt</h4>
+ <table><thead><tr><th>Das passiert</th><th>Das hilft</th></tr></thead><tbody>
+ <tr><td>BlueJ meldet <code>cannot find symbol</code></td><td>Im Player fehlt eine Methode oder sie heißt anders. Das Gerüst braucht <code>gibAktuellenSong</code>, <code>gibVorderenSong</code>, <code>gibAnzahlInWarteschlange</code>, <code>naechsterSong</code> und <code>zurueck</code>.</td></tr>
+ <tr><td>Die Oberfläche ist nicht zu sehen</td><td>Sie liegt vielleicht hinter BlueJ. Schaut in der Taskleiste nach.</td></tr>
+ <tr><td>Unten in BlueJ sind alle Objekte weg</td><td>Das ist nach jedem Compile so. Erzeugt Player und SoundQGUI neu.</td></tr>
+ <tr><td>Es steht überall „kein Song“</td><td>Ruft beim Player zuerst <code>beispielLaden()</code> auf und erzeugt dann die Oberfläche.</td></tr>
+ <tr><td>Statt ä, ö und ü stehen seltsame Zeichen da</td><td>Ersetzt sie im Editor von Hand.</td></tr>
+ </tbody></table></details>
  <details class="niv" open><summary><b>Weg B:</b> Prompt für die KI bauen</summary>
  <p><b>Vorher klären:</b> Nehmt nur das KI-Werkzeug, das eure Lehrkraft freigibt. Niemand muss sich dafür privat irgendwo anmelden. Schreibt keine Namen, Fotos oder anderen persönlichen Daten in den Prompt.</p>
  <p>Die KI kennt euer Projekt nicht. Sagt ihr deshalb genau, welche Methoden es gibt. Der Baukasten übernimmt den Methodenkopf aus eurem Steckbrief.</p>
  %FREIBAU%
- <p style="margin-top:14px"><b>So geht es weiter:</b> Legt in BlueJ mit <b>New Class…</b> die Klasse <code>SoundQFenster</code> an, ersetzt den ganzen Inhalt durch den Code der KI und klickt auf <b>Compile</b>. Startet das Fenster wie in Weg A.</p>
+ <p style="margin-top:14px"><b>So geht es weiter:</b> Legt in BlueJ mit <b>New Class…</b> die Klasse <code>SoundQGUI</code> an, ersetzt den ganzen Inhalt durch den Code der KI und klickt auf <b>Compile</b>. Startet die Oberfläche wie in Weg A.</p>
  <table><thead><tr><th>Wenn …</th><th>dann schreibt der KI zum Beispiel</th></tr></thead><tbody>
  <tr><td>BlueJ einen Fehler meldet</td><td>„BlueJ meldet in dieser Zeile: … Erkläre mir die Ursache in zwei Sätzen und ändere nur diese Stelle.“</td></tr>
  <tr><td>ihr eine Zeile nicht versteht</td><td>„Erkläre mir diese Zeile für jemanden, der noch nie Swing benutzt hat: …“</td></tr>
- <tr><td>der Code zu lang ist</td><td>„Mach die Klasse einfacher. Lass alles weg, was für das Fenster nicht nötig ist.“</td></tr>
+ <tr><td>der Code zu lang ist</td><td>„Mach die Klasse einfacher. Lass alles weg, was für die Oberfläche nicht nötig ist.“</td></tr>
  <tr><td>euch das Aussehen nicht gefällt</td><td>„Ändere nur die Farben: Hintergrund dunkelblau, Schrift weiß.“ Immer nur eine Sache auf einmal.</td></tr>
  <tr><td>die KI eine Methode erfindet</td><td>„Die Methode … gibt es in meinem Player nicht. Benutze nur die Methoden aus meiner Liste.“</td></tr>
  </tbody></table></details>
  <details class="niv"><summary><b>KI-Code prüfen:</b> erst danach gehört er zu eurem Projekt</summary>
- <ul class="rvl"><li>Oben steht kein <code>import java.util.Queue;</code>, <code>java.util.Stack</code> oder <code>java.util.List</code>.</li><li>Das Fenster hat kein eigenes Attribut, in dem Songs gespeichert werden. Alle Daten kommen vom Player.</li><li>Jede aufgerufene Player-Methode gibt es wirklich.</li><li>Nach jedem Klick stimmt die Anzeige. Vergleicht mit <code>warteschlangeAusgeben()</code>.</li><li>Ein leerer Player führt nicht zum Absturz.</li><li>Ihr könnt zu jeder Methode sagen, was sie tut. Was ihr nicht erklären könnt, vereinfacht ihr oder werft es raus.</li></ul>
+ <ul class="rvl"><li>Oben steht kein <code>import java.util.Queue;</code>, <code>java.util.Stack</code> oder <code>java.util.List</code>.</li><li>Die Oberfläche hat kein eigenes Attribut, in dem Songs gespeichert werden. Alle Daten kommen vom Player.</li><li>Jede aufgerufene Player-Methode gibt es wirklich.</li><li>Nach jedem Klick stimmt die Anzeige. Vergleicht mit <code>warteschlangeAusgeben()</code>.</li><li>Ein leerer Player führt nicht zum Absturz.</li><li>Ihr könnt zu jeder Methode sagen, was sie tut. Was ihr nicht erklären könnt, vereinfacht ihr oder werft es raus.</li></ul>
  <h4>KI-Protokoll</h4><p>KI-Hilfe ist hier erlaubt, ihr müsst sie aber angeben. Notiert:</p>
  <ol><li>Welches Werkzeug habt ihr benutzt?</li><li>Welche Prompts waren wichtig? Kopiert sie ins Protokoll.</li><li>Welchen Fehler oder welche Schwäche habt ihr im KI-Code gefunden?</li><li>Was habt ihr selbst geändert?</li></ol>
  <p>Über die Klasse kommt ein Hinweis, zum Beispiel: <code>@author Gruppe 3, Oberfläche mit Hilfe von (Werkzeug) erstellt</code></p></details>
- <p><b>Warteschlange im Fenster zeigen?</b> <code>warteschlangeAusgeben()</code> schreibt nur ins Terminal. Schreibt dafür selbst die Methode <code>warteschlangeAlsText() : String</code>. Sie arbeitet mit demselben Muster, sammelt die Titel aber in einem String.</p></details>
+ <p><b>Warteschlange in der Oberfläche zeigen?</b> <code>warteschlangeAusgeben()</code> schreibt nur ins Terminal. Schreibt dafür selbst die Methode <code>warteschlangeAlsText() : String</code>. Sie arbeitet mit demselben Muster, sammelt die Titel aber in einem String.</p></details>
  <details class="niv"><summary><b>5 · Vorstellen</b> · 3 Minuten pro Gruppe</summary>
  <ol><li><b>Zeigen:</b> Führt eure Funktion vor, mit einem normalen Fall und einem Sonderfall.</li><li><b>Begründen:</b> Warum passt eure Datenstruktur? Warum nicht eine andere?</li><li><b>Erklären:</b> Zeigt die wichtigste Stelle in eurer Methode. Eure Lehrkraft fragt ein Gruppenmitglied nach einer weiteren Zeile.</li><li><b>Nur mit KI:</b> Nennt einen Fehler oder eine Schwäche im KI-Code und eure Lösung.</li></ol></details>`,
- merk:[['Logik und Oberfläche trennen','Der Player rechnet und speichert. Das Fenster zeigt an und gibt Klicks weiter. So könnt ihr das Aussehen ändern, ohne die Logik anzufassen.']],
- bluej:{proj:'Euer Projekt SoundQ',steps:['Speichert zuerst eine Kopie eures Projekts. Dann könnt ihr gefahrlos ausprobieren.','Schreibt und testet eure Methode in <code>Player</code> oder <code>Playlist</code>.','Freiwillig: Ergänzt die Klasse <code>SoundQFenster</code>.','Wer kein lauffähiges Projekt hat, nimmt <b>SoundQ_Stufe5_Playlist</b> und bindet dort die Klasse <code>List</code> ein.'],code:'public class SoundQFenster extends JFrame {\n    private Player player;\n\n    private void weiterGeklickt() {\n        player.naechsterSong(); // Logik im Player\n        aktualisieren();        // Anzeige neu\n    }\n}'},
+ merk:[['Logik und Oberfläche trennen','Der Player rechnet und speichert. Die Oberfläche zeigt an und gibt Klicks weiter. So könnt ihr das Aussehen ändern, ohne die Logik anzufassen.']],
+ bluej:{proj:'Euer Projekt SoundQ',steps:['Speichert zuerst eine Kopie eures Projekts. Dann könnt ihr gefahrlos ausprobieren.','Schreibt und testet eure Methode in <code>Player</code> oder <code>Playlist</code>.','Freiwillig: Ergänzt die Klasse <code>SoundQGUI</code>.','Wer kein lauffähiges Projekt hat, nimmt <b>SoundQ_Stufe5_Playlist</b> und bindet dort die Klasse <code>List</code> ein.'],code:'public class SoundQGUI extends JFrame {\n    private Player player;\n\n    private void weiterGeklickt() {\n        player.naechsterSong(); // Logik im Player\n        aktualisieren();        // Anzeige neu\n    }\n}'},
  ex:[
   {id:'fr1',type:'match',title:'Wer macht was?',prompt:'Ihr arbeitet mit KI. Welche Aufgabe übernehmt ihr selbst, und wobei darf die KI helfen?',choices:['Das machen wir selbst','Dabei darf die KI helfen'],
-   items:[['Die Datenstruktur auswählen und begründen',0,'Das ist der Kern der Aufgabe. Ihr müsst die Wahl verteidigen können.'],['Knöpfe und Farben im Fenster anordnen',1,'Das ist Oberfläche. Ihr prüft das Ergebnis.'],['Die eigene Methode im Player schreiben',0,'Die Logik ist eure Leistung.'],['Eine Fehlermeldung von BlueJ erklären lassen',1,'Erklären lassen ist in Ordnung. Die Lösung baut ihr dann selbst ein.'],['Entscheiden, ob der KI-Code richtig ist',0,'Die KI kann sich irren. Prüfen müsst ihr selbst, am besten mit euren Testfällen.']]},
+   items:[['Die Datenstruktur auswählen und begründen',0,'Das ist der Kern der Aufgabe. Ihr müsst die Wahl verteidigen können.'],['Knöpfe und Farben der Oberfläche gestalten',1,'Das ist Aussehen, keine Logik. Ihr prüft das Ergebnis.'],['Die eigene Methode im Player schreiben',0,'Die Logik ist eure Leistung.'],['Eine Fehlermeldung von BlueJ erklären lassen',1,'Erklären lassen ist in Ordnung. Die Lösung baut ihr dann selbst ein.'],['Entscheiden, ob der KI-Code richtig ist',0,'Die KI kann sich irren. Prüfen müsst ihr selbst, am besten mit euren Testfällen.']]},
   {id:'fr2',type:'bug',title:'KI-Fehler finden: der Import',prompt:'Eine KI hat diese Klasse geschrieben. BlueJ übersetzt sie nicht, obwohl die Abiturklasse Queue im Projekt liegt. Klicke die Zeile an, die den Fehler verursacht.',
    code:['import javax.swing.*;','import java.util.Queue;','','public class Radio extends JFrame {','    private Queue<Song> sender;','','    public Radio() {','        sender = new Queue<Song>();','    }','}'],bug:1,
    explain:'Mit <code>import java.util.Queue;</code> nimmt Java seine eigene Queue statt der Abiturklasse. Von ihr kann man kein Objekt mit <code>new Queue</code> erzeugen. Ohne diese Zeile klappt es.'},
   {id:'fr3',type:'bug',title:'KI-Fehler finden: falsche Methode',prompt:'Die KI sollte im Player eine Methode schreiben, die den vorderen Song überspringt und liefert. Klicke die fehlerhafte Zeile an.',
    code:['public Song ueberspringen() {','    Song s = null;','    if (!warteschlange.isEmpty()) {','        s = warteschlange.dequeue();','    }','    return s;','}'],bug:3,
    explain:'In der Abiturklasse liefert <code>dequeue()</code> nichts zurück (void). Man liest zuerst mit <code>front()</code> und entfernt dann mit <code>dequeue()</code>. KI verwechselt die Abiturklassen leicht mit anderen Bibliotheken.'},
-  {id:'fr4',type:'mc',title:'Die Anzeige bleibt stehen',prompt:'Ihr klickt im Fenster auf „Weiter“. Im Fenster steht noch der alte Song, aber <code>gibAktuellenSong()</code> liefert in BlueJ schon den neuen. Woran liegt das?',
-   options:[['Nach dem Klick wurde die Anzeige nicht aktualisiert.',true,'Richtig. Der Player hat gearbeitet, aber das Fenster hat die neuen Daten nicht geholt.'],['Die Methode naechsterSong() ist falsch.',false,'Der Player liefert schon den richtigen Song. Die Logik stimmt also.'],['Die Warteschlange ist leer.',false,'Dann würde gibAktuellenSong() null liefern.']]},
+  {id:'fr4',type:'mc',title:'Die Anzeige bleibt stehen',prompt:'Ihr klickt in eurer Oberfläche auf „Weiter“. Dort steht noch der alte Song, aber <code>gibAktuellenSong()</code> liefert in BlueJ schon den neuen. Woran liegt das?',
+   options:[['Nach dem Klick wurde die Anzeige nicht aktualisiert.',true,'Richtig. Der Player hat gearbeitet, aber die Oberfläche hat die neuen Daten nicht geholt.'],['Die Methode naechsterSong() ist falsch.',false,'Der Player liefert schon den richtigen Song. Die Logik stimmt also.'],['Die Warteschlange ist leer.',false,'Dann würde gibAktuellenSong() null liefern.']]},
   {id:'fr5',type:'reflect',title:'Denkfrage: Was habt ihr gelernt?',prompt:'Was an eurer Funktion könntet ihr morgen ohne Hilfe noch einmal programmieren? Wobei hat euch die KI oder das Startgerüst Zeit gespart, und was habt ihr dadurch vielleicht nicht gelernt?',hints:['Denkt an die Datenstruktur, das Muster und den Sonderfall.','Könntet ihr einen weiteren Knopf allein ergänzen?','Hat die KI etwas behauptet, das nicht stimmte?']}
  ]});
 
@@ -2298,7 +2341,7 @@ function editorHTML(e){
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
  return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short}${b?` · ${a} von ${b} Übungen geschafft`:''}</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
- <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%FREISTECK%',()=>freiSteck()).replace('%FREIBAU%',()=>freiBau()).replace(/%EDITOR:(\w+)%/g,(_,e)=>editorHTML(e)).replace(/%EX:(\w+)%/g,(_,id)=>{const x=s.ex.find(e=>e.id===id);return x?exHTML(x):''}).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
+ <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%FREISTECK%',()=>freiSteck()).replace('%FREIBAU%',()=>freiBau()).replace(/%MBJ:(\w+)%/g,(_,k)=>mbjHTML(k)).replace(/%EDITOR:(\w+)%/g,(_,e)=>editorHTML(e)).replace(/%EX:(\w+)%/g,(_,id)=>{const x=s.ex.find(e=>e.id===id);return x?exHTML(x):''}).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
  </div></div>
