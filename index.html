@@ -197,8 +197,12 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .steps5 span:last-child{font-size:15px;color:var(--mut)}
 /* home list */
 .units{display:grid;gap:8px;margin:20px 0 30px}
-:root{--mE:light-dark(#0b7a75,#4fd1c5);--mK:light-dark(#1c5fd6,#7aa7ff);--mF:light-dark(#7b3fc4,#c49bff);--mU:light-dark(#a15c00,#ffb547);--mI:light-dark(#1e7d32,#6fdc84);--mA:light-dark(#a21caf,#f0abfc);--mW:light-dark(#b0234f,#ff7aa2)}
-.m-e{--m:var(--mE)}.m-k{--m:var(--mK)}.m-f{--m:var(--mF)}.m-u{--m:var(--mU)}.m-i{--m:var(--mI)}.m-a{--m:var(--mA)}.m-w{--m:var(--mW)}
+:root{--mE:light-dark(#0b7a75,#4fd1c5);--mK:light-dark(#1c5fd6,#7aa7ff);--mF:light-dark(#7b3fc4,#c49bff);--mU:light-dark(#a15c00,#ffb547);--mI:light-dark(#1e7d32,#6fdc84);--mA:light-dark(#a21caf,#f0abfc);--mW:light-dark(#b0234f,#ff7aa2);--mO:light-dark(#4b5563,#cbd5e1)}
+.m-e{--m:var(--mE)}.m-k{--m:var(--mK)}.m-f{--m:var(--mF)}.m-u{--m:var(--mU)}.m-i{--m:var(--mI)}.m-a{--m:var(--mA)}.m-w{--m:var(--mW)}.m-o{--m:var(--mO)}
+.stform textarea{font:inherit;font-weight:400;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;resize:vertical}
+.freim{border:1.5px solid var(--line);border-radius:10px;margin:0 0 12px;padding:8px 12px;min-width:0}.freim legend{font-weight:700;padding:0 6px}.freim label{display:flex;gap:10px;align-items:center;padding:4px 0;min-height:32px;overflow-wrap:anywhere}.freim input{width:20px;height:20px;flex:none;accent-color:var(--brand)}
+.freip{max-height:360px;overflow:auto}.freip code{white-space:pre-wrap;overflow-wrap:anywhere}
+.freibild{display:block;width:100%;max-width:480px;height:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 12px}
 .mchip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--m);border:1.5px solid var(--m);background:color-mix(in srgb,var(--m) 10%,transparent);white-space:nowrap}
 .unit .std .mchip{margin:0 2px 2px 0}
 .sechead .mchip{background:var(--bg)}
@@ -1689,6 +1693,127 @@ S.push({id:'auswahl',std:'W Wahl · Std. 15',phase:'Phase E',title:'Für jeden K
    hints:['Denkt an die Reviews: Wo musstet ihr nacharbeiten, und warum?','Welche Testfälle haben einen Fehler gefunden?','Hilfsschlange, Umdrehen, Durchlauf und Löschen: Welches Muster könnt ihr sicher?','Was nehmt ihr für die Klausur mit ins Freie Training?']}
  ]});
 
+/* ---------- O1: offene Abschlussaufgabe, Oberfläche mit KI ---------- */
+let FREI={};try{FREI=JSON.parse(localStorage.getItem('soundq-frei-v1')||'{}')||{}}catch(_){}
+const FREI_F=[['fkt','Unsere Funktion in einem Satz','Hörer können einen Song so einreihen, dass er als Nächstes läuft.'],['ds','Datenstruktur und Begründung','Wir nehmen …, weil wir … (vorne, oben, überall?) zugreifen.'],['kopf','Methodenkopf (einer pro Zeile)','public void alsNaechstesSpielen(Song pSong)'],['test','Zwei Testfälle: Aufruf und erwartetes Ergebnis','beispielLaden(), dann … → …\nleerer Player, dann … → …']];
+const FREI_M=[['Song gibAktuellenSong()','liefert den laufenden Song oder null'],['Song gibVorderenSong()','liefert den nächsten Song oder null'],['Song naechsterSong()','spielt den nächsten Song'],['Song zurueck()','holt den letzten Song aus dem Verlauf'],['int gibAnzahlInWarteschlange()','Anzahl der Songs in der Warteschlange'],['int gesamtspielzeit()','Dauer der Warteschlange in Sekunden'],['void warteschlangeUmdrehen()','dreht die Warteschlange um'],['String warteschlangeAlsText()','liefert die Titel, einen pro Zeile (nur wenn ihr sie geschrieben habt)']];
+const freiM=()=>FREI.m||[0,1,2,3,4];
+function freiPrompt(){
+ const own=(FREI.kopf||'').split('\n').map(x=>x.trim().replace(/^public\s+/,'').replace(/[;{]\s*$/,'').trim()).filter(Boolean);
+ return `Ich lerne Java im Informatikkurs (Klasse 12) und arbeite mit BlueJ.
+Schreibe für meine Musik-App eine grafische Oberfläche mit Java Swing.
+
+Diese Klassen gibt es schon. Ändere sie nicht und schreibe sie nicht neu.
+Song hat: String getTitel(), String getInterpret(), int getDauer() (in Sekunden)
+Player hat:
+${FREI_M.filter((_,i)=>freiM().includes(i)).map(([m,d])=>`- ${m}: ${d}`).join('\n')}${own.length?`${FREI.pl?'\nPlaylist hat:':''}\n${own.map(m=>`- ${m}: eigene Methode`).join('\n')}`:''}
+
+So soll das Fenster aussehen:
+${(FREI.look||'').trim()||'- oben groß der laufende Song, darunter der nächste Song\n- unten Knöpfe für die Methoden, die etwas verändern'}
+
+Regeln:
+- Schreibe genau eine Klasse: public class SoundQFenster extends JFrame
+- Der Konstruktor ist SoundQFenster(Player pPlayer${FREI.pl?', Playlist pPlaylist':''}). Keine main-Methode.
+- Das Fenster ruft nur die Methoden oben auf. Es speichert selbst keine Songs.
+- Benutze nichts aus java.util. Queue, Stack und List sind bei uns eigene Klassen.
+- Nach jedem Klick werden alle Anzeigen aktualisiert. null wird als "kein Song" angezeigt.
+- Benutze DISPOSE_ON_CLOSE, damit BlueJ offen bleibt.
+- Halte den Code kurz und schreibe über jede Methode einen Kommentar auf Deutsch.
+- Wenn dir eine Methode fehlt, erfinde keine, sondern frag mich.`;
+}
+const freiFeld=([k,l,p])=>`<label>${l}<textarea data-frei="${k}" rows="${k==='test'||k==='kopf'?3:2}" placeholder="${esc(p)}">${esc(FREI[k]||'')}</textarea></label>`;
+const freiSteck=()=>`<div class="stform">${FREI_F.map(freiFeld).join('')}</div><p class="small">Eure Eingaben bleiben nur in diesem Browser. Schreibt den Steckbrief zusätzlich ab oder macht einen Screenshot.</p>`;
+const freiBau=()=>`<fieldset class="freim"><legend>Welche Player-Methoden soll das Fenster benutzen?</legend>${FREI_M.map(([m],i)=>`<label><input type="checkbox" data-freim="${i}" ${freiM().includes(i)?'checked':''}> <code>${m}</code></label>`).join('')}<label><input type="checkbox" data-freipl ${FREI.pl?'checked':''}> <span>Unsere eigene Methode steht in der Klasse <code>Playlist</code>. Das Fenster bekommt dann beide Objekte.</span></label></fieldset>
+ <div class="stform">${freiFeld(['look','Wie soll das Fenster aussehen?','- dunkler Hintergrund, gelbe Schrift\n- links die Warteschlange, unten drei große Knöpfe'])}</div>
+ <h4>Euer Prompt</h4><pre class="freip"><code id="freiprompt">${esc(freiPrompt())}</code></pre>
+ <div class="btns"><button class="pri" data-freicopy>Prompt kopieren</button><span class="small" id="freimsg" role="status"></span></div>`;
+document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;if(!d) return;
+ if(d.frei) FREI[d.frei]=t.value;
+ else if(d.freim){const i=+d.freim;FREI.m=t.checked?[...freiM(),i]:freiM().filter(x=>x!==i)}
+ else if('freipl' in d) FREI.pl=t.checked;
+ else return;
+ try{localStorage.setItem('soundq-frei-v1',JSON.stringify(FREI))}catch(_){}
+ const p=document.getElementById('freiprompt');if(p) p.textContent=freiPrompt()});
+document.addEventListener('click',async ev=>{if(!ev.target.closest('[data-freicopy]')) return;
+ const p=document.getElementById('freiprompt'),m=document.getElementById('freimsg');
+ try{await navigator.clipboard.writeText(p.textContent);m.textContent='Kopiert.'}
+ catch(_){getSelection().selectAllChildren(p);m.textContent='Der Prompt ist markiert. Kopiert ihn mit Strg+C.'}});
+
+S.push({id:'frei',std:'O1 Offen · Std. 15 und zu Hause',phase:'Abschluss',title:'Eure eigene Funktion für SoundQ',
+ short:'Eigene Idee planen, programmieren und vorstellen',
+ lead:'Jetzt entscheidet ihr, was SoundQ noch können soll. Ihr plant und programmiert eine eigene Funktion. Wenn ihr wollt, bekommt eure App dazu ein richtiges Fenster mit Knöpfen, und eine KI darf euch dabei helfen.',
+ html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3>
+ <ol><li><b>Idee wählen.</b> Nehmt eine Idee aus der Liste oder eine eigene.</li>
+ <li><b>Planen.</b> Füllt den Steckbrief aus. Zeigt ihn eurer Lehrkraft, bevor ihr programmiert.</li>
+ <li><b>Logik selbst programmieren.</b> Schreibt, dokumentiert und testet eure Methode in BlueJ. Diesen Teil schreibt keine KI.</li>
+ <li><b>Oberfläche gestalten (freiwillig).</b> Baut ein Fenster, mit KI oder mit dem Startgerüst.</li>
+ <li><b>Vorstellen.</b> Zeigt eure Funktion in 3 Minuten. Jedes Mitglied erklärt einen Teil des Codes.</li></ol>
+ <p>Schritt 1 bis 3 und 5 gehören für alle dazu. Eine gut begründete Methode ohne Fenster ist eine vollständige Lösung.</p></div>
+ <details class="niv" open><summary><b>1 · Idee</b> · auswählen oder selbst erfinden</summary>
+ <table><thead><tr><th>Idee</th><th>Das passiert</th><th>Denkt darüber nach</th></tr></thead><tbody>
+ <tr><td><b>Als Nächstes spielen</b></td><td>Ein Song drängelt sich ganz nach vorne.</td><td>Vorne einfügen kann eure Datenstruktur vielleicht nicht direkt. Wo habt ihr das schon einmal gelöst?</td></tr>
+ <tr><td><b>Dauerschleife</b></td><td>Ist ein Song vorbei, stellt er sich wieder hinten an.</td><td>Wann genau wird er angestellt? Was passiert, wenn gar kein Song läuft?</td></tr>
+ <tr><td><b>Lieblingssongs</b></td><td>Der laufende Song wird gemerkt und kann später wieder entfernt werden.</td><td>Von wo wollt ihr entfernen? Was passiert, wenn der Song schon gemerkt ist?</td></tr>
+ <tr><td><b>Löschen rückgängig machen</b></td><td>Der zuletzt gelöschte Song der Playlist kommt zurück.</td><td>Welcher gelöschte Song wird zuerst gebraucht? Reicht es, wenn er hinten steht?</td></tr>
+ <tr><td><b>Party zu zweit</b></td><td>Zwei Playlists werden abwechselnd eingereiht.</td><td>Was passiert, wenn eine Playlist länger ist als die andere?</td></tr>
+ <tr><td><b>Busfahrt-Mix</b></td><td>Es werden nur so viele Songs eingereiht, wie in 15 Minuten passen.</td><td>Hört ihr beim ersten Song auf, der nicht passt, oder sucht ihr weiter?</td></tr>
+ </tbody></table>
+ <p><b>Prüft eure eigene Idee:</b> Arbeitet sie mit mehreren Songs? Braucht sie Queue, Stack oder List? Könnt ihr sie in einem Satz erklären? Dann passt sie. Ton und Internet lasst ihr weg, das kostet zu viel Zeit.</p></details>
+ <details class="niv" open><summary><b>2 · Steckbrief</b> · erst planen, dann programmieren</summary>%FREISTECK%
+ <p>Ergänzt danach euer Implementationsdiagramm aus K5 um die neue Methode und, falls nötig, um ein neues Attribut.</p></details>
+ <details class="niv"><summary><b>3 · Logik</b> · eure eigene Leistung</summary>
+ <ul class="rvl"><li>Schreibt den Kommentar im Stil der Abiturklassen, auch für den Sonderfall (leer, null).</li><li>Schreibt die Methode selbst und testet sie in BlueJ ohne Fenster.</li><li>Prüft beide Testfälle aus dem Steckbrief.</li></ul>
+ <p><b>Ihr hängt fest?</b> Geht in dieser Reihenfolge vor:</p>
+ <ol><li>Spielt den Ablauf mit Zetteln oder im „♪ Player“ durch.</li><li>Sucht im Projekt ein Muster, das ihr schon kennt: Durchlauf, Hilfsschlange, Umdrehen, Löschen.</li><li>Fragt eine andere Gruppe oder eure Lehrkraft.</li><li>Lasst euch von der KI eine Fehlermeldung <b>erklären</b>. Sie soll die Methode nicht für euch schreiben.</li></ol></details>
+ <details class="niv" open><summary><b>4 · Oberfläche</b> · mit KI oder mit dem Startgerüst</summary>
+ <p>Ein Fenster zeigt nur an, was der Player liefert, und gibt Klicks an ihn weiter. Deshalb müsst ihr an eurem Player fast nichts ändern. In Java heißt der Baukasten für Fenster <b>Swing</b>. Den müsst ihr nicht auswendig können.</p>
+ <p><b>Sucht euch einen Weg aus:</b></p>
+ <ul><li><b>Mit dem Startgerüst:</b> Ihr ladet ein kleines, fertiges Fenster und ergänzt eure eigenen Knöpfe. Das geht ganz ohne KI.</li><li><b>Mit KI:</b> Ihr beschreibt der KI das Fenster, prüft ihren Code und verbessert ihn.</li></ul>
+ <details class="niv"><summary><b>Weg A:</b> Startgerüst einbinden</summary>
+ <img class="freibild" src="soundq/bild/startfenster.png" width="960" height="520" loading="lazy" alt="Fenster mit dem laufenden Song, dem nächsten Song, der Anzahl der Songs in der Warteschlange und den Knöpfen Zurück und Weiter">
+ <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQFenster.java" download>⬇ SoundQFenster.java herunterladen</a></p>
+ <ol><li>Holt die Datei mit <b>Edit → Add Class from File…</b> ins Projekt und klickt auf <b>Compile</b>.</li>
+ <li>Erzeugt ein Player-Objekt und ruft <code>beispielLaden()</code> auf.</li>
+ <li>Rechtsklick auf <code>SoundQFenster</code>, dann <code>new SoundQFenster(Player pPlayer)</code>. Klickt für den Parameter euer Player-Objekt an.</li>
+ <li>Ergänzt an den Stellen <code>// HIER:</code> einen Knopf für eure Funktion. Macht es wie bei <code>knopfWeiter</code>.</li></ol>
+ <p>Das Gerüst braucht die Player-Methoden <code>gibAktuellenSong</code>, <code>gibVorderenSong</code>, <code>gibAnzahlInWarteschlange</code>, <code>naechsterSong</code> und <code>zurueck</code> aus euren Diagrammen.</p>
+ <p class="small">Zeigt die Klasse nach dem Laden seltsame Zeichen statt ä, ö und ü, ersetzt sie im Editor von Hand.</p></details>
+ <details class="niv" open><summary><b>Weg B:</b> Prompt für die KI bauen</summary>
+ <p><b>Vorher klären:</b> Nehmt nur das KI-Werkzeug, das eure Lehrkraft freigibt. Niemand muss sich dafür privat irgendwo anmelden. Schreibt keine Namen, Fotos oder anderen persönlichen Daten in den Prompt.</p>
+ <p>Die KI kennt euer Projekt nicht. Sagt ihr deshalb genau, welche Methoden es gibt. Der Baukasten übernimmt den Methodenkopf aus eurem Steckbrief.</p>
+ %FREIBAU%
+ <p style="margin-top:14px"><b>So geht es weiter:</b> Legt in BlueJ mit <b>New Class…</b> die Klasse <code>SoundQFenster</code> an, ersetzt den ganzen Inhalt durch den Code der KI und klickt auf <b>Compile</b>. Startet das Fenster wie in Weg A.</p>
+ <table><thead><tr><th>Wenn …</th><th>dann schreibt der KI zum Beispiel</th></tr></thead><tbody>
+ <tr><td>BlueJ einen Fehler meldet</td><td>„BlueJ meldet in dieser Zeile: … Erkläre mir die Ursache in zwei Sätzen und ändere nur diese Stelle.“</td></tr>
+ <tr><td>ihr eine Zeile nicht versteht</td><td>„Erkläre mir diese Zeile für jemanden, der noch nie Swing benutzt hat: …“</td></tr>
+ <tr><td>der Code zu lang ist</td><td>„Mach die Klasse einfacher. Lass alles weg, was für das Fenster nicht nötig ist.“</td></tr>
+ <tr><td>euch das Aussehen nicht gefällt</td><td>„Ändere nur die Farben: Hintergrund dunkelblau, Schrift weiß.“ Immer nur eine Sache auf einmal.</td></tr>
+ <tr><td>die KI eine Methode erfindet</td><td>„Die Methode … gibt es in meinem Player nicht. Benutze nur die Methoden aus meiner Liste.“</td></tr>
+ </tbody></table></details>
+ <details class="niv"><summary><b>KI-Code prüfen:</b> erst danach gehört er zu eurem Projekt</summary>
+ <ul class="rvl"><li>Oben steht kein <code>import java.util.Queue;</code>, <code>java.util.Stack</code> oder <code>java.util.List</code>.</li><li>Das Fenster hat kein eigenes Attribut, in dem Songs gespeichert werden. Alle Daten kommen vom Player.</li><li>Jede aufgerufene Player-Methode gibt es wirklich.</li><li>Nach jedem Klick stimmt die Anzeige. Vergleicht mit <code>warteschlangeAusgeben()</code>.</li><li>Ein leerer Player führt nicht zum Absturz.</li><li>Ihr könnt zu jeder Methode sagen, was sie tut. Was ihr nicht erklären könnt, vereinfacht ihr oder werft es raus.</li></ul>
+ <h4>KI-Protokoll</h4><p>KI-Hilfe ist hier erlaubt, ihr müsst sie aber angeben. Notiert:</p>
+ <ol><li>Welches Werkzeug habt ihr benutzt?</li><li>Welche Prompts waren wichtig? Kopiert sie ins Protokoll.</li><li>Welchen Fehler oder welche Schwäche habt ihr im KI-Code gefunden?</li><li>Was habt ihr selbst geändert?</li></ol>
+ <p>Über die Klasse kommt ein Hinweis, zum Beispiel: <code>@author Gruppe 3, Oberfläche mit Hilfe von (Werkzeug) erstellt</code></p></details>
+ <p><b>Warteschlange im Fenster zeigen?</b> <code>warteschlangeAusgeben()</code> schreibt nur ins Terminal. Schreibt dafür selbst die Methode <code>warteschlangeAlsText() : String</code>. Sie arbeitet mit demselben Muster, sammelt die Titel aber in einem String.</p></details>
+ <details class="niv"><summary><b>5 · Vorstellen</b> · 3 Minuten pro Gruppe</summary>
+ <ol><li><b>Zeigen:</b> Führt eure Funktion vor, mit einem normalen Fall und einem Sonderfall.</li><li><b>Begründen:</b> Warum passt eure Datenstruktur? Warum nicht eine andere?</li><li><b>Erklären:</b> Zeigt die wichtigste Stelle in eurer Methode. Eure Lehrkraft fragt ein Gruppenmitglied nach einer weiteren Zeile.</li><li><b>Nur mit KI:</b> Nennt einen Fehler oder eine Schwäche im KI-Code und eure Lösung.</li></ol></details>`,
+ merk:[['Logik und Oberfläche trennen','Der Player rechnet und speichert. Das Fenster zeigt an und gibt Klicks weiter. So könnt ihr das Aussehen ändern, ohne die Logik anzufassen.']],
+ bluej:{proj:'Euer Projekt SoundQ',steps:['Speichert zuerst eine Kopie eures Projekts. Dann könnt ihr gefahrlos ausprobieren.','Schreibt und testet eure Methode in <code>Player</code> oder <code>Playlist</code>.','Freiwillig: Ergänzt die Klasse <code>SoundQFenster</code>.','Wer kein lauffähiges Projekt hat, nimmt <b>SoundQ_Stufe5_Playlist</b> und bindet dort die Klasse <code>List</code> ein.'],code:'public class SoundQFenster extends JFrame {\n    private Player player;\n\n    private void weiterGeklickt() {\n        player.naechsterSong(); // Logik im Player\n        aktualisieren();        // Anzeige neu\n    }\n}'},
+ ex:[
+  {id:'fr1',type:'match',title:'Wer macht was?',prompt:'Ihr arbeitet mit KI. Welche Aufgabe übernehmt ihr selbst, und wobei darf die KI helfen?',choices:['Das machen wir selbst','Dabei darf die KI helfen'],
+   items:[['Die Datenstruktur auswählen und begründen',0,'Das ist der Kern der Aufgabe. Ihr müsst die Wahl verteidigen können.'],['Knöpfe und Farben im Fenster anordnen',1,'Das ist Oberfläche. Ihr prüft das Ergebnis.'],['Die eigene Methode im Player schreiben',0,'Die Logik ist eure Leistung.'],['Eine Fehlermeldung von BlueJ erklären lassen',1,'Erklären lassen ist in Ordnung. Die Lösung baut ihr dann selbst ein.'],['Entscheiden, ob der KI-Code richtig ist',0,'Die KI kann sich irren. Prüfen müsst ihr selbst, am besten mit euren Testfällen.']]},
+  {id:'fr2',type:'bug',title:'KI-Fehler finden: der Import',prompt:'Eine KI hat diese Klasse geschrieben. BlueJ übersetzt sie nicht, obwohl die Abiturklasse Queue im Projekt liegt. Klicke die Zeile an, die den Fehler verursacht.',
+   code:['import javax.swing.*;','import java.util.Queue;','','public class Radio extends JFrame {','    private Queue<Song> sender;','','    public Radio() {','        sender = new Queue<Song>();','    }','}'],bug:1,
+   explain:'Mit <code>import java.util.Queue;</code> nimmt Java seine eigene Queue statt der Abiturklasse. Von ihr kann man kein Objekt mit <code>new Queue</code> erzeugen. Ohne diese Zeile klappt es.'},
+  {id:'fr3',type:'bug',title:'KI-Fehler finden: falsche Methode',prompt:'Die KI sollte im Player eine Methode schreiben, die den vorderen Song überspringt und liefert. Klicke die fehlerhafte Zeile an.',
+   code:['public Song ueberspringen() {','    Song s = null;','    if (!warteschlange.isEmpty()) {','        s = warteschlange.dequeue();','    }','    return s;','}'],bug:3,
+   explain:'In der Abiturklasse liefert <code>dequeue()</code> nichts zurück (void). Man liest zuerst mit <code>front()</code> und entfernt dann mit <code>dequeue()</code>. KI verwechselt die Abiturklassen leicht mit anderen Bibliotheken.'},
+  {id:'fr4',type:'mc',title:'Die Anzeige bleibt stehen',prompt:'Ihr klickt im Fenster auf „Weiter“. Im Fenster steht noch der alte Song, aber <code>gibAktuellenSong()</code> liefert in BlueJ schon den neuen. Woran liegt das?',
+   options:[['Nach dem Klick wurde die Anzeige nicht aktualisiert.',true,'Richtig. Der Player hat gearbeitet, aber das Fenster hat die neuen Daten nicht geholt.'],['Die Methode naechsterSong() ist falsch.',false,'Der Player liefert schon den richtigen Song. Die Logik stimmt also.'],['Die Warteschlange ist leer.',false,'Dann würde gibAktuellenSong() null liefern.']]},
+  {id:'fr5',type:'reflect',title:'Denkfrage: Was habt ihr gelernt?',prompt:'Was an eurer Funktion könntet ihr morgen ohne Hilfe noch einmal programmieren? Wobei hat euch die KI oder das Startgerüst Zeit gespart, und was habt ihr dadurch vielleicht nicht gelernt?',hints:['Denkt an die Datenstruktur, das Muster und den Sonderfall.','Könntet ihr einen weiteren Knopf allein ergänzen?','Hat die KI etwas behauptet, das nicht stimmte?']}
+ ]});
+
 /* Spickzettel und Training */
 const CHEAT=`<div class="legend3">
 <div style="--k:var(--q)"><b>Queue&lt;ContentType&gt;</b><p class="small">FIFO, „Als Nächstes“</p><p><code>isEmpty()</code><br><code>enqueue(pContent)</code><br><code>dequeue()</code> <span class="small">void</span><br><code>front()</code> <span class="small">leer: null</span></p></div>
@@ -1844,7 +1969,7 @@ function randTask(kind){
 /* ---------- Seiten ---------- */
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const pages=[{id:'start',t:'Abi 2028'},{id:'soundq',t:'SoundQ'},...S.map(s=>({id:s.id,t:s.title.replace('Die Schlange: ','').replace('Der Stapel: ','').replace('Die Liste: ','')})),{id:'training',t:'Training'},{id:'spick',t:'Spickzettel'}];
-const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',stories:'A1 Stories & CRC',planen:'K1 Entwurf','modell-impl':'K2 Implementationsdiagramm',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K3 Umbauen','queue-app':'I1 Programmieren',stack:'F2 Stack','stack-ueben':'Ü2 Stack','modell-stack':'K4 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K5 Planen','playlist-impl':'I3 Programmieren',auswahl:'W Wahl',training:'Training',spick:'Spickzettel'};
+const navShort={start:'← Übersicht',soundq:'SoundQ-Start',erkunden:'E1 Erkunden',stories:'A1 Stories & CRC',planen:'K1 Entwurf','modell-impl':'K2 Implementationsdiagramm',generik:'F1 Generik',queue:'Ü1 Queue','modell-queue':'K3 Umbauen','queue-app':'I1 Programmieren',stack:'F2 Stack','stack-ueben':'Ü2 Stack','modell-stack':'K4 Planen',verlauf:'I2 Programmieren',liste:'F3 List',einfuegen:'Ü3 Einfügen',gesamt:'K5 Planen','playlist-impl':'I3 Programmieren',auswahl:'W Wahl',frei:'O1 Eigene Funktion',training:'Training',spick:'Spickzettel'};
 const prog=s=>{const c=counted(s);return [c.filter(e=>done[e.id]).length,c.length]};
 
 
@@ -2052,12 +2177,13 @@ function home(){
  </div>
  <details class="teach"><summary>Hinweise für die Lehrkraft</summary>
  <ul>
- <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (A1 User Stories formulieren, CRC-Karten anlegen und Abläufe durchspielen, K1 Entwurfsdiagramm, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), W Wahl der Datenstruktur. A-Module (agil) sind kurze Bausteine zur agilen Arbeitsweise, weitere können folgen. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
+ <li>Die Reihe ist in Module für agiles Arbeiten in Kleingruppen gegliedert: E1 Erkunden, Zyklus 1 Schlange (A1 User Stories formulieren, CRC-Karten anlegen und Abläufe durchspielen, K1 Entwurfsdiagramm, K2 Implementationsdiagramm mit selbst verketteter Schlange, F1 generische Klassen, Ü1 Queue, K3 Umbau auf Queue, I1 BlueJ), Zyklus 2 Stapel (F2 und Ü2, K4, I2), Zyklus 3 Liste (F3, Ü3, K5, I3), W Wahl der Datenstruktur, O1 offene Abschlussaufgabe. A-Module (agil) sind kurze Bausteine zur agilen Arbeitsweise, weitere können folgen. Bei Stack und List gibt es keine eigene verkettete Vorstufe. Die Stundenangaben sind Richtwerte.</li>
  <li>Nach jedem K-Modul gibt es ein Sprint Review bei der Lehrkraft. Grundlage ist die Checkliste auf der Seite des Moduls. K1 (Entwurfsdiagramm) prüft sich selbst über die Bausteinübung und hat kein Review. Musterlösung und Vergleichsübungen sind erst nach Eingabe eines Freigabecodes sichtbar. Die Codes stehen in der Lehrerinfo zum BlueJ-Projekt.</li>
  <li>In E1 beobachten die Schülerinnen und Schüler den fertigen Player und ordnen Warteschlange, Stapel und Liste ihrem Zweck zu, bevor geplant wird. Der Player lässt sich auf jeder Seite über „♪ Player“ neben den Übungen öffnen.</li>
  <li>Die App passt zum BlueJ-Projekt SoundQ (Stufe 1 und 2 sind optionales Zusatzmaterial zu F1/Ü1, Ü1 selbst kommt ohne BlueJ aus; ab I1 arbeiten die Gruppen in einem eigenen Projekt, das sie aus dem K3-Diagramm anlegen; Stufe 3, 4 und 5 sind Ersatzstände für I1, I2 und I3; Schülerfassung und Musterlösung): gleiche Klassen- und Methodennamen, gleiche Beispielsongs. Jeder Abschnitt nennt im Kasten „Im BlueJ-Projekt SoundQ“ die Stufe und die Aufgaben aus der README.</li>
  <li>Die Abiturklassen liegen im Projektdownload im Ordner <code>Abiturklassen</code> und werden in I1 (Queue), I2 (Stack) und I3 (List) über Edit → Add Class from File (deutsch: Bearbeiten → Klasse aus Datei hinzufügen) ins eigene Projekt eingebunden. Der Mini-BlueJ in I1 bis I3 zeigt die Klicks. Es sind nachprogrammierte Fassungen mit gleicher Schnittstelle. Sie können durch die offiziellen Dateien ersetzt werden.</li>
  <li>Notation der Implementationsdiagramme wie im Lehrwerk: Attribut als Pfeil mit Name und Multiplizität, generische Klasse als „Queue“ mit gestricheltem Kasten „ContentType : Song“ und ohne Pfeil zum Inhaltstyp, Methoden in der Form „name(p : Typ) : Rückgabetyp“.</li>
+ <li>In O1 entwickelt jede Gruppe eine eigene Funktion. Die Logik schreiben die Schülerinnen und Schüler selbst. Eine Oberfläche ist freiwillig und geht mit dem Startgerüst ohne KI oder mit einem KI-Werkzeug, das die Schule bereitstellt. Private Konten sind nicht nötig.</li>
  <li>Musterlösungen stehen nicht vollständig in der App. Die Schülerinnen und Schüler erarbeiten sie über Reihenfolge-, Baustein- und Fehlerübungen.</li>
  <li>Der Fortschritt wird nur im Browser des jeweiligen Geräts gespeichert.</li>
  <li>Das Verhalten von Queue, Stack und List (auch Sonderfälle von insert, append, remove, next) folgt der Schnittstellendokumentation der NRW-Abiturklassen.</li>
@@ -2076,13 +2202,13 @@ function reviewHTML(s){
  <form data-rev="${s.id}"><input name="code" autocomplete="off" aria-label="Freigabecode" placeholder="Freigabecode"><button class="pri" type="submit">Freischalten</button></form><p class="small" id="revmsg-${s.id}" role="status"></p></div>`;
  return h;
 }
-const MT={E:['Erkundung','e'],K:['Konzeption','k'],F:['Fachwissen','f'],Ü:['Übung','u'],I:['Implementierung','i'],A:['Agil','a'],W:['Wahl','w']};
+const MT={E:['Erkundung','e'],K:['Konzeption','k'],F:['Fachwissen','f'],Ü:['Übung','u'],I:['Implementierung','i'],A:['Agil','a'],W:['Wahl','w'],O:['Offen','o']};
 const MODS=[
  [null,[['erkunden','E1','E','Den Player erkunden','1']]],
  ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['stories','A1','A','User Stories und CRC-Karten','2'],['planen','K1','K','Entwurfsdiagramm aus User Stories erstellen','2'],['modell-impl','K2','K','Vom Entwurf zum Implementationsdiagramm','2–3'],['generik','F1','F','Generische Klassen verstehen','3–4'],['queue','Ü1','Ü','Mit generischen Klassen und der Queue üben','4–5'],['modell-queue','K3','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
  ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack-ueben','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K4','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
  ['Zyklus 3 · Liste (List) für die Playlist',[['liste','F3','F','Die Klasse List kennenlernen','11'],['einfuegen','Ü3','Ü','Einfügen und Löschen üben','12'],['gesamt','K5','K','Playlist ins Gesamtmodell planen','13'],['playlist-impl','I3','I','Playlist in BlueJ programmieren','14']]],
- [null,[['auswahl','W','W','Für jeden Knopf die passende Datenstruktur wählen','15']]]];
+ [null,[['auswahl','W','W','Für jeden Knopf die passende Datenstruktur wählen','15'],['frei','O1','O','Eine eigene Funktion entwickeln','15 + zu Hause']]]];
 const mchip=(code,t)=>`<span class="mchip m-${MT[t][1]}">${code} ${MT[t][0]}</span>`;
 const secChips=s=>MODS.flatMap(g=>g[1]).filter(m=>m[0]===s.id).map(m=>mchip(m[1],m[2])).join(' ');
 const CYC={1:true};
@@ -2172,7 +2298,7 @@ function editorHTML(e){
 function secPage(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];const [a,b]=prog(s);
  return `<section class="sechead"><div class="wrap"><p class="tag">${secChips(s)} ${s.std.replace(/^[^·]*·\s*/,"")} · ${s.short}${b?` · ${a} von ${b} Übungen geschafft`:''}</p><h1>${s.title}</h1><p class="lead">${s.lead}</p></div></section>
- <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace(/%EDITOR:(\w+)%/g,(_,e)=>editorHTML(e)).replace(/%EX:(\w+)%/g,(_,id)=>{const x=s.ex.find(e=>e.id===id);return x?exHTML(x):''}).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
+ <div class="wrap"><div class="body${s.wide?' wide':''}"><div>${s.html.replace('%MYSTORIES%',myStoriesHTML()).replace('%FREISTECK%',()=>freiSteck()).replace('%FREIBAU%',()=>freiBau()).replace(/%EDITOR:(\w+)%/g,(_,e)=>editorHTML(e)).replace(/%EX:(\w+)%/g,(_,id)=>{const x=s.ex.find(e=>e.id===id);return x?exHTML(x):''}).replace('%STMARK%',STMARK).replace('%STMARKLBL%',STMARK?'Markierungen ausblenden':'Markierungen zeigen (Niveau 1)').replace('class="stories"',STMARK?'class="stories mark"':'class="stories"')}</div><div class="side">
  <div>${s.merk.map(m=>`<div class="merk"><h3>Merksatz: ${m[0]}</h3><p>${m[1]}</p></div>`).join('')}</div>
  <div class="bluej"><h3>Im BlueJ-Projekt SoundQ</h3><p><b>${s.bluej.proj}</b></p><ol>${s.bluej.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.bluej.code?`<pre><code>${hl(s.bluej.code)}</code></pre>`:''}</div>
  </div></div>
