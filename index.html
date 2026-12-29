@@ -49,6 +49,7 @@ nav.scroll a.on{background:rgba(255,255,255,.18);opacity:1;font-weight:700}
 .hero p{font-size:19px;max-width:34em}
 .hero .lead2{opacity:.9}
 .intro{padding-top:28px;padding-bottom:28px}
+.niv.absv{max-width:796px;scroll-margin-top:80px}.absv video{display:block;width:100%;height:auto;border-radius:16px;background:#000}
 .intro video{display:block;width:100%;max-width:760px;height:auto;border-radius:16px;background:#000}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .phone{background:#140f19;border-radius:28px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#fff;max-width:440px;justify-self:center;width:100%}
@@ -1392,13 +1393,16 @@ S.push({id:'stack',std:'F2 Fachwissen · Std. 8',phase:'Phase C',title:'Die Klas
 
 
 S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit der Klasse Stack üben',k:'stack',
- short:'Stapel vorhersagen und LIFO von FIFO unterscheiden',
- lead:'Jetzt übt ihr mit dem Stapel aus F2. Sagt vorher, wie der Verlauf nach jedem Schritt aussieht. Zum Schluss dreht ihr mit einem Stapel eine Schlange um.',
+ short:'Stapel vorhersagen, durchlaufen und LIFO von FIFO unterscheiden',
+ lead:'Jetzt übt ihr mit dem Stapel aus F2. Sagt vorher, wie der Verlauf nach jedem Schritt aussieht. Außerdem durchlauft ihr einen Stapel und dreht mit einem Stapel eine Schlange um.',
  html:`<p>Ihr braucht die Methoden aus F2: <code>push</code> legt oben auf, <code>pop</code> entfernt oben und liefert nichts zurück, <code>top</code> liefert das oberste Objekt. Der Player hilft euch beim Vorhersagen.</p>
+ <h3>Einen Stapel durchlaufen: das Hilfsstapel-Muster</h3>
+ <p>Bei einem Stapel kommt man nur an den obersten Song heran. Um alle Songs anzusehen, legt man sie einzeln auf einen Hilfsstapel. Dort liegen sie dann in umgekehrter Reihenfolge. Deshalb braucht man eine zweite Schleife, die alle Songs wieder zurücklegt:</p>
+ <pre><code>${hl('Stack<Song> hilfsstapel = new Stack<Song>();\nwhile (!verlauf.isEmpty()) {\n    Song s = verlauf.top();\n    System.out.println(s);\n    hilfsstapel.push(s);\n    verlauf.pop();\n}\nwhile (!hilfsstapel.isEmpty()) {\n    verlauf.push(hilfsstapel.top());\n    hilfsstapel.pop();\n}')}</code></pre>
  <h3>Das Umdrehen-Muster</h3>
  <p>Was zuerst auf einen Stapel kommt, kommt zuletzt wieder herunter. Damit kann man eine Schlange umdrehen: erst alle Songs aus der Schlange auf den Stapel legen, dann alle vom Stapel zurück in die Schlange.</p>
  <pre><code>${hl('Stack<Song> stapel = new Stack<Song>();\nwhile (!warteschlange.isEmpty()) {\n    stapel.push(warteschlange.front());\n    warteschlange.dequeue();\n}\nwhile (!stapel.isEmpty()) {\n    warteschlange.enqueue(stapel.top());\n    stapel.pop();\n}')}</code></pre>`,
- merk:[['Umdrehen-Muster','Schlange → Stapel → Schlange. Was zuerst auf den Stapel kommt, kommt zuletzt wieder herunter. So wird die Reihenfolge umgedreht.']],
+ merk:[['Hilfsstapel','Um alle Songs eines Stapels anzusehen, ohne sie zu verlieren: oben lesen, auf einen Hilfsstapel legen, oben entfernen. Danach alles wieder zurücklegen, denn auf dem Hilfsstapel ist die Reihenfolge umgekehrt.'],['Umdrehen-Muster','Schlange → Stapel → Schlange. Was zuerst auf den Stapel kommt, kommt zuletzt wieder herunter. So wird die Reihenfolge umgedreht.']],
  bluej:{proj:'Noch kein Code',steps:['Ihr übt hier ohne BlueJ. In I2 programmiert ihr Verlauf und Umdrehen in eurem Projekt.'],code:''},
  ex:[
   {id:'s1',type:'predict',kind:'stack',title:'Zustand vorhersagen 1',prompt:'Der Stapel <code>verlauf</code> ist am Anfang leer. Wie sieht er danach aus? Baue ihn von unten nach oben.',init:{items:[],cur:-1},ops:['push neonlicht','push otto','push morgenrot','pop','push bahnsteig']},
@@ -1407,6 +1411,10 @@ S.push({id:'stack-ueben',std:'Ü2 Übung · Std. 8',phase:'Phase C',title:'Mit d
    options:[['Bei der Queue neonlicht, beim Stack morgenrot.',true,'Richtig. Die Queue entfernt vorne (zuerst gekommen), der Stack oben (zuletzt gekommen).'],['Bei beiden neonlicht.',false,'Beim Stack wird oben entfernt, also der zuletzt eingefügte.'],['Bei der Queue morgenrot, beim Stack neonlicht.',false,'Genau umgekehrt.']]},
   {id:'s4',type:'mc',title:'Leerer Stapel',prompt:'Was passiert bei <code>verlauf.pop()</code>, wenn der Stapel leer ist?',
    options:[['Es passiert nichts.',true,'Richtig, laut Dokumentation bleibt der Stapel einfach leer.'],['Es gibt eine Fehlermeldung.',false,'Nein, es passiert einfach nichts.'],['pop() liefert null.',false,'pop() liefert nie etwas zurück, es ist void.']]},
+  {id:'hs1',type:'mc',title:'Was liegt auf dem Hilfsstapel?',prompt:'Im Verlauf liegt oben morgenrot, darunter otto, unten neonlicht. Die erste Schleife des Hilfsstapel-Musters ist gerade fertig. Was liegt auf dem Hilfsstapel ganz oben?',
+   options:[['neonlicht',true,'Richtig. morgenrot wurde zuerst umgelegt und liegt jetzt ganz unten. neonlicht kam zuletzt dazu und liegt oben.'],['morgenrot',false,'morgenrot lag im Verlauf oben und wurde deshalb zuerst umgelegt. Auf dem Hilfsstapel liegt der Song damit ganz unten.'],['Nichts, der Hilfsstapel ist leer.',false,'Leer ist jetzt der Verlauf. Alle Songs liegen auf dem Hilfsstapel.']]},
+  {id:'hs2',type:'mc',title:'Warum die zweite Schleife?',prompt:'Bei der Queue reicht am Ende <code>warteschlange = hilfsschlange;</code>. Warum darf man beim Stapel nicht einfach <code>verlauf = hilfsstapel;</code> schreiben?',
+   options:[['Dann wäre der Verlauf umgedreht. „Zurück“ würde den ältesten Song zuerst liefern.',true,'Richtig. In der Hilfsschlange bleibt die Reihenfolge gleich, auf dem Hilfsstapel kehrt sie sich um. Deshalb muss man zurücklegen.'],['Einen Stapel kann man nicht zuweisen.',false,'Doch, die Zuweisung ist erlaubt. Aber die Reihenfolge stimmt dann nicht mehr.'],['Dann wären alle Songs weg.',false,'Die Songs sind noch da, aber in umgekehrter Reihenfolge.']]},
   {id:'v4',type:'predict',kind:'queue',title:'Umdrehen vorhersagen',prompt:'In der Schlange stehen neonlicht, otto, morgenrot, bahnsteig (neonlicht vorne). Dann wird <code>warteschlangeUmdrehen()</code> aufgerufen und danach noch ein Song angestellt.',
    init:{items:['neonlicht','otto','morgenrot','bahnsteig'],cur:-1},
    ops:[{label:'warteschlangeUmdrehen();',fn:s=>s.items.reverse()},'enqueue rekorder']},
@@ -2012,6 +2020,7 @@ function nmPhone(){
  </div>`;
 }
 
+let ABSV=false;
 function home(){
  const total=S.reduce((a,s)=>a+prog(s)[1],0),got=S.reduce((a,s)=>a+prog(s)[0],0);
  const sc=(k,cls='')=>`<span class="sc ${cls}" style="--c:${SONGS[k][3]}"><b>${esc(SONGS[k][0])}</b><small>${esc(SONGS[k][1])}</small></span>`;
@@ -2030,7 +2039,11 @@ function home(){
  <section class="road"><div class="wrap"><h2>Euer Fahrplan</h2>
  ${roadHTML()}
  <p class="small">Jeder Zyklus besteht aus Modulen, die ihr in eurer Kleingruppe nacheinander bearbeitet. In der Konzeption plant ihr ein Implementationsdiagramm, in der Implementierung programmiert ihr es in BlueJ. Ein Modul gilt als geschafft, wenn eure Lehrkraft den Plan oder den Code abgenommen hat.</p>
- <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQ_Schuelerfassung.zip" download>⬇ BlueJ-Projekt SoundQ herunterladen (ZIP)</a></p></div></section>
+ <p><a class="chip" style="--c:var(--brand);text-decoration:none" href="soundq/download/SoundQ_Schuelerfassung.zip" download>⬇ BlueJ-Projekt SoundQ herunterladen (ZIP)</a></p>
+ <details class="niv absv" id="absv" ${ABSV?'open':''}><summary><b>Zum Abschluss:</b> Queue, Stack und List im Überblick (Video)</summary>
+ <p><b>Erst nach Zyklus 3 ansehen, das Video verrät Lösungen.</b> Es wiederholt die drei Datenstrukturen mit ihren Methoden, den Durchlauf und typische Fehler. Bei den Fragen haltet ihr das Video an und überlegt zuerst selbst. Es dauert knapp 10 Minuten und ist freiwillig.</p>
+ <video controls playsinline preload="none" width="1280" height="720" poster="soundq/video/zusammenfassung.jpg" src="soundq/video/zusammenfassung.mp4" aria-label="Zusammenfassungsvideo zu Queue, Stack und List"><track kind="captions" srclang="de" label="Deutsch" src="soundq/video/zusammenfassung.de.vtt" default>Dein Browser kann das Video nicht abspielen. <a href="soundq/video/zusammenfassung.mp4">Video herunterladen</a></video>
+ <p class="small">Mit KI erstellt (Gemini Notebook), Folien überarbeitet.</p></details></div></section>
  <div class="wrap">
  <h2>Trainings</h2>
  <div class="units">${S.map(s=>{const [a,b]=prog(s);return `<a class="unit" href="#${s.id}"><span class="std">${secChips(s)||s.std}</span><span><b>${s.title}</b><span class="d">${s.short}</span></span><span><span class="bar"><i style="width:${b?a/b*100:0}%"></i></span><span class="pc">${b?`${a} von ${b}`:'Review'}</span></span></a>`}).join('')}
@@ -2178,6 +2191,7 @@ function trainPage(){
 function spickPage(){
  return `<section class="sechead"><div class="wrap"><p class="tag">jederzeit</p><h1>Spickzettel für Übung und Klausur</h1><p class="lead">Die Methoden der drei Abiturklassen. Genaueres steht in der Schnittstellendokumentation.</p></div></section>
  <div class="wrap">${CHEAT}
+ <p><a href="#soundq" data-a="absvideo">▶ Zusammenfassungsvideo zu Queue, Stack und List ansehen</a> (knapp 10 Minuten, am besten erst nach Zyklus 3)</p>
  <h2>Die wichtigsten Fallen</h2>
  <div class="merk"><p><code>dequeue()</code> und <code>pop()</code> liefern nichts zurück. Erst <code>front()</code> bzw. <code>top()</code> lesen.</p></div>
  <div class="merk"><p><code>front()</code>, <code>top()</code> und <code>getContent()</code> liefern null, wenn es nichts zu lesen gibt.</p></div>
@@ -2196,6 +2210,7 @@ function render(keepScroll){
  nav.innerHTML=(!sec&&!['training','spick','soundq'].includes(h)?[]:pages).map(p=>`<a href="#${p.id}" class="${p.id===(sec?sec.id:(['training','spick','soundq'].includes(h)?h:'start'))?'on':''}">${navShort[p.id]}</a>`).join('');
  dockSync();
  if(keepScroll) scrollTo(0,y); else scrollTo(0,0);
+ if(ABSV&&h==='soundq'){ABSV=false;document.getElementById('absv').scrollIntoView()}
  const on=nav.querySelector('.on');if(on&&!keepScroll){const l=on.offsetLeft-nav.offsetLeft,r=l+on.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=Math.max(0,l-12)}
 }
 function rerender(){render(true)}
@@ -2218,6 +2233,7 @@ document.addEventListener('click',ev=>{
  const t=ev.target.closest('[data-a]');if(!t) return;
  const a=t.dataset.a,id=t.dataset.id,v=t.dataset.v,e=ALL[id];
  if(a==='nm'){nmDo(v);nmRefresh();return}
+ if(a==='absvideo'){ABSV=true;return}
  if(a==='nmopen'){DOCK=true;dockSync();return}
  if(a==='nmclose'){DOCK=false;dockSync();return}
  if(a==='dod'){const d=DODS[id]=DODS[id]||[];d[+v]=t.checked;localStorage.setItem('soundq-dod-v1',JSON.stringify(DODS));const c=t.closest('.dod').querySelector('.cnt');const sec=S.find(x=>x.id===id);c.textContent=`${sec.review.dod.filter((_,i)=>d[i]).length} von ${sec.review.dod.length} Punkten abgehakt`;return}

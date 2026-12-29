@@ -1,0 +1,736 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:01.300
+Hey zusammen!
+
+00:00:01.300 --> 00:00:02.700
+Willkommen zu dieser Zusammenfassung.
+
+00:00:03.300 --> 00:00:06.922
+Ihr seid in der Q1, habt im Informatikunterricht
+schon ordentlich mit der SoundQ
+
+00:00:06.922 --> 00:00:10.500
+App gecodet und jetzt bringen wir das Wichtigste
+einfach nochmal auf den Punkt.
+
+00:00:11.000 --> 00:00:13.899
+Wir schauen uns die drei zentralen Datenstrukturen
+an.
+
+00:00:13.899 --> 00:00:15.099
+Queue, Stack und List.
+
+00:00:15.300 --> 00:00:18.237
+Ganz entspannt, richtig schön kompakt, damit ihr
+genau wisst,
+
+00:00:18.237 --> 00:00:20.700
+wann welche Struktur der absolute Game Changer
+ist.
+
+00:00:21.800 --> 00:00:25.000
+Erstens: Grundlagen zu SoundQ, Queue und Stack.
+
+00:00:25.400 --> 00:00:27.200
+Zweitens: die Liste im Detail.
+
+00:00:27.700 --> 00:00:29.589
+Drittens: Durchläufe und Muster.
+
+00:00:29.589 --> 00:00:31.700
+Und viertens: ein kleiner Praxischeck.
+
+00:00:32.600 --> 00:00:33.940
+Das Ganze wird heute interaktiv.
+
+00:00:33.940 --> 00:00:37.100
+Das heißt, ihr müsst ab und zu selbst ein bisschen
+Gehirnschmalz reinstecken.
+
+00:00:37.100 --> 00:00:38.300
+Los geht's.
+
+00:00:38.600 --> 00:00:41.300
+Grundlagen zu SoundQ, Queue und Stack.
+
+00:00:41.900 --> 00:00:44.400
+Lasst uns direkt mal an eure Musik-App
+zurückdenken.
+
+00:00:45.400 --> 00:00:48.200
+Also, ihr habt SoundQ ja in Java programmiert,
+richtig?
+
+00:00:48.800 --> 00:00:51.320
+Und die App speichert Songs in drei verschiedenen
+Bereichen,
+
+00:00:51.320 --> 00:00:53.600
+die alle völlig unterschiedlich ticken.
+
+00:00:53.600 --> 00:00:58.300
+Der Bereich „Als Nächstes“ ist quasi eine
+Warteschlange, also eine Queue.
+
+00:00:58.300 --> 00:01:01.500
+Euer Zurück-Verlauf funktioniert wie ein Stapel,
+ein Stack.
+
+00:01:01.500 --> 00:01:04.200
+Und die eigentliche Playlist, das ist eine List.
+
+00:01:04.700 --> 00:01:07.800
+Das Geniale daran, diese Strukturen sind
+generische Klassen.
+
+00:01:08.200 --> 00:01:10.700
+Sie nutzen einen Platzhalter, den ContentType.
+
+00:01:10.700 --> 00:01:14.001
+Ein Song speichert also wirklich nur seine eigenen
+Infos, Titel,
+
+00:01:14.001 --> 00:01:17.200
+Interpret, Dauer und muss sich null um seine
+Nachbarn kümmern.
+
+00:01:17.600 --> 00:01:20.300
+Die richtige Reihenfolge übernimmt die
+Datenstruktur von ganz allein.
+
+00:01:20.300 --> 00:01:23.692
+Das Beste, im Gegensatz zu so einem starren Array,
+
+00:01:23.692 --> 00:01:25.401
+sind alle drei komplett dynamisch.
+
+00:01:25.401 --> 00:01:28.526
+Sie wachsen und schrumpfen einfach mit, während
+eure App läuft.
+
+00:01:28.526 --> 00:01:29.726
+Ziemlich smart, oder?
+
+00:01:30.400 --> 00:01:32.300
+Schauen wir uns die Schlange mal etwas genauer an.
+
+00:01:32.600 --> 00:01:35.240
+Da gilt nämlich das gute alte FIFO-Prinzip.
+
+00:01:35.240 --> 00:01:36.500
+First in, first out.
+
+00:01:37.000 --> 00:01:39.500
+Wer sich zuerst anstellt, ist auch zuerst dran.
+
+00:01:39.500 --> 00:01:43.216
+Ihr reiht mit enqueue hinten ein, checkt mit
+front, was ganz vorne steht,
+
+00:01:43.216 --> 00:01:46.189
+löscht mit dequeue das vorderste Element und prüft
+mit isEmpty,
+
+00:01:46.189 --> 00:01:48.100
+ob die Schlange überhaupt voll ist.
+
+00:01:49.000 --> 00:01:50.800
+Und hier ist direkt eure erste kleine Challenge.
+
+00:01:51.300 --> 00:01:52.500
+Die Schlange ist komplett leer.
+
+00:01:52.900 --> 00:01:56.200
+Ihr reiht zuerst Neonlicht ein, dann Otto, dann
+Morgenrot.
+
+00:01:56.800 --> 00:01:58.800
+Danach ruft ihr zweimal dequeue auf.
+
+00:01:59.200 --> 00:02:00.500
+Welchen Song liefert jetzt front?
+
+00:02:01.000 --> 00:02:03.300
+Haltet das Video kurz an und überlegt.
+
+00:02:03.300 --> 00:02:05.494
+Alles klar, hier ist die Auflösung.
+
+00:02:05.494 --> 00:02:07.200
+Das Ergebnis ist Morgenrot.
+
+00:02:07.600 --> 00:02:08.800
+Macht ja auch Sinn, oder?
+
+00:02:08.800 --> 00:02:12.400
+Neonlicht stand ganz vorne und ist beim ersten
+dequeue direkt rausgeflogen.
+
+00:02:12.400 --> 00:02:15.135
+Dann ist Otto nach vorne gerutscht und hat durch
+
+00:02:15.135 --> 00:02:17.200
+das zweite dequeue ebenfalls den Abflug gemacht.
+
+00:02:17.600 --> 00:02:20.000
+Bleibt also ganz vorne nur noch Morgenrot übrig.
+
+00:02:20.700 --> 00:02:23.000
+Weiter im Text mit dem Stapel, dem Stack.
+
+00:02:23.500 --> 00:02:24.913
+Hier regiert LIFO.
+
+00:02:24.913 --> 00:02:26.400
+Last in, first out.
+
+00:02:26.400 --> 00:02:29.500
+Stellt euch einfach den Zurück-Button im Browser
+vor.
+
+00:02:29.500 --> 00:02:32.550
+Der Song, der als letztes lief, kommt als erstes
+wieder dran.
+
+00:02:32.550 --> 00:02:34.300
+Mit push legt ihr oben drauf.
+
+00:02:34.300 --> 00:02:37.200
+Mit top schaut ihr euch das oberste Element an.
+
+00:02:37.200 --> 00:02:39.319
+Mit pop werft ihr es runter.
+
+00:02:39.319 --> 00:02:42.333
+Und isEmpty checkt wieder, ob der Stapel gerade
+leer ist.
+
+00:02:42.333 --> 00:02:43.533
+Okay, neue Frage.
+
+00:02:43.900 --> 00:02:45.400
+Der Stapel ist leer.
+
+00:02:45.400 --> 00:02:49.100
+Ihr legt zuerst Neonlicht auf, dann Otto und dann
+Morgenrot.
+
+00:02:49.400 --> 00:02:50.900
+Danach ruft ihr zweimal pop auf.
+
+00:02:51.500 --> 00:02:53.000
+Welchen Song liefert jetzt top?
+
+00:02:53.500 --> 00:02:55.800
+Haltet das Video kurz an und überlegt.
+
+00:02:55.800 --> 00:02:58.600
+Und die Auflösung ist Neonlicht.
+
+00:02:58.600 --> 00:03:02.591
+Morgenrot lag ja ganz oben und wurde mit dem
+ersten pop ins Nirwana geschickt.
+
+00:03:02.591 --> 00:03:03.703
+Danach war Otto dran.
+
+00:03:03.703 --> 00:03:05.976
+Bleibt als unterstes Element Neonlicht übrig
+
+00:03:05.976 --> 00:03:08.300
+und das liegt jetzt logischerweise ganz oben.
+
+00:03:08.300 --> 00:03:11.075
+So, kurzer Realitätscheck beim Programmieren,
+
+00:03:11.075 --> 00:03:13.400
+denn hier passieren echt schnell zwei typische
+Fehler.
+
+00:03:13.900 --> 00:03:16.900
+Fehler Nummer eins: Ansehen und Entfernen
+verwechseln.
+
+00:03:16.900 --> 00:03:20.900
+dequeue und pop geben euch den Song nicht zurück,
+die killen ihn einfach nur.
+
+00:03:21.400 --> 00:03:24.131
+Ihr müsst vorher immer brav front oder top
+aufrufen,
+
+00:03:24.131 --> 00:03:25.800
+wenn ihr die Daten noch braucht.
+
+00:03:26.300 --> 00:03:29.000
+Fehler Nummer zwei: die isEmpty-Prüfung vergessen.
+
+00:03:29.500 --> 00:03:33.400
+Wenn ihr auf eine leere Struktur zugreift, knallt
+es und ihr bekommt null zurück.
+
+00:03:33.400 --> 00:03:36.903
+Wenn ihr dann noch frech nach dem Titel fragt,
+stürzt euer ganzes Programm ab.
+
+00:03:36.903 --> 00:03:38.103
+Also immer schön aufpassen.
+
+00:03:38.900 --> 00:03:40.200
+Die Liste im Detail.
+
+00:03:41.100 --> 00:03:43.929
+Verabschieden wir uns kurz von Queue und Stack und
+widmen uns
+
+00:03:43.929 --> 00:03:47.100
+dem absoluten Schweizer Taschenmesser unter den
+Datenstrukturen.
+
+00:03:48.100 --> 00:03:49.300
+Die List.
+
+00:03:49.400 --> 00:03:51.672
+Wenn ihr eure Playlist sortiert, wollt ihr Songs
+ja
+
+00:03:51.672 --> 00:03:53.900
+auch mal mittendrin reinquetschen oder rauswerfen.
+
+00:03:54.200 --> 00:03:57.100
+Dafür nutzt die List ihr sogenanntes aktuelles
+Element.
+
+00:03:57.500 --> 00:04:00.012
+Stellt euch das wirklich wie so einen dicken
+Textmarker vor,
+
+00:04:00.012 --> 00:04:01.400
+den ihr hin und her schieben könnt.
+
+00:04:01.400 --> 00:04:05.300
+Wichtig, es gibt immer höchstens ein markiertes
+Element, nie mehrere.
+
+00:04:05.300 --> 00:04:09.387
+Mit toFirst setzt ihr diese Markierung ganz an den
+Anfang,
+
+00:04:09.387 --> 00:04:11.200
+mit next rutscht ihr eins weiter.
+
+00:04:11.200 --> 00:04:15.400
+hasAccess verrät euch, ob gerade überhaupt ein
+Song markiert ist.
+
+00:04:15.400 --> 00:04:18.800
+Nur wenn das zutrifft, könnt ihr den Song mit
+getContent auslesen.
+
+00:04:19.500 --> 00:04:22.815
+Wenn neue Songs dazukommen, hängt ihr sie mit
+append ganz hinten ran
+
+00:04:22.815 --> 00:04:25.900
+oder drängelt sie mit insert direkt vor die
+aktuelle Markierung.
+
+00:04:26.500 --> 00:04:29.200
+Und mit remove löscht ihr das markierte Element.
+
+00:04:29.200 --> 00:04:30.815
+Aber Achtung, absoluter Klassiker.
+
+00:04:30.815 --> 00:04:34.046
+Eine nagelneue Liste hat am Anfang überhaupt kein
+aktuelles Element.
+
+00:04:34.046 --> 00:04:37.000
+Sogar dann nicht, wenn ihr gerade erst Songs
+drangehängt habt.
+
+00:04:37.600 --> 00:04:41.200
+Ihr müsst immer, und ich meine wirklich immer,
+zuerst toFirst aufrufen.
+
+00:04:42.100 --> 00:04:43.400
+Durchläufe und Muster.
+
+00:04:44.000 --> 00:04:45.849
+Eine Datenstruktur bringt uns ja herzlich wenig,
+
+00:04:45.849 --> 00:04:48.300
+wenn wir nicht flüssig durch sie
+hindurchnavigieren können.
+
+00:04:49.331 --> 00:04:51.905
+Sagen wir, ihr wollt euch jeden Song genau einmal
+ansehen.
+
+00:04:51.905 --> 00:04:54.000
+Bei der List ist das ein absoluter Spaziergang.
+
+00:04:54.000 --> 00:04:57.700
+Schritt 1: Ihr schiebt die Markierung mit toFirst
+an den Start.
+
+00:04:58.200 --> 00:05:00.487
+Schritt 2: Ihr bastelt euch eine Schleife,
+
+00:05:00.487 --> 00:05:03.200
+die genau so lange läuft, wie hasAccess wahr ist.
+
+00:05:03.500 --> 00:05:06.439
+Und Schritt 3: Ihr lest den Song mit getContent
+aus
+
+00:05:06.439 --> 00:05:09.100
+und wandert mit next gemütlich ein Feld weiter.
+
+00:05:09.400 --> 00:05:12.900
+Das Schöne daran, die Songs bleiben alle schön
+brav an ihrem Platz in der Liste.
+
+00:05:13.300 --> 00:05:14.800
+Nur unser kleiner Marker bewegt sich.
+
+00:05:15.600 --> 00:05:18.065
+Bei der Queue sieht die Welt schon wieder ganz
+anders aus.
+
+00:05:18.065 --> 00:05:19.535
+Das ist ein bisschen aufwendiger.
+
+00:05:19.535 --> 00:05:22.000
+Ihr kommt nämlich immer nur an den allerersten
+Song ran.
+
+00:05:22.300 --> 00:05:25.795
+Um Song Nummer 2 zu sehen, müsst ihr den ersten
+eiskalt löschen.
+
+00:05:25.795 --> 00:05:28.897
+Tja, und damit wir am Ende nicht mit leeren Händen
+dastehen,
+
+00:05:28.897 --> 00:05:30.200
+brauchen wir einen Trick.
+
+00:05:30.200 --> 00:05:33.100
+In Schritt 1 bauen wir uns eine Hilfsschlange.
+
+00:05:33.100 --> 00:05:35.466
+In Schritt 2 lest ihr dann in einer Schleife
+
+00:05:35.466 --> 00:05:38.094
+den Song mit front aus, schiebt ihn mit enqueue
+
+00:05:38.094 --> 00:05:40.302
+in eure Hilfsschlange rüber und löscht ihn
+
+00:05:40.302 --> 00:05:42.700
+danach mit dequeue aus der originalen Schlange.
+
+00:05:42.700 --> 00:05:45.400
+Das macht ihr munter weiter, bis die alte Schlange
+leer ist.
+
+00:05:45.400 --> 00:05:48.073
+Und in Schritt 3, da kürt ihr eure Hilfsschlange
+
+00:05:48.073 --> 00:05:50.173
+einfach zur brandneuen Warteschlange.
+
+00:05:50.173 --> 00:05:51.100
+Fertig.
+
+00:05:51.100 --> 00:05:53.400
+Beim Stack läuft das Spielchen ziemlich ähnlich
+ab.
+
+00:05:53.800 --> 00:05:55.900
+Ihr kommt immer nur an das Ding ganz oben ran.
+
+00:05:56.500 --> 00:05:59.000
+Also bastelt ihr euch in Schritt 1 einen
+Hilfsstapel.
+
+00:05:59.500 --> 00:06:03.600
+Und solange der alte Stapel nicht leer ist, lest
+ihr den Song mit top aus,
+
+00:06:03.600 --> 00:06:06.421
+schiebt ihn mit push auf den neuen Hilfsstapel
+rüber
+
+00:06:06.421 --> 00:06:08.900
+und werft ihn mit pop vom alten Stapel runter.
+
+00:06:09.800 --> 00:06:13.000
+Aber Moment mal, da drängt sich mir direkt eine
+Frage auf.
+
+00:06:13.500 --> 00:06:16.300
+Alle Songs liegen jetzt drüben auf dem
+Hilfsstapel.
+
+00:06:16.300 --> 00:06:17.700
+Seid ihr damit wirklich fertig?
+
+00:06:18.300 --> 00:06:20.000
+Haltet das Video kurz an und überlegt.
+
+00:06:20.800 --> 00:06:21.600
+Nein!
+
+00:06:21.600 --> 00:06:23.300
+Denkt mal drüber nach.
+
+00:06:23.300 --> 00:06:27.000
+Auf dem Hilfsstapel liegen die Songs jetzt ja in
+komplett umgekehrter Reihenfolge.
+
+00:06:27.600 --> 00:06:31.219
+Ihr müsst sie also in einer zweiten Schleife
+wieder exakt genau so zurücklegen,
+
+00:06:31.219 --> 00:06:33.300
+sonst ist euer Stapel am Ende total verdreht.
+
+00:06:33.300 --> 00:06:35.897
+Ach, und wo wir gerade bei Schleifen sind,
+
+00:06:35.897 --> 00:06:38.300
+noch ein super wichtiger Tipp für alle drei
+Datenstrukturen.
+
+00:06:38.300 --> 00:06:41.764
+Vergesst mir bloß nie den Schritt, der nach vorne
+führt.
+
+00:06:41.764 --> 00:06:43.400
+Also next, dequeue oder pop.
+
+00:06:44.100 --> 00:06:46.329
+Lasst ihr den weg, dreht ihr euch für immer
+
+00:06:46.329 --> 00:06:48.600
+und ewig in einer Endlosschleife im Kreis.
+
+00:06:48.600 --> 00:06:49.800
+Und das will wirklich niemand.
+
+00:06:50.600 --> 00:06:53.400
+Ihr habt im Unterricht ja schon so einige
+Standardmuster durchgekaut.
+
+00:06:53.900 --> 00:06:57.700
+Muster 1 war, den längsten Song durch ständiges
+Vergleichen zu finden.
+
+00:06:58.200 --> 00:07:02.100
+Bei Muster 2 habt ihr eine Queue mit Hilfe eines
+Stacks einfach mal umgedreht.
+
+00:07:02.100 --> 00:07:06.300
+Und bei Muster 3 ging es darum, ganz bestimmte
+Songs aus einer Liste zu kicken.
+
+00:07:07.000 --> 00:07:08.100
+Dazu folgende Frage.
+
+00:07:08.100 --> 00:07:11.800
+Ihr habt gerade einen Song frisch mit remove
+gelöscht.
+
+00:07:12.200 --> 00:07:14.500
+Müsst ihr direkt danach eigentlich noch next
+aufrufen?
+
+00:07:14.500 --> 00:07:17.192
+Haltet das Video kurz an und überlegt.
+
+00:07:17.192 --> 00:07:17.996
+Auflösung?
+
+00:07:17.996 --> 00:07:19.593
+Nein, müsst ihr nicht.
+
+00:07:19.593 --> 00:07:22.253
+Wenn ihr remove aufruft, rückt der Nachfolgersong
+ganz
+
+00:07:22.253 --> 00:07:25.100
+automatisch auf und wird sofort zum neuen
+aktuellen Element.
+
+00:07:25.600 --> 00:07:27.829
+Wenn ihr jetzt noch extra next hinterherschiebt,
+
+00:07:27.829 --> 00:07:30.429
+würdet ihr diesen neuen Song einfach eiskalt
+überspringen.
+
+00:07:30.429 --> 00:07:33.707
+Also, Faustregel für die Liste, benutzt next
+wirklich nur dann,
+
+00:07:33.707 --> 00:07:36.800
+wenn ihr im aktuellen Schleifendurchlauf absolut
+nichts gelöscht habt.
+
+00:07:36.800 --> 00:07:38.300
+So, Endspurt.
+
+00:07:38.300 --> 00:07:40.400
+Abschnitt 4, Praxischeck.
+
+00:07:40.900 --> 00:07:42.100
+Butter bei die Fische.
+
+00:07:42.100 --> 00:07:43.336
+Jetzt seid ihr gefragt.
+
+00:07:43.336 --> 00:07:46.580
+Wir schauen uns drei echte Situationen an und ihr
+entscheidet,
+
+00:07:46.580 --> 00:07:49.000
+welche Datenstruktur da am meisten Sinn macht.
+
+00:07:49.800 --> 00:07:51.400
+Los geht's mit Situation 1.
+
+00:07:51.800 --> 00:07:54.741
+Stell dir vor, dein Handy hat plötzlich null
+Netzabdeckung.
+
+00:07:54.741 --> 00:07:56.800
+Du tippst aber munter weiter Nachrichten.
+
+00:07:57.200 --> 00:08:00.407
+Sobald das Netz wieder da ist, sollen all diese
+Nachrichten logischerweise
+
+00:08:00.407 --> 00:08:03.100
+genau in der Reihenfolge rausgehen, in der du sie
+getippt hast.
+
+00:08:03.600 --> 00:08:05.400
+Haltet das Video kurz an und überlegt.
+
+00:08:06.200 --> 00:08:08.100
+Ganz klarer Fall für eine Queue.
+
+00:08:08.100 --> 00:08:10.069
+Hier regiert nämlich das FIFO-Prinzip.
+
+00:08:10.069 --> 00:08:13.170
+Was als erstes getippt wurde, geht auch als erstes
+übers Netz,
+
+00:08:13.170 --> 00:08:15.300
+sobald die Balken wieder da sind.
+
+00:08:15.300 --> 00:08:16.500
+Situation 2.
+
+00:08:16.800 --> 00:08:19.523
+Eine kleine Spielfigur rennt durch ein Labyrinth
+und merkt
+
+00:08:19.523 --> 00:08:22.200
+sich jeden einzelnen Schritt, jedes Feld, das sie
+betritt.
+
+00:08:22.700 --> 00:08:25.049
+Irgendwann steht sie in einer Sackgasse und muss
+
+00:08:25.049 --> 00:08:27.900
+exakt denselben Weg wieder rückwärts zurücklaufen.
+
+00:08:27.900 --> 00:08:29.578
+Welche Struktur ist hier der Jackpot?
+
+00:08:29.578 --> 00:08:31.300
+Haltet das Video kurz an und überlegt.
+
+00:08:31.300 --> 00:08:33.100
+Habt es gewusst?
+
+00:08:33.100 --> 00:08:34.300
+Es ist der Stack!
+
+00:08:34.500 --> 00:08:37.254
+Das Feld, das die Spielfigur als allerletztes
+betreten hat,
+
+00:08:37.254 --> 00:08:40.100
+muss beim Rückzug ja als allererstes wieder
+verlassen werden.
+
+00:08:40.500 --> 00:08:42.500
+Klassisches Last in, first out.
+
+00:08:43.300 --> 00:08:45.752
+Und die allerletzte Situation für heute?
+
+00:08:45.752 --> 00:08:49.700
+Du planst einen mega komplexen Roadtrip mit
+unzähligen Stationen.
+
+00:08:50.200 --> 00:08:52.817
+Und wie das so ist, spontan kommt mal mittendrin
+eine neue
+
+00:08:52.817 --> 00:08:55.700
+Station dazu oder ein geplanter Stopp fällt
+komplett ins Wasser.
+
+00:08:56.200 --> 00:08:57.200
+Was nehmt ihr da?
+
+00:08:57.200 --> 00:08:59.338
+Haltet das Video kurz an und überlegt.
+
+00:08:59.338 --> 00:09:01.900
+Ein perfekter Use Case für die List.
+
+00:09:02.300 --> 00:09:05.007
+Du musst schließlich super flexibel an jeder
+erdenklichen
+
+00:09:05.007 --> 00:09:07.900
+Stelle neue Dinge einfügen oder alte Pläne
+rauswerfen können.
+
+00:09:08.200 --> 00:09:10.600
+Und genau dafür gibt es ja unser aktuelles
+Element.
+
+00:09:10.600 --> 00:09:13.596
+Also, brennen wir uns das nochmal ein.
+
+00:09:13.596 --> 00:09:17.854
+Queue steht für FIFO, Stack steht für LIFO und die
+List ist euer bester Freund,
+
+00:09:17.854 --> 00:09:21.200
+wenn ihr kreuz und quer über das aktuelle Element
+navigieren müsst.
+
+00:09:21.200 --> 00:09:23.600
+So, und jetzt ganz ehrlich.
+
+00:09:24.100 --> 00:09:26.500
+Falls euch heute eine dieser Fragen ins Stolpern
+gebracht hat,
+
+00:09:26.900 --> 00:09:29.082
+seid ihr dann wirklich schon bereit für die
+Klausur?
+
+00:09:29.082 --> 00:09:31.800
+Oder schaut ihr euch lieber nochmal die
+Trainingsmodule F1 bis Ü3 an?
