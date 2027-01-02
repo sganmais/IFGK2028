@@ -1775,13 +1775,13 @@ document.addEventListener('click',async ev=>{if(!ev.target.closest('[data-freico
  try{await navigator.clipboard.writeText(p.textContent);m.textContent='Kopiert.'}
  catch(_){getSelection().selectAllChildren(p);m.textContent='Der Prompt ist markiert. Kopiert ihn mit Strg+C.'}});
 
-S.push({id:'frei',std:'O1 Offen · Std. 15 und zu Hause',phase:'Abschluss',title:'Eure eigene Funktion für SoundQ',
+S.push({id:'frei',std:'O1 Offen · Std. 15–17',phase:'Abschluss',title:'Eure eigene Funktion für SoundQ',
  short:'Eigene Idee planen, programmieren und vorstellen',
  lead:'Jetzt entscheidet ihr, was SoundQ noch können soll. Ihr plant und programmiert eine eigene Funktion. Wenn ihr wollt, bekommt eure App dazu eine grafische Oberfläche mit Knöpfen zum Anklicken, und eine KI darf euch dabei helfen.',
  html:`<div class="auftrag"><h3><span aria-hidden="true">✎</span> Euer Auftrag als Gruppe</h3>
  <ol><li><b>Idee wählen.</b> Nehmt eine Idee aus der Liste oder eine eigene.</li>
  <li><b>Planen.</b> Füllt den Steckbrief aus. Zeigt ihn eurer Lehrkraft, bevor ihr programmiert.</li>
- <li><b>Logik selbst programmieren.</b> Schreibt, dokumentiert und testet eure Methode in BlueJ. Diesen Teil schreibt keine KI.</li>
+ <li><b>Logik selbst programmieren.</b> Entwerft die Methode zu Hause auf Papier. In der nächsten Stunde schreibt, testet und dokumentiert ihr sie in BlueJ. Diesen Teil schreibt keine KI.</li>
  <li><b>Grafische Oberfläche gestalten (freiwillig).</b> Baut Anzeige und Knöpfe für eure App, mit dem Startgerüst oder mit KI.</li>
  <li><b>Vorstellen.</b> Eine Woche nach dem Start zeigt ihr eure Funktion in 3 Minuten. Jedes Mitglied erklärt einen Teil des Codes.</li></ol>
  <p>Schritt 1 bis 3 und 5 gehören für alle dazu. Eine gut begründete Methode ohne grafische Oberfläche ist eine vollständige Lösung.</p></div>
@@ -2251,7 +2251,7 @@ const MODS=[
  ['Zyklus 1 · Warteschlange (Queue) für „Als Nächstes“',[['stories','A1','A','User Stories und CRC-Karten','2'],['planen','K1','K','Entwurfsdiagramm aus User Stories erstellen','2'],['modell-impl','K2','K','Vom Entwurf zum Implementationsdiagramm','2–3'],['generik','F1','F','Generische Klassen verstehen','3–4'],['queue','Ü1','Ü','Mit generischen Klassen und der Queue üben','4–5'],['modell-queue','K3','K','Plan auf die Queue umstellen','5'],['queue-app','I1','I','Warteschlange in BlueJ programmieren','6–7']]],
  ['Zyklus 2 · Stapel (Stack) für „Zurück“',[['stack','F2','F','Die Klasse Stack kennenlernen','8'],['stack-ueben','Ü2','Ü','Mit der Klasse Stack üben','8'],['modell-stack','K4','K','Verlauf mit dem Stack planen','9'],['verlauf','I2','I','Verlauf in BlueJ programmieren','10']]],
  ['Zyklus 3 · Liste (List) für die Playlist',[['liste','F3','F','Die Klasse List kennenlernen','11'],['einfuegen','Ü3','Ü','Einfügen und Löschen üben','12'],['gesamt','K5','K','Playlist ins Gesamtmodell planen','13'],['playlist-impl','I3','I','Playlist in BlueJ programmieren','14']]],
- [null,[['auswahl','W','W','Für jeden Knopf die passende Datenstruktur wählen','15'],['frei','O1','O','Eine eigene Funktion entwickeln','15 + zu Hause']]]];
+ [null,[['auswahl','W','W','Für jeden Knopf die passende Datenstruktur wählen','15'],['frei','O1','O','Eine eigene Funktion entwickeln','15–17']]]];
 const mchip=(code,t)=>`<span class="mchip m-${MT[t][1]}">${code} ${MT[t][0]}</span>`;
 const secChips=s=>MODS.flatMap(g=>g[1]).filter(m=>m[0]===s.id).map(m=>mchip(m[1],m[2])).join(' ');
 const CYC={1:true};
